@@ -1,118 +1,206 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#101d3b"><title>Dodge the X! — Family Motion Party</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101b3a">
+<title>Dodge the X! — Milestone 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap');
-:root{--ink:#17264a;--navy:#101d3b;--blue:#45c5ff;--pink:#ff668e;--gold:#ffd35a;--mint:#58e0b1;--paper:#fffaf0;--shadow:0 7px 0 #13264a26,0 16px 32px #07152d35}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101d3b;color:var(--ink);font-family:Nunito,system-ui,sans-serif;touch-action:manipulation}button{font:inherit;cursor:pointer;border:0;color:inherit}button:focus-visible{outline:4px solid #ffe06c;outline-offset:3px}
-#app{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 15%,#3d9fd0 0,#1e477d 48%,#101d3b 100%)}
-#feed,#feedTint,#demoWorld,#fx,#poseLayer{position:absolute;inset:0;width:100%;height:100%}#feed{object-fit:cover;transform:scaleX(-1);display:none}#feedTint{pointer-events:none;background:linear-gradient(180deg,#0b1a3b66 0%,transparent 30%,#0b1a3b22 100%);display:none}
-/* The garden is lobby artwork only. Live play uses the camera as the entire arena. */
-#app.active-game #demoWorld{display:none!important}
-#app.active-game #feed{display:block!important}
-#app.active-game #feedTint{display:block!important}
-#app.active-game{background:#080f1e}
-#demoWorld{overflow:hidden;background:linear-gradient(#4eb6e8 0%,#a4e5f0 48%,#83d96f 49%,#42b96b 100%)}
-.sun{position:absolute;right:9%;top:9%;width:clamp(60px,9vw,120px);aspect-ratio:1;border-radius:50%;background:#ffe58a;box-shadow:0 0 0 15px #ffe58a30,0 0 70px #fff2a0}
-.cloud{position:absolute;width:140px;height:42px;border-radius:40px;background:#fff;opacity:.85;filter:drop-shadow(0 5px 0 #296b8930);animation:cloud 28s ease-in-out infinite alternate}.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}.cloud:before{width:65px;height:65px;left:18px;top:-30px}.cloud:after{width:78px;height:78px;left:62px;top:-39px}.c1{left:9%;top:18%}.c2{right:24%;top:30%;transform:scale(.7);animation-delay:-9s}@keyframes cloud{to{translate:45px 0}}
-.rainbow{position:absolute;left:50%;top:17%;width:min(62vw,700px);height:30vw;max-height:280px;transform:translateX(-50%);border:18px solid #ff9f9f;border-bottom:0;border-radius:400px 400px 0 0;opacity:.2;box-shadow:inset 0 18px #ffd76d,inset 0 36px #83e2b0,inset 0 54px #82c9ff}
-.hill{position:absolute;bottom:17%;width:120%;height:34%;left:-10%;border-radius:50% 50% 0 0;background:#75d77c}.hill:after{content:"";position:absolute;right:-5%;top:15%;width:70%;height:100%;border-radius:50% 50% 0 0;background:#5dc96f}
-.fence{position:absolute;bottom:23%;width:100%;height:8%;background:repeating-linear-gradient(90deg,transparent 0 34px,#fff 35px 42px,transparent 43px 66px);opacity:.8}.fence:after{content:"";position:absolute;top:20%;width:100%;height:8px;background:#fff;box-shadow:0 22px #fff}
-.gardenTree{position:absolute;left:4%;bottom:24%;font-size:clamp(55px,9vw,115px);filter:drop-shadow(0 8px 0 #174c4933)}.playset{position:absolute;right:5%;bottom:23%;font-size:clamp(55px,9vw,110px);filter:drop-shadow(0 8px 0 #174c4933)}.grass{position:absolute;bottom:0;height:25%;width:100%;background:linear-gradient(#72d76b,#39a95d);border-top:7px solid #c1ed8a}.flower{position:absolute;bottom:5%;font-size:clamp(25px,4vw,48px);animation:bob 2.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-12px) rotate(9deg)}}
-#fx{pointer-events:none;z-index:30}
-.topbar{position:absolute;z-index:10;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;padding:clamp(12px,2.2vw,26px) clamp(14px,3vw,38px);pointer-events:none}.logo{display:flex;align-items:center;gap:10px;color:white;text-shadow:0 4px 0 #163a69,0 7px 16px #07152d88}.logoIcon{font-size:clamp(30px,4vw,50px);filter:drop-shadow(0 4px 0 #18335a)}.logoText{font:800 clamp(22px,3.4vw,40px)/.85 'Baloo 2';letter-spacing:-1px}.logoText span{color:#ffe077}.stats{display:flex;gap:8px}.stat{min-width:88px;padding:7px 14px;text-align:center;background:#fff9;border:2px solid #fff;border-radius:17px;box-shadow:0 5px 0 #0d234533;backdrop-filter:blur(8px)}.stat small{display:block;font-size:9px;letter-spacing:1.6px;font-weight:900;color:#647b98}.stat strong{font:800 clamp(19px,2.4vw,28px)/1.1 'Baloo 2';color:#172b50}
-#stageHud{position:absolute;z-index:11;left:50%;top:clamp(86px,12vh,118px);transform:translateX(-50%);display:none;align-items:center;gap:10px;padding:8px 15px;border-radius:40px;background:#0e2347bb;border:1px solid #ffffff55;color:white;backdrop-filter:blur(8px);font-weight:900;font-size:12px;letter-spacing:1px;white-space:nowrap}
-#timerOuter{position:absolute;z-index:12;left:50%;top:calc(clamp(86px,12vh,118px) + 43px);transform:translateX(-50%);width:min(330px,42vw);height:12px;border:2px solid white;border-radius:20px;background:#fff6;overflow:hidden;display:none}#timer{height:100%;width:100%;background:linear-gradient(90deg,#58e0b1,#ffe06c,#ff8b66);border-radius:20px}
-#players{position:absolute;inset:0;z-index:5;pointer-events:none}.playerTag{position:absolute;min-width:86px;text-align:center;padding:5px 10px;border-radius:12px;background:#12274ddc;color:white;font-size:11px;font-weight:1000;letter-spacing:1px;border:2px solid var(--pc);box-shadow:0 4px 0 #07152d55;transform:translate(-50%,-100%);display:none}.playerTag b{font:800 17px 'Baloo 2';display:block}.playerTag.p1{--pc:#50c8ff}.playerTag.p2{--pc:#ff9a59}
-#hazard{position:absolute;z-index:8;display:none;left:50%;top:50%;font-size:clamp(100px,19vw,230px);line-height:1;transform:translate(-50%,-50%);filter:drop-shadow(0 16px 0 #091a383f) drop-shadow(0 0 25px #ff526d);animation:hazardIn .65s cubic-bezier(.15,1.5,.35,1) both;pointer-events:none}
-@keyframes hazardIn{0%{transform:translate(-50%,-50%) scale(.05) rotate(-40deg)}65%{transform:translate(-50%,-50%) scale(1.16) rotate(8deg)}100%{transform:translate(-50%,-50%) scale(1) rotate(0)}}
-#dangerRing{position:absolute;z-index:7;display:none;left:50%;top:50%;width:clamp(180px,28vw,360px);aspect-ratio:1;border:7px dashed #ff557b;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 14px #ff557b20,0 0 55px #ff557b66;animation:ringPulse .65s ease-in-out infinite alternate;pointer-events:none}@keyframes ringPulse{to{scale:1.12;opacity:.5}}
-#banner{position:absolute;z-index:13;left:50%;top:24%;transform:translateX(-50%);font:800 clamp(28px,5.5vw,62px)/1 'Baloo 2';color:white;text-shadow:0 5px 0 #163c6c,0 10px 22px #07152d88;white-space:nowrap;display:none;text-align:center}
-#count{position:absolute;z-index:20;inset:0;display:none;align-items:center;justify-content:center;font:800 clamp(110px,25vw,260px)/1 'Baloo 2';color:#fff;text-shadow:0 9px 0 #1a5590,0 16px 32px #07152d88;pointer-events:none}
-.screen{position:absolute;z-index:21;inset:0;display:flex;align-items:center;justify-content:center;padding:20px}
-.panel{width:min(600px,93vw);max-height:94%;overflow:auto;text-align:center;background:linear-gradient(145deg,#fffdf5,#f4fbff);border:3px solid #fff;border-radius:30px;padding:clamp(20px,3.5vw,36px);box-shadow:var(--shadow);backdrop-filter:blur(14px)}
-.eyebrow{font-size:10px;letter-spacing:3px;font-weight:1000;color:#5496b5;text-transform:uppercase}h1{font:800 clamp(42px,7vw,76px)/.86 'Baloo 2';letter-spacing:-2px;margin:10px 0;color:#172c52;text-shadow:0 4px 0 #c8eefa}h1 em{font-style:normal;color:#ff7c78}.sub{color:#68839a;font-weight:800;font-size:clamp(13px,1.5vw,17px);margin:10px auto 20px;max-width:420px}
-.best{display:inline-flex;align-items:center;gap:12px;padding:9px 20px;margin:0 0 18px;border:2px solid #ffe18a;border-radius:17px;background:#fff4c9}.bestIcon{font-size:28px}.best small{display:block;text-align:left;font-size:9px;letter-spacing:1.5px;font-weight:1000;color:#9a762a}.best strong{font:800 23px 'Baloo 2';color:#684a18}
-.row{display:flex;gap:10px}.row>*{flex:1}.mode{padding:11px;border:2px solid #d9eaf0;border-radius:15px;background:#f3fafc;color:#59768a;font-weight:1000;transition:.18s}.mode.active{background:#e3f7ff;border-color:#4bbce9;color:#176b91;box-shadow:inset 0 -4px #4bbce9;transform:translateY(-2px)}
-.pills{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:14px 0 19px}.pill{padding:8px 12px;border-radius:30px;border:1.5px solid #d7e8ed;background:#eef7f8;color:#59768a;font-size:11px;font-weight:1000;transition:.2s}.pill.on{background:#e4f9ef;border-color:#9ce3c0;color:#20865c}
-.btn{position:relative;isolation:isolate;overflow:hidden;border-radius:17px;padding:13px 20px;font:800 21px 'Baloo 2';transition:transform .14s,filter .14s;box-shadow:0 6px 0 #bf762c,0 10px 18px #b77c2c30;background:linear-gradient(#ffdb70,#ffad49);color:#75441c;text-shadow:0 1px #fff8}.btn:before{content:"";position:absolute;z-index:-1;top:-60%;left:-45%;width:30%;height:220%;transform:rotate(25deg);background:#fff8;transition:left .5s}.btn:hover:before{left:120%}.btn:hover{transform:translateY(-3px) scale(1.015);filter:saturate(1.1)}.btn:active{transform:translateY(4px) scale(.98);box-shadow:0 2px 0 #bf762c}.btn.blue{background:linear-gradient(#83ddff,#40b7ed);box-shadow:0 6px 0 #247eae;color:#10486c}.btn.pink{background:linear-gradient(#ff9db6,#f45d88);box-shadow:0 6px 0 #b33a67;color:#6e1d3a}.btn.green{background:linear-gradient(#9af0c8,#4bd39d);box-shadow:0 6px 0 #26956d;color:#155d45}
-#how{display:flex;justify-content:center;gap:18px;margin-top:18px;color:#6a8798;font-size:10px;font-weight:1000}#how span{display:flex;gap:5px;align-items:center}#how b{font-size:18px}
-#cameraPanel{display:none;position:absolute;z-index:22;inset:0;align-items:center;justify-content:center;padding:18px}.steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left;margin:16px 0}.step{background:#eef8fb;border-radius:14px;padding:12px;font-size:12px;font-weight:800;color:#54738a}.step b{display:block;color:#18345c;font-size:14px;margin-bottom:3px}
-#host{position:absolute;z-index:25;bottom:15px;left:50%;transform:translateX(-50%);display:none;gap:7px}.hostBtn{padding:9px 13px;border-radius:12px;background:#11264ddd;color:white;border:1px solid #ffffff55;font-size:10px;font-weight:1000;backdrop-filter:blur(8px)}
-#toast{position:absolute;z-index:40;left:50%;top:15%;transform:translateX(-50%);padding:10px 18px;border-radius:30px;background:#12274deF;color:white;font-weight:900;font-size:12px;display:none;white-space:nowrap}
-#result,#over{display:none}.resultIcon{font-size:70px;line-height:1}.resultTitle{font:800 clamp(34px,6vw,56px) 'Baloo 2';margin:5px 0}.playerResults{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.presult{padding:12px;border-radius:16px;color:white;font-weight:900}.presult strong{display:block;font:800 30px 'Baloo 2'}.presult.pone{background:#36a9df}.presult.ptwo{background:#f28a54}
-#record{display:none;position:absolute;z-index:28;inset:0;align-items:center;justify-content:center;pointer-events:none;background:#12274d20}.recordText{font:800 clamp(40px,8vw,94px)/.9 'Baloo 2';color:#fff;text-align:center;text-shadow:0 6px 0 #a34c20,0 0 30px #ffb53d;animation:recordPop .7s cubic-bezier(.2,1.7,.4,1) both}@keyframes recordPop{from{transform:scale(.1) rotate(-12deg);opacity:0}to{transform:scale(1);opacity:1}}
-@media(max-width:650px){.topbar{padding:10px}.logoText{font-size:22px}.stats{gap:4px}.stat{min-width:56px;padding:5px 7px;border-radius:11px}.stat small{font-size:7px}.stat strong{font-size:18px}#stageHud{top:70px;font-size:10px}#timerOuter{top:105px}.steps{grid-template-columns:1fr}.panel{border-radius:23px}.playerTag{min-width:65px;font-size:9px}.playerTag b{font-size:14px}}
+:root{--navy:#101a38;--blue:#2368d8;--cyan:#55e7f1;--yellow:#ffd65b;--pink:#ff6da9;--green:#53e0a0;--white:#f8fbff;--muted:#b9c8e9;--panel:rgba(17,31,66,.82);--line:rgba(255,255,255,.16);--shadow:0 18px 55px rgba(0,0,0,.28)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--navy);color:var(--white);font-family:'Nunito',sans-serif}button{font:inherit;cursor:pointer;border:0;color:inherit}button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+#app{position:relative;width:100%;height:100%;min-height:100dvh;overflow:hidden;background:radial-gradient(ellipse at 50% 18%,#316fbb 0,#1c3977 38%,#101a38 78%);isolation:isolate}
+#app:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(135deg,rgba(74,178,255,.15),transparent 40%),radial-gradient(circle at 85% 75%,rgba(255,90,161,.14),transparent 25%)}
+.stars{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#9beaff 1px,transparent 1.5px);background-size:95px 95px,143px 143px;background-position:0 0,45px 35px;opacity:.25;animation:drift 35s linear infinite}
+@keyframes drift{to{background-position:190px 95px,-98px 178px}}
+.screen{position:absolute;inset:0;display:none;padding:clamp(14px,2.4vw,34px);overflow:auto;align-items:center;justify-content:center}
+.screen.active{display:flex;animation:screenIn .35s ease both}@keyframes screenIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel{width:min(1180px,100%);max-height:100%;border:1px solid var(--line);background:linear-gradient(145deg,rgba(30,56,109,.92),rgba(13,25,57,.92));border-radius:28px;box-shadow:var(--shadow);padding:clamp(18px,2.5vw,34px);backdrop-filter:blur(14px)}
+.logo{font-family:'Baloo 2',cursive;font-weight:800;line-height:.88;letter-spacing:-2px;text-align:center;font-size:clamp(54px,9vw,112px);text-shadow:0 5px 0 #153c8b,0 10px 25px rgba(0,0,0,.35);margin:0}
+.logo .dodge{color:#ffd84d}.logo .the{font-size:.62em;color:#fff}.logo .x{color:#ff5369;-webkit-text-stroke:2px white}
+.tagline{text-align:center;color:#cfe5ff;font-weight:900;letter-spacing:2px;text-transform:uppercase;font-size:clamp(11px,1.4vw,16px);margin:10px 0 24px}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}h2{font:800 clamp(26px,3.5vw,42px) 'Baloo 2',cursive;margin-bottom:5px}h3{font:800 22px 'Baloo 2',cursive;margin-bottom:4px}.sub{color:var(--muted);font-size:clamp(13px,1.4vw,16px);margin:0}
+.btn{border-radius:17px;padding:13px 22px;font-weight:1000;letter-spacing:.3px;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:transform .16s,filter .16s,box-shadow .16s;box-shadow:0 5px 0 rgba(0,0,0,.22);min-height:48px}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.btn.primary{background:linear-gradient(180deg,#ffe477,#ffb52e);color:#56330b;box-shadow:0 5px 0 #b86d18,0 10px 24px rgba(255,177,47,.2)}
+.btn.blue{background:linear-gradient(180deg,#56dff0,#2687e8);color:#082c56;box-shadow:0 5px 0 #1557a4}
+.btn.ghost{background:rgba(255,255,255,.09);border:1px solid var(--line);color:white;box-shadow:none}
+.btn.pink{background:linear-gradient(180deg,#ff91c2,#f34f93);color:#4c1430;box-shadow:0 5px 0 #a52e65}
+.btn:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.5);transform:none}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.splash-content{width:min(900px,100%);text-align:center;position:relative}
+.splash-characters{display:flex;justify-content:center;align-items:flex-end;gap:clamp(0px,2vw,24px);height:clamp(170px,28vh,280px);margin:8px auto 8px}
+.splash-characters img{height:100%;max-width:24%;object-fit:contain;filter:drop-shadow(0 10px 8px rgba(0,0,0,.25));animation:bob 2.4s ease-in-out infinite}
+.splash-characters img:nth-child(2){animation-delay:.2s}.splash-characters img:nth-child(3){animation-delay:.4s}.splash-characters img:nth-child(4){animation-delay:.6s}
+@keyframes bob{50%{transform:translateY(-9px) rotate(1deg)}}
+.loading-track{height:12px;width:min(360px,75vw);border-radius:30px;background:rgba(255,255,255,.18);margin:20px auto 10px;overflow:hidden;border:1px solid rgba(255,255,255,.25)}
+.loading-fill{height:100%;width:0;background:linear-gradient(90deg,#53e7f1,#ffe16b,#ff6da9);border-radius:30px;animation:load 2.2s ease forwards}@keyframes load{to{width:100%}}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px auto 0;max-width:680px}
+.mode-card{border:1px solid var(--line);background:rgba(255,255,255,.075);border-radius:22px;padding:22px 16px;min-height:160px;text-align:center;transition:.18s}
+.mode-card:hover,.mode-card.selected{border-color:var(--yellow);background:rgba(255,214,91,.14);transform:translateY(-3px);box-shadow:0 0 0 2px rgba(255,214,91,.12)}
+.mode-icon{font-size:43px;display:block;margin-bottom:8px}.mode-card strong{font:800 25px 'Baloo 2',cursive;display:block}.mode-card small{color:var(--muted);font-weight:800}
+.lobby-footer{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.brand-mini{font:800 25px 'Baloo 2',cursive}.brand-mini span{color:var(--yellow)}
+.selection-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:stretch}
+.family-reference{display:flex;gap:14px;align-items:center;padding:10px 14px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid var(--line);margin-bottom:14px}
+.family-reference img{width:105px;height:82px;object-fit:cover;object-position:center 44%;border-radius:12px;border:2px solid rgba(255,255,255,.25)}
+.family-reference strong{display:block;font-weight:1000}.family-reference small{color:var(--muted)}
+.character-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.character-card{position:relative;min-width:0;border:2px solid rgba(255,255,255,.13);border-radius:20px;padding:10px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.045));overflow:hidden;transition:.18s;user-select:none;touch-action:pan-y}
+.character-card[data-color="purple"]{--accent:#d17aff}.character-card[data-color="green"]{--accent:#5be2a0}.character-card[data-color="red"]{--accent:#ff7588}.character-card[data-color="blue"]{--accent:#64cfff}
+.character-card:hover{transform:translateY(-3px);border-color:var(--accent)}.character-card.selected{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent),transparent 72%),0 12px 30px rgba(0,0,0,.2);background:linear-gradient(180deg,color-mix(in srgb,var(--accent),transparent 82%),rgba(255,255,255,.07))}
+.character-card.locked{opacity:.5;filter:grayscale(.7)}
+.card-images{display:grid;grid-template-columns:.82fr 1fr;gap:5px;align-items:end;height:clamp(145px,24vh,235px)}
+.photo-wrap,.toon-wrap{height:100%;min-width:0;border-radius:12px;overflow:hidden;position:relative;background:rgba(255,255,255,.09)}
+.photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.toon-wrap{display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(ellipse at 50% 65%,rgba(255,255,255,.18),transparent 70%)}
+.toon-wrap img{height:100%;width:100%;object-fit:contain;object-position:center bottom}
+.image-label{position:absolute;left:4px;right:4px;bottom:4px;text-align:center;font-size:9px;font-weight:1000;letter-spacing:.3px;text-shadow:0 1px 3px #000;background:rgba(0,0,0,.42);border-radius:6px;padding:3px}
+.character-name{font:800 clamp(15px,1.7vw,21px) 'Baloo 2',cursive;text-align:center;margin:8px 0 0}
+.player-pill{font-size:10px;font-weight:1000;text-align:center;color:var(--accent);text-transform:uppercase;letter-spacing:1px;min-height:15px}
+.hold-meter{height:5px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:8px}.hold-meter span{display:block;height:100%;width:0;background:var(--accent);transition:width .05s linear}
+.selection-side{border-radius:20px;background:rgba(5,14,35,.48);border:1px solid var(--line);padding:13px;display:flex;flex-direction:column;gap:10px}
+.camera-box{position:relative;aspect-ratio:4/3;background:#071022;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.18)}
+.camera-box video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.camera-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:#9eb5d8;padding:10px;font-size:12px}
+.camera-placeholder b{font-size:28px;margin-bottom:5px}
+.status{font-size:12px;color:var(--muted);line-height:1.4}.status strong{color:var(--cyan)}
+.player-slots{display:grid;gap:7px}.slot{padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.07);font-size:12px;display:flex;justify-content:space-between;align-items:center}.slot b{font-size:12px}.slot em{font-style:normal;color:var(--muted)}
+.select-actions{margin-top:auto;display:grid;gap:8px}
+.game-preview{position:absolute;inset:0;background:#101a38;display:none;overflow:hidden}
+.game-preview.active{display:block}
+#liveBackground{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);background:radial-gradient(ellipse at center,#31518c,#0d1731)}
+.preview-vignette{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,9,23,.6),transparent 30%,transparent 70%,rgba(3,9,23,.65))}
+.hud{position:absolute;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.score-chip,.round-chip{background:rgba(7,17,42,.8);border:1px solid rgba(255,255,255,.25);border-radius:15px;padding:9px 14px;backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.score-chip b{display:block;font:800 24px 'Baloo 2',cursive}.score-chip small,.round-chip small{font-size:10px;letter-spacing:1px;color:#bcd0f1;font-weight:1000}
+.round-chip{text-align:center}.round-chip b{font:800 28px 'Baloo 2',cursive;display:block}
+.obstacle-layer{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:4vw;padding:16vh 10vw 13vh;pointer-events:none}
+.x-obstacle{align-self:center;justify-self:center;width:clamp(55px,8vw,115px);aspect-ratio:1;border:5px solid #ffcf58;border-radius:14px;background:linear-gradient(145deg,#ff5b68,#c51d4d);box-shadow:0 7px 0 #8e1538,0 0 24px rgba(255,61,87,.55);display:grid;place-items:center;transform:rotate(-5deg);font:1000 clamp(45px,6vw,76px) 'Baloo 2',cursive;color:#fff;text-shadow:0 4px 0 #9c1638}
+.game-bottom{position:absolute;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:end;gap:12px}
+.demo-note{background:rgba(7,17,42,.78);border:1px solid var(--line);padding:10px 14px;border-radius:13px;font-size:12px;color:#d7e6ff}
+.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px auto;max-width:720px}
+.result-card{border:1px solid var(--line);background:rgba(255,255,255,.08);border-radius:20px;padding:16px;text-align:center}
+.result-card img{height:160px;max-width:100%;object-fit:contain}.result-score{font:800 42px 'Baloo 2',cursive;color:var(--yellow)}
+.modal{position:absolute;inset:0;background:rgba(2,8,22,.76);display:none;align-items:center;justify-content:center;padding:20px;z-index:20;backdrop-filter:blur(7px)}.modal.open{display:flex}.modal-card{width:min(600px,100%);padding:25px;border:1px solid var(--line);border-radius:24px;background:#182d5b;box-shadow:var(--shadow)}
+.toast{position:absolute;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:30;background:#fff;color:#12254b;padding:11px 18px;border-radius:30px;font-weight:1000;box-shadow:var(--shadow);transition:.25s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.selection-layout{grid-template-columns:1fr}.selection-side{display:grid;grid-template-columns:180px 1fr;align-items:center}.select-actions{grid-column:1/-1;grid-template-columns:1fr 1fr}.character-grid{gap:8px}.card-images{height:clamp(130px,23vh,190px)}}
+@media(max-width:620px){.screen{padding:10px}.panel{border-radius:20px;padding:15px}.menu-grid{gap:9px}.mode-card{min-height:125px;padding:14px 8px}.mode-icon{font-size:32px}.mode-card strong{font-size:20px}.character-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card-images{height:190px}.selection-side{grid-template-columns:120px 1fr}.family-reference img{width:80px;height:65px}.topbar{margin-bottom:9px}.selection-side .camera-box{max-width:160px}.result-card img{height:120px}.hud{top:8px;left:8px;right:8px}.game-bottom{bottom:8px;left:8px;right:8px}.obstacle-layer{padding:17vh 6vw 14vh;gap:3vw}.score-chip{padding:6px 9px}.score-chip b{font-size:19px}.round-chip{padding:6px 10px}}
+@media(max-height:560px) and (orientation:landscape){.screen{padding:8px}.panel{padding:12px}.splash-characters{height:25vh}.logo{font-size:56px}.tagline{margin:4px 0 10px}.character-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.card-images{height:28vh}.selection-layout{grid-template-columns:1fr 210px}.selection-side{display:flex}.selection-side .camera-box{aspect-ratio:16/9}.family-reference{margin-bottom:7px;padding:6px}.family-reference img{height:52px}.character-name{margin-top:3px}.hold-meter{margin-top:4px}}
 </style>
 </head>
-<body><div id="app">
-<div id="demoWorld"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="rainbow"></div><div class="hill"></div><div class="fence"></div><div class="gardenTree">🌳</div><div class="playset">🛝</div><div class="grass"></div><div class="flower" style="left:18%">🌼</div><div class="flower" style="left:44%;animation-delay:.6s">🌷</div><div class="flower" style="right:18%;animation-delay:1s">🌻</div></div>
-<video id="feed" autoplay playsinline muted></video><div id="feedTint"></div><canvas id="poseLayer"></canvas><canvas id="fx"></canvas>
-<div class="topbar"><div class="logo"><div class="logoIcon">✨</div><div class="logoText">DODGE <span>THE X!</span></div></div><div class="stats" id="stats" style="display:none"><div class="stat"><small>PLAYER 1</small><strong id="s1">0</strong></div><div class="stat"><small>PLAYER 2</small><strong id="s2">0</strong></div><div class="stat"><small>ROUND</small><strong id="round">1</strong></div></div></div>
-<div id="stageHud">⚡ BOTH PLAYERS · ONE SHARED ARENA</div><div id="timerOuter"><div id="timer"></div></div>
-<div id="players"><div class="playerTag p1" id="tag1">PLAYER 1<b>● TRACKED</b></div><div class="playerTag p2" id="tag2">PLAYER 2<b>● TRACKED</b></div></div>
-<div id="dangerRing"></div><div id="hazard">❌</div><div id="banner"></div><div id="count">3</div>
-<div class="screen" id="lobby"><div class="panel"><div class="eyebrow">A TWO-PLAYER FAMILY MOTION PARTY</div><h1>DODGE<br><em>THE X!</em></h1><p class="sub">Two players. One giant challenge. Can you dodge together?</p><div class="best"><span class="bestIcon">🏆</span><div><small>ALL-TIME BEST SCORE</small><strong id="best">0000</strong></div></div><div class="row"><button class="mode active" id="m2">👯 TWO PLAYERS</button><button class="mode" id="m1">⭐ SOLO MODE</button></div><div class="pills"><button class="pill on" id="cam">📷 CAMERA: OFF</button><button class="pill on" id="audio">🔊 SOUND ON</button></div><button class="btn" id="start" style="width:100%">START THE FUN! <span>➜</span></button><div id="how"><span><b>👀</b> WATCH</span><span><b>↔️</b> DODGE</span><span><b>🏆</b> BEAT YOUR BEST</span></div></div></div>
-<div id="cameraPanel"><div class="panel"><div class="eyebrow">PLAYER SETUP</div><h1>LET'S GET<br><em>READY!</em></h1><p class="sub" id="setupText">Stand side by side so the camera can see you from head to toe.</p><div class="steps"><div class="step"><b>🔵 PLAYER 1</b>Stand on the left first.</div><div class="step"><b>🟠 PLAYER 2</b>Stand on the right.</div><div class="step"><b>🙌 CALIBRATE</b>Both raise your hands when ready.</div><div class="step"><b>💡 LIGHTING</b>Keep the room bright and the camera steady.</div></div><button class="btn green" id="calibrate" style="width:100%">I'M READY! ✨</button><button class="pill" id="backLobby" style="margin-top:12px">BACK</button></div></div>
-<div class="screen" id="result"><div class="panel"><div class="resultIcon" id="resIcon">🎉</div><div class="resultTitle" id="resTitle">ROUND COMPLETE!</div><p class="sub" id="resSub">Nice dodging!</p><div class="playerResults"><div class="presult pone">PLAYER 1<strong id="r1">SAFE!</strong></div><div class="presult ptwo">PLAYER 2<strong id="r2">SAFE!</strong></div></div><button class="btn" id="next" style="width:100%">NEXT ROUND ➜</button></div></div>
-<div class="screen" id="over"><div class="panel"><div class="eyebrow">WHAT AN ADVENTURE!</div><h1 id="overTitle">SUPER<br><em>PLAYERS!</em></h1><p class="sub">Here are your final scores.</p><div class="playerResults"><div class="presult pone">PLAYER 1<strong id="f1">0</strong></div><div class="presult ptwo">PLAYER 2<strong id="f2">0</strong></div></div><div class="best"><span class="bestIcon">🏆</span><div><small>NEW RECORDS</small><strong id="recordText">Amazing effort!</strong></div></div><div class="row"><button class="btn blue" id="toLobby">LOBBY</button><button class="btn" id="again">PLAY AGAIN</button></div></div></div>
-<div id="record"><div class="recordText">🏆 NEW RECORD!<br><span style="font-size:.48em">AMAZING!</span></div></div>
-<div id="host"><button class="hostBtn" id="pause">Ⅱ PAUSE</button><button class="hostBtn" id="safe">✓ SAFE</button><button class="hostBtn" id="caught">✕ CAUGHT</button><button class="hostBtn" id="flip">↻ FLIP</button></div><div id="toast"></div>
+<body>
+<div id="app">
+ <div class="stars"></div>
+ <section id="loading" class="screen active">
+  <div class="splash-content">
+   <div class="eyebrow">A family motion game</div>
+   <h1 class="logo"><span class="dodge">DODGE</span> <span class="the">the</span> <span class="x">X!</span></h1>
+   <p class="tagline">Ready • Set • Dodge!</p>
+   <div class="splash-characters">
+    <img src="assets/characters/cartoon_1.png" alt=""><img src="assets/characters/cartoon_2.png" alt=""><img src="assets/characters/cartoon_3.png" alt=""><img src="assets/characters/cartoon_4.png" alt="">
+   </div>
+   <div class="loading-track"><div class="loading-fill"></div></div>
+   <p class="sub">Getting the arena ready…</p>
+   <button class="btn ghost" id="skipLoading">Skip intro</button>
+  </div>
+ </section>
+ <section id="lobby" class="screen">
+  <div class="panel" style="text-align:center">
+   <div class="eyebrow">The family challenge starts here</div>
+   <h1 class="logo"><span class="dodge">DODGE</span> <span class="the">the</span> <span class="x">X!</span></h1>
+   <p class="tagline">Ready • Set • Dodge!</p>
+   <div class="splash-characters" style="height:clamp(130px,23vh,220px)">
+    <img src="assets/characters/cartoon_1.png" alt="Purple character"><img src="assets/characters/cartoon_2.png" alt="Green character"><img src="assets/characters/cartoon_3.png" alt="Red character"><img src="assets/characters/cartoon_4.png" alt="Striped character">
+   </div>
+   <h2>Who's playing today?</h2>
+   <p class="sub">Choose how many players are ready to dodge.</p>
+   <div class="menu-grid">
+    <button class="mode-card" data-mode="1"><span class="mode-icon">🧒</span><strong>1 PLAYER</strong><small>Solo challenge</small></button>
+    <button class="mode-card" data-mode="2"><span class="mode-icon">🧑‍🤝‍🧑</span><strong>2 PLAYERS</strong><small>Play together</small></button>
+   </div>
+   <div class="lobby-footer">
+    <button class="btn ghost" id="howBtn">❔ How to play</button>
+    <button class="btn ghost" id="soundBtn">🔊 Sound: On</button>
+   </div>
+  </div>
+ </section>
+ <section id="selection" class="screen">
+  <div class="panel">
+   <div class="topbar"><div><div class="eyebrow">Make it yours</div><h2>Choose your character</h2><p class="sub" id="selectionSub">Prototype: press and hold a character card for 2 seconds. Camera hand selection is Milestone 2.</p></div><button class="btn ghost" id="backLobby">← Back</button></div>
+   <div class="family-reference">
+    <img src="assets/family_reference.jpg" alt="Original reference photo of the four children">
+    <div><strong>Find yourself in the picture!</strong><small>Compare the original photo with each cartoon version below.</small></div>
+   </div>
+   <div class="selection-layout">
+    <div class="character-grid" id="characterGrid">
+     <article class="character-card" data-id="0" data-color="purple"><div class="card-images"><div class="photo-wrap"><img src="assets/characters/original_1.jpg" alt="Original photo reference: purple character"><span class="image-label">ORIGINAL</span></div><div class="toon-wrap"><img src="assets/characters/cartoon_1.png" alt="Purple cartoon character"><span class="image-label">CARTOON</span></div></div><div class="character-name">Purple</div><div class="player-pill" id="pill0">AVAILABLE</div><div class="hold-meter"><span></span></div></article>
+     <article class="character-card" data-id="1" data-color="green"><div class="card-images"><div class="photo-wrap"><img src="assets/characters/original_2.jpg" alt="Original photo reference: green character"><span class="image-label">ORIGINAL</span></div><div class="toon-wrap"><img src="assets/characters/cartoon_2.png" alt="Green cartoon character"><span class="image-label">CARTOON</span></div></div><div class="character-name">Green</div><div class="player-pill" id="pill1">AVAILABLE</div><div class="hold-meter"><span></span></div></article>
+     <article class="character-card" data-id="2" data-color="red"><div class="card-images"><div class="photo-wrap"><img src="assets/characters/original_3.jpg" alt="Original photo reference: red character"><span class="image-label">ORIGINAL</span></div><div class="toon-wrap"><img src="assets/characters/cartoon_3.png" alt="Red cartoon character"><span class="image-label">CARTOON</span></div></div><div class="character-name">Red</div><div class="player-pill" id="pill2">AVAILABLE</div><div class="hold-meter"><span></span></div></article>
+     <article class="character-card" data-id="3" data-color="blue"><div class="card-images"><div class="photo-wrap"><img src="assets/characters/original_4.jpg" alt="Original photo reference: striped character"><span class="image-label">ORIGINAL</span></div><div class="toon-wrap"><img src="assets/characters/cartoon_4.png" alt="Striped cartoon character"><span class="image-label">CARTOON</span></div></div><div class="character-name">Stripes</div><div class="player-pill" id="pill3">AVAILABLE</div><div class="hold-meter"><span></span></div></article>
+    </div>
+    <aside class="selection-side">
+     <div class="camera-box"><video id="selectionVideo" autoplay muted playsinline></video><div class="camera-placeholder" id="cameraPlaceholder"><b>📷</b><strong>Camera preview</strong><span>Enable camera to check player visibility.</span></div></div>
+     <div><div class="eyebrow">Player status</div><div class="player-slots" id="playerSlots"></div><p class="status" id="cameraStatus">Camera is off. Enable it to preview the play area. Hand tracking will be added in Milestone 2.</p></div>
+     <div class="select-actions"><button class="btn blue" id="cameraBtn">📷 Enable camera</button><button class="btn primary" id="startPreview" disabled>VIEW GAMEPLAY →</button></div>
+    </aside>
+   </div>
+  </div>
+ </section>
+ <section id="results" class="screen">
+  <div class="panel" style="text-align:center">
+   <div class="eyebrow">Amazing effort!</div><h2>Round preview complete</h2><p class="sub">This is a visual flow preview. Real scoring and hit detection arrive in the gameplay milestone.</p>
+   <div class="result-grid" id="resultGrid"></div>
+   <div class="actions"><button class="btn primary" id="playAgain">↻ Choose again</button><button class="btn ghost" id="mainMenu">⌂ Main menu</button></div>
+  </div>
+ </section>
+ <div id="gamePreview" class="game-preview">
+  <video id="liveBackground" autoplay muted playsinline></video><div class="preview-vignette"></div>
+  <div class="hud" id="gameHud"></div>
+  <div class="obstacle-layer"><div class="x-obstacle">X</div><div class="x-obstacle">X</div><div class="x-obstacle">X</div><div class="x-obstacle">X</div><div class="x-obstacle">X</div></div>
+  <div class="game-bottom"><div class="demo-note">VISUAL PREVIEW · Obstacles are illustrative only</div><button class="btn primary" id="finishPreview">End preview</button></div>
+ </div>
+ <div class="modal" id="howModal"><div class="modal-card"><div class="eyebrow">How to play</div><h2>Ready, set, dodge!</h2><p>1. Choose one or two players.</p><p>2. Find your photo and matching cartoon character.</p><p>3. When the game begins, watch for the red X boxes.</p><p>4. Move your whole body away from the X boxes before time runs out.</p><p>5. Finish each round to earn +10 points. Each hit costs 1 point.</p><div class="actions"><button class="btn primary" id="closeHow">Got it!</button></div></div></div>
+ <div class="toast" id="toast"></div>
 </div>
-<script type="module">
-// Load the game UI first. MediaPipe is loaded only when camera mode is requested.
-let PoseLandmarker=null, FilesetResolver=null;
-const $=id=>document.getElementById(id);
-let mode=2,camOn=false,demo=true,soundOn=true,stream=null,facing='user',landmarker=null,trackingReady=false,game=false,paused=false,round=1,score=[0,0],best=Number(localStorage.getItem('dodge-x-best')||0),bestP=JSON.parse(localStorage.getItem('dodge-x-best-p')||'[0,0]'),hazardTimer=0,raf=0,lastDetect=0,poses=[],playerPos=[null,null],lastPlayer=[null,null],roundResult=[false,false],roundStart=0,roundLength=4800,roundSafe=[false,false],records=[],highlights=[];
-const hazards=['❌','☄️','🟣','🤖','🦈','💥','👾','🌪️','⚡','🪨'];
-const video=$('feed'),poseCanvas=$('poseLayer'),pctx=poseCanvas.getContext('2d'),fx=$('fx'),fctx=fx.getContext('2d');
-let particles=[];
-function beep(f=600,d=.12){if(!soundOn)return;try{let c=beep.ctx||(beep.ctx=new AudioContext()),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(.08,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d)}catch(e){}}
-function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1900)}
-function setScreen(id){['lobby','cameraPanel','result','over'].forEach(x=>$(x).style.display='none');$(id).style.display=id==='cameraPanel'?'flex':'flex'}
-function updateBest(){let changed=false;for(let i=0;i<mode;i++){if(score[i]>bestP[i]){bestP[i]=score[i];changed=true}}if(score[0]+score[1]>best){best=score[0]+score[1];changed=true}if(changed){localStorage.setItem('dodge-x-best',best);localStorage.setItem('dodge-x-best-p',JSON.stringify(bestP));$('best').textContent=String(best).padStart(4,'0');$('recordText').textContent='P1 '+bestP[0]+' · P2 '+bestP[1];return true}return false}
-$('best').textContent=String(best).padStart(4,'0');
-$('m1').onclick=()=>{mode=1;$('m1').classList.add('active');$('m2').classList.remove('active')};$('m2').onclick=()=>{mode=2;$('m2').classList.add('active');$('m1').classList.remove('active')};
-$('audio').onclick=()=>{soundOn=!soundOn;$('audio').textContent=soundOn?'🔊 SOUND ON':'🔇 SOUND OFF';$('audio').classList.toggle('on',soundOn);beep()};
-// Garden visuals are lobby-only; gameplay always requires the live camera.
-$('cam').onclick=async()=>{if(camOn){stopCam();camOn=false;$('cam').textContent='📷 CAMERA: OFF';$('cam').classList.add('on');return}try{await startCam();camOn=true;$('cam').textContent='📷 CAMERA: ON';$('cam').classList.remove('on')}catch(e){console.error(e);stopCam();camOn=false;$('cam').textContent='📷 CAMERA: OFF';$('cam').classList.add('on');toast('Camera/tracking unavailable. Please try again.')}};
-async function startCam(){if(!navigator.mediaDevices?.getUserMedia)throw Error('Camera requires HTTPS');stopCam();stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1280},height:{ideal:720}},audio:false});video.srcObject=stream;video.style.display='none';$('feedTint').style.display='none';await video.play();await initVision()}
-function stopCam(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;video.style.display='none';$('feedTint').style.display='none';$('demoWorld').style.display='block';$('app').classList.remove('active-game');trackingReady=false;landmarker=null}
-async function initVision(){if(landmarker)return;toast('Loading body tracking…');try{if(!PoseLandmarker||!FilesetResolver){const visionModule=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm');PoseLandmarker=visionModule.PoseLandmarker;FilesetResolver=visionModule.FilesetResolver;}const vision=await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');landmarker=await PoseLandmarker.createFromOptions(vision,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',delegate:'GPU'},runningMode:'VIDEO',numPoses:mode, minPoseDetectionConfidence:.55,minPosePresenceConfidence:.55,minTrackingConfidence:.55});trackingReady=true;toast('Body tracking ready!')}catch(err){console.error('MediaPipe initialisation failed:',err);trackingReady=false;landmarker=null;throw new Error('Body tracking could not load. Check internet access or use Garden Demo.')}}
-$('start').onclick=()=>{try{beep(520,.08);if(!camOn){toast('Please switch CAMERA ON before starting.');return}if(!trackingReady){toast('Camera tracking is still loading. Please wait.');return}$('lobby').style.display='none';$('cameraPanel').style.display='flex'}catch(err){console.error('Start button error:',err);toast('Unable to start. Please reload the game.')}};
-$('backLobby').onclick=()=>{ $('cameraPanel').style.display='none';$('lobby').style.display='flex'};
-$('calibrate').onclick=()=>{if(!camOn||!trackingReady){toast('Please turn on the camera and wait for tracking.');return}let n=landmarker?.detectForVideo(video,performance.now()).landmarks?.length||0;if(n<mode){toast('Please make sure '+(mode===2?'both players':'the player')+' are visible.');return}beginGame()};
-$('flip').onclick=async()=>{if(!camOn)return;facing=facing==='user'?'environment':'user';try{await startCam();toast('Camera switched')}catch(e){toast('Could not switch camera')}};
-function beginGame(){if(!camOn||!trackingReady){toast('Live camera and body tracking are required.');return}score=[0,0];round=1;game=true;paused=false;$('app').classList.add('active-game');video.style.display='block';$('feedTint').style.display='block';$('stats').style.display='flex';$('s1').textContent='0';$('s2').textContent='0';$('round').textContent='1';$('stageHud').style.display='block';$('timerOuter').style.display='block';$('host').style.display='flex';$('lobby').style.display='none';$('cameraPanel').style.display='none';$('result').style.display='none';$('over').style.display='none';if(camOn){$('tag1').style.display='block';if(mode===2)$('tag2').style.display='block'}countdown()}
-function countdown(){let a=['3','2','1','GO!'],i=0;$('count').style.display='flex';const tick=()=>{if(!game)return;$('count').textContent=a[i];beep(450+i*140);i++;if(i<a.length)setTimeout(tick,620);else setTimeout(()=>{$('count').style.display='none';startRound()},350)};tick()}
-function startRound(){if(!game)return;roundSafe=[false,false];$('round').textContent=round;$('banner').textContent='DODGE THE X!';$('banner').style.display='block';$('hazard').textContent=hazards[Math.floor(Math.random()*hazards.length)];let x=.22+Math.random()*.56,y=.24+Math.random()*.46;$('hazard').style.left=(x*100)+'%';$('hazard').style.top=(y*100)+'%';$('dangerRing').style.left=(x*100)+'%';$('dangerRing').style.top=(y*100)+'%';$('hazard').style.display='block';$('dangerRing').style.display='block';$('hazard').style.animation='none';void $('hazard').offsetWidth;$('hazard').style.animation='hazardIn .65s cubic-bezier(.15,1.5,.35,1) both';hazardTimer=performance.now();roundStart=hazardTimer;roundLength=Math.max(2600,4800-(round-1)*100);beep(760);cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
-function getPoseCenter(lm){let ids=[11,12,23,24,25,26,27,28],pts=ids.map(i=>lm[i]).filter(p=>p&&p.visibility>.25);if(!pts.length)return null;let x=pts.reduce((a,p)=>a+p.x,0)/pts.length,y=pts.reduce((a,p)=>a+p.y,0)/pts.length;let xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);return{x,y,w:Math.max(.12,Math.max(...xs)-Math.min(...xs)+.12),h:Math.max(.25,Math.max(...ys)-Math.min(...ys)+.18)}}
-function updatePlayers(now){if(!camOn||!landmarker||video.readyState<2)return;let res=landmarker.detectForVideo(video,now),found=(res.landmarks||[]).map(getPoseCenter).filter(Boolean);if(found.length===0){playerPos=[null,null];return}
- // Identity association: initialise left-to-right; subsequently match current detections to the nearest previous body centres.
- if(!lastPlayer[0]){found.sort((a,b)=>a.x-b.x);playerPos=[found[0]||null,found[1]||null]}
- else if(found.length===1){let p=found[0],d0=lastPlayer[0]?Math.hypot(p.x-lastPlayer[0].x,p.y-lastPlayer[0].y):99,d1=lastPlayer[1]?Math.hypot(p.x-lastPlayer[1].x,p.y-lastPlayer[1].y):99;playerPos=d0<=d1?[p,playerPos[1]]:[playerPos[0],p]}
- else{let pairs=[];for(let i=0;i<found.length;i++)for(let j=0;j<2;j++)pairs.push({i,j,d:lastPlayer[j]?Math.hypot(found[i].x-lastPlayer[j].x,found[i].y-lastPlayer[j].y):99});pairs.sort((a,b)=>a.d-b.d);let used=new Set(),next=[null,null];for(let p of pairs)if(!used.has(p.i)&&!next[p.j]){next[p.j]=found[p.i];used.add(p.i)}playerPos=next}
- lastPlayer=playerPos.slice();for(let i=0;i<2;i++){let p=playerPos[i],tag=$('tag'+(i+1));if(p){let x=(1-p.x)*innerWidth,y=p.y*innerHeight;tag.style.display='block';tag.style.left=x+'px';tag.style.top=Math.max(85,y-p.h*innerHeight*.52)+'px';tag.querySelector('b').textContent='● TRACKED'}else tag.style.display='none'}
-}
-function loop(now){if(!game||paused)return;if(camOn&&now-lastDetect>75){lastDetect=now;try{updatePlayers(now)}catch(e){console.warn(e)}}let elapsed=now-roundStart,p=Math.max(0,1-elapsed/roundLength);$('timer').style.width=(p*100)+'%';if(elapsed>=roundLength){finishRound();return}raf=requestAnimationFrame(loop)}
-function collision(p,x,y){if(!p)return null;let dx=(1-p.x)-x,dy=p.y-y;let nx=dx/(p.w*.65),ny=dy/(p.h*.52);return nx*nx+ny*ny<1}
-function finishRound(){cancelAnimationFrame(raf);let hx=parseFloat($('hazard').style.left)/100,hy=parseFloat($('hazard').style.top)/100;for(let i=0;i<mode;i++){if(camOn){let hit=collision(playerPos[i],hx,hy);roundSafe[i]=hit===null?false:!hit}else{ // Demo mode: manual host judgement is the authoritative fallback; simulate a fair result for preview.
- roundSafe[i]=Math.random()>.22
- }if(roundSafe[i])score[i]+=100+Math.floor(Math.random()*50);else score[i]=Math.max(0,score[i]-20)}
- $('s1').textContent=score[0];$('s2').textContent=score[1];$('hazard').style.display='none';$('dangerRing').style.display='none';$('banner').style.display='none';$('timerOuter').style.display='none';$('host').style.display='none';$('tag1').style.display='none';$('tag2').style.display='none';let record=updateBest();$('resIcon').textContent=roundSafe.every((v,i)=>i>=mode||v)?'🏆':'💫';$('resTitle').textContent=roundSafe.every((v,i)=>i>=mode||v)?'PERFECT DODGE!':'ROUND COMPLETE!';$('resSub').textContent='You faced the same hazard together!';$('r1').textContent=roundSafe[0]?'SAFE! +POINTS':'CAUGHT!';$('r2').textContent=mode===1?'—':roundSafe[1]?'SAFE! +POINTS':'CAUGHT!';$('result').style.display='flex';$('next').textContent=round>=10?'SEE RESULTS':'NEXT ROUND ➜';if(record)fireworks();beep(850,.2)}
-$('next').onclick=()=>{if(round>=10){endGame();return}$('result').style.display='none';round++;$('timerOuter').style.display='block';$('host').style.display='flex';countdown()};
-$('pause').onclick=()=>{paused=!paused;if(paused){cancelAnimationFrame(raf);$('pause').textContent='▶ RESUME';toast('Game paused')}else{$('pause').textContent='Ⅱ PAUSE';roundStart=performance.now()-(roundLength*(1-parseFloat($('timer').style.width||'100')/100));raf=requestAnimationFrame(loop)}};
-$('safe').onclick=()=>{roundSafe=[true,true];score[0]+=100;if(mode===2)score[1]+=100;$('s1').textContent=score[0];$('s2').textContent=score[1];$('hazard').style.display='none';$('dangerRing').style.display='none';$('banner').style.display='none';$('timerOuter').style.display='none';$('host').style.display='none';let rec=updateBest();$('r1').textContent='SAFE! +100';$('r2').textContent=mode===1?'—':'SAFE! +100';$('result').style.display='flex';if(rec)fireworks()};
-$('caught').onclick=()=>{roundSafe=[false,false];$('hazard').style.display='none';$('dangerRing').style.display='none';$('banner').style.display='none';$('timerOuter').style.display='none';$('host').style.display='none';$('r1').textContent='CAUGHT!';$('r2').textContent=mode===1?'—':'CAUGHT!';$('result').style.display='flex'};
-function endGame(){game=false;cancelAnimationFrame(raf);$('result').style.display='none';$('stats').style.display='none';$('stageHud').style.display='none';$('over').style.display='flex';$('host').style.display='none';$('f1').textContent=score[0];$('f2').textContent=mode===1?'—':score[1];$('timerOuter').style.display='none';let rec=updateBest();$('overTitle').innerHTML=rec?'NEW<br><em>RECORD!</em>':'SUPER<br><em>PLAYERS!</em>';if(rec)fireworks();else beep(600)}
-$('again').onclick=()=>{ $('over').style.display='none';beginGame()};$('toLobby').onclick=()=>{game=false;stopCam();camOn=false;$('cam').textContent='📷 CAMERA: OFF';$('cam').classList.add('on');$('stats').style.display='none';$('stageHud').style.display='none';$('host').style.display='none';$('tag1').style.display='none';$('tag2').style.display='none';$('over').style.display='none';$('app').classList.remove('active-game');$('lobby').style.display='flex'};
-function fireworks(){ $('record').style.display='flex';for(let b=0;b<7;b++){let x=Math.random()*innerWidth,y=Math.random()*innerHeight*.65;for(let i=0;i<55;i++){let a=Math.random()*Math.PI*2,s=1+Math.random()*6;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:55+Math.random()*30,max:85,h:Math.random()*360,r:2+Math.random()*3})}}setTimeout(()=>$('record').style.display='none',2600)}
-function resizeFx(){fx.width=Math.round(innerWidth*devicePixelRatio);fx.height=Math.round(innerHeight*devicePixelRatio);fctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
-resizeFx();
-function animateFx(){fctx.clearRect(0,0,innerWidth,innerHeight);particles=particles.filter(p=>p.life>0);for(let p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.99;p.life--;fctx.globalAlpha=Math.max(0,p.life/p.max);fctx.fillStyle=`hsl(${p.h},100%,65%)`;fctx.beginPath();fctx.arc(p.x,p.y,p.r,0,Math.PI*2);fctx.fill()}fctx.globalAlpha=1;requestAnimationFrame(animateFx)}animateFx();
-window.addEventListener('resize',()=>{poseCanvas.width=innerWidth*devicePixelRatio;poseCanvas.height=innerHeight*devicePixelRatio;resizeFx()});
-poseCanvas.width=innerWidth*devicePixelRatio;poseCanvas.height=innerHeight*devicePixelRatio;
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&game&&!paused){paused=true;cancelAnimationFrame(raf);$('pause').textContent='▶ RESUME'}});
-</script></body></html>
+<script>
+(() => {
+ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+ const state={mode:1,players:[],currentPlayer:1,stream:null,sound:true};
+ const names=['Purple','Green','Red','Stripes'];
+ const colors=['#d17aff','#5be2a0','#ff7588','#64cfff'];
+ function show(id){$$('.screen').forEach(s=>s.classList.remove('active'));$('#gamePreview').classList.remove('active');if(id==='gamePreview')$('#gamePreview').classList.add('active');else $('#'+id).classList.add('active');}
+ function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2300)}
+ function stopCamera(){if(state.stream){state.stream.getTracks().forEach(t=>t.stop());state.stream=null}$('#selectionVideo').srcObject=null;$('#liveBackground').srcObject=null;$('#cameraPlaceholder').style.display='flex';$('#cameraBtn').textContent='📷 Enable camera'}
+ async function enableCamera(){try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Camera access is not available in this browser. Open the game over HTTPS.');state.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}},audio:false});$('#selectionVideo').srcObject=state.stream;$('#liveBackground').srcObject=state.stream;$('#cameraPlaceholder').style.display='none';$('#cameraBtn').textContent='✓ Camera enabled';$('#cameraStatus').innerHTML='<strong>Camera connected.</strong> Check that all players fit inside the camera view. Hand tracking is planned for Milestone 2.';toast('Camera connected successfully');}catch(e){$('#cameraStatus').textContent=e.message||'Unable to start camera. Check browser permissions.';toast('Camera could not be started');}}
+ function renderSlots(){let count=state.mode;$('#playerSlots').innerHTML=Array.from({length:count},(_,i)=>{let p=state.players[i];return `<div class="slot"><b style="color:${i===0?'#ffbd68':'#63e8f1'}">PLAYER ${i+1}</b><em>${p?names[p.id]+' ✓':'Choose a character'}</em></div>`}).join('');$('#startPreview').disabled=state.players.length!==count;}
+ function startSelection(mode){state.mode=mode;state.players=[];state.currentPlayer=1;$$('.mode-card').forEach(b=>b.classList.toggle('selected',Number(b.dataset.mode)===mode));$$('.character-card').forEach(c=>{c.classList.remove('selected','locked');c.querySelector('.player-pill').textContent='AVAILABLE';c.querySelector('.hold-meter span').style.width='0'});$('#selectionSub').textContent=mode===1?'Prototype: press and hold a character card for 2 seconds. Camera hand selection is Milestone 2.':'Player 1 chooses first, then Player 2. Press and hold a card for 2 seconds (temporary prototype input).';renderSlots();show('selection');}
+ function resetCards(){ $$('.character-card').forEach(c=>{c.classList.remove('selected','locked');c.querySelector('.player-pill').textContent='AVAILABLE';c.querySelector('.hold-meter span').style.width='0'})}
+ function choose(id){if(state.players.some(p=>p.id===id)){toast('That character is already chosen. Pick another one!');return}state.players.push({id,score:0,hits:0});const card=$(`.character-card[data-id="${id}"]`);card.classList.add('selected');card.querySelector('.player-pill').textContent='PLAYER '+state.players.length+' ✓';if(state.players.length<state.mode){state.currentPlayer=2;$('#selectionSub').textContent='Great! Player 2, choose your character.';toast(names[id]+' selected for Player 1');}else{toast('All players are ready!');}renderSlots();}
+ let holdTimer=null, holdStart=0, holdCard=null, raf=null;
+ function clearHold(){if(holdTimer)clearTimeout(holdTimer);if(raf)cancelAnimationFrame(raf);if(holdCard)holdCard.querySelector('.hold-meter span').style.width='0';holdTimer=null;raf=null;holdCard=null}
+ function animateHold(){if(!holdCard)return;let pct=Math.min(100,(performance.now()-holdStart)/2000*100);holdCard.querySelector('.hold-meter span').style.width=pct+'%';if(pct<100)raf=requestAnimationFrame(animateHold)}
+ $$('.character-card').forEach(card=>{
+  const begin=e=>{if(card.classList.contains('selected')||state.players.some(p=>p.id===Number(card.dataset.id)))return;if(state.players.length>=state.mode)return;e.preventDefault();clearHold();holdCard=card;holdStart=performance.now();animateHold();holdTimer=setTimeout(()=>{let id=Number(card.dataset.id);clearHold();choose(id)},2000)};
+  card.addEventListener('pointerdown',begin);['pointerup','pointerleave','pointercancel'].forEach(ev=>card.addEventListener(ev,clearHold));
+ });
+ function startGamePreview(){if(state.stream){$('#liveBackground').srcObject=state.stream;}else{$('#liveBackground').removeAttribute('src');$('#liveBackground').style.background='radial-gradient(ellipse at 50% 45%,#456ca8,#101a38 70%)'}$('#gameHud').innerHTML=state.players.map((p,i)=>`<div class="score-chip"><small>PLAYER ${i+1} · ${names[p.id].toUpperCase()}</small><b style="color:${colors[p.id]}">0</b></div>`).join('')+`<div class="round-chip"><small>ROUND</small><b>01</b></div>`;show('gamePreview');}
+ function showResults(){stopCamera();$('#resultGrid').innerHTML=state.players.map((p,i)=>`<div class="result-card"><div class="eyebrow">PLAYER ${i+1}</div><img src="assets/characters/cartoon_${p.id+1}.png" alt="${names[p.id]} character"><h3>${names[p.id]}</h3><div class="result-score">0</div><small class="sub">Preview score</small></div>`).join('');show('results')}
+ $('#skipLoading').addEventListener('click',()=>show('lobby'));setTimeout(()=>{if($('#loading').classList.contains('active'))show('lobby')},2400);
+ $$('.mode-card').forEach(b=>b.addEventListener('click',()=>startSelection(Number(b.dataset.mode))));
+ $('#backLobby').addEventListener('click',()=>{stopCamera();show('lobby')});
+ $('#cameraBtn').addEventListener('click',()=>state.stream?stopCamera():enableCamera());
+ $('#startPreview').addEventListener('click',startGamePreview);
+ $('#finishPreview').addEventListener('click',showResults);
+ $('#playAgain').addEventListener('click',()=>{resetCards();state.players=[];renderSlots();show('selection')});
+ $('#mainMenu').addEventListener('click',()=>{state.players=[];stopCamera();show('lobby')});
+ $('#howBtn').addEventListener('click',()=>$('#howModal').classList.add('open'));$('#closeHow').addEventListener('click',()=>$('#howModal').classList.remove('open'));
+ $('#soundBtn').addEventListener('click',()=>{state.sound=!state.sound;$('#soundBtn').textContent=state.sound?'🔊 Sound: On':'🔇 Sound: Off';toast(state.sound?'Sound enabled':'Sound muted')});
+ window.addEventListener('pagehide',stopCamera);
+ renderSlots();
+})();
+</script>
+</body></html>
