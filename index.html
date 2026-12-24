@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="screen-orientation" content="landscape">
 <meta name="theme-color" content="#101b3a">
 <title>Dodge the X! — Milestone 1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,9 +91,22 @@ h1,h2,h3,p{margin-top:0}h2{font:800 clamp(26px,3.5vw,42px) 'Baloo 2',cursive;mar
 @media(max-width:900px){.selection-layout{grid-template-columns:1fr}.selection-side{display:grid;grid-template-columns:180px 1fr;align-items:center}.select-actions{grid-column:1/-1;grid-template-columns:1fr 1fr}.character-grid{gap:8px}.card-images{height:clamp(130px,23vh,190px)}}
 @media(max-width:620px){.screen{padding:10px}.panel{border-radius:20px;padding:15px}.menu-grid{gap:9px}.mode-card{min-height:125px;padding:14px 8px}.mode-icon{font-size:32px}.mode-card strong{font-size:20px}.character-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card-images{height:190px}.selection-side{grid-template-columns:120px 1fr}.family-reference img{width:80px;height:65px}.topbar{margin-bottom:9px}.selection-side .camera-box{max-width:160px}.result-card img{height:120px}.hud{top:8px;left:8px;right:8px}.game-bottom{bottom:8px;left:8px;right:8px}.obstacle-layer{padding:17vh 6vw 14vh;gap:3vw}.score-chip{padding:6px 9px}.score-chip b{font-size:19px}.round-chip{padding:6px 10px}}
 @media(max-height:560px) and (orientation:landscape){.screen{padding:8px}.panel{padding:12px}.splash-characters{height:25vh}.logo{font-size:56px}.tagline{margin:4px 0 10px}.character-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.card-images{height:28vh}.selection-layout{grid-template-columns:1fr 210px}.selection-side{display:flex}.selection-side .camera-box{aspect-ratio:16/9}.family-reference{margin-bottom:7px;padding:6px}.family-reference img{height:52px}.character-name{margin-top:3px}.hold-meter{margin-top:4px}}
+
+/* LANDSCAPE-ONLY EXPERIENCE: portrait is intentionally blocked. */
+#rotateNotice{display:none;position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at 50% 20%,#285ca8,#101a38 72%);color:#fff;align-items:center;justify-content:center;text-align:center;padding:28px;font-family:'Nunito',sans-serif}
+#rotateNotice .rotate-card{width:min(420px,100%);padding:30px 24px;border:1px solid rgba(255,255,255,.2);border-radius:28px;background:rgba(8,20,49,.76);box-shadow:0 22px 70px rgba(0,0,0,.4)}
+#rotateNotice .phone-icon{font-size:76px;display:block;line-height:1.2;animation:rotatePhone 2s ease-in-out infinite}
+#rotateNotice h2{font:800 32px 'Baloo 2',cursive;margin:14px 0 6px;color:#ffdc65}
+#rotateNotice p{color:#d5e5ff;font-size:16px;line-height:1.5;margin:0}
+@keyframes rotatePhone{0%,35%{transform:rotate(0)}65%,100%{transform:rotate(90deg)}}
+@media (orientation:portrait){#rotateNotice{display:flex}#app{visibility:hidden}}
+/* Make missing assets obvious instead of silently showing blank cards. */
+img{color:#fff}
+img.asset-error{object-fit:contain!important;background:repeating-linear-gradient(135deg,#273b65,#273b65 10px,#1b2b4c 10px,#1b2b4c 20px)!important;padding:12px;border:1px dashed rgba(255,255,255,.5)}
 </style>
 </head>
 <body>
+<div id="rotateNotice" role="alert" aria-live="polite"><div class="rotate-card"><span class="phone-icon">📱</span><h2>Please rotate your phone</h2><p>Dodge the X! can only be played in <strong>landscape mode</strong>.<br>Turn your phone sideways to continue playing.</p></div></div>
 <div id="app">
  <div class="stars"></div>
  <section id="loading" class="screen active">
@@ -169,6 +183,11 @@ h1,h2,h3,p{margin-top:0}h2{font:800 clamp(26px,3.5vw,42px) 'Baloo 2',cursive;mar
 <script>
 (() => {
  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+ // Asset diagnostics: relative URLs work on both a root domain and GitHub project Pages.
+ $$('img').forEach(img=>{img.addEventListener('error',()=>{img.classList.add('asset-error');img.alt='Image unavailable: '+(img.getAttribute('src')||'asset');console.error('[Dodge the X] Failed image:',img.src)});});
+ // Request landscape orientation lock where supported; the portrait blocker remains the fallback.
+ async function requestLandscapeLock(){try{if(screen.orientation?.lock)await screen.orientation.lock('landscape');}catch(_){/* iOS Safari may not support programmatic orientation lock. */}}
+ document.addEventListener('click',()=>{if(matchMedia('(orientation: landscape)').matches)requestLandscapeLock()},{once:true});
  const state={mode:1,players:[],currentPlayer:1,stream:null,sound:true};
  const names=['Purple','Green','Red','Stripes'];
  const colors=['#d17aff','#5be2a0','#ff7588','#64cfff'];
