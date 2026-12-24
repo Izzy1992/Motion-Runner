@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="screen-orientation" content="landscape">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#101b3a">
 <title>Catch the Star — Star & Meteor Edition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,15 +18,21 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;height:100dvh;min-height:0;overflow:hidden;background:var(--navy);color:var(--white);font-family:'Nunito',sans-serif}
-button{font:inherit;cursor:pointer;border:0;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-#app{position:relative;width:100%;height:var(--app-vh);min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 14%,#3d82df 0,#1d3b7d 40%,#0b142d 84%);isolation:isolate}
-#app:before{content:"";position:absolute;inset:-20%;z-index:-3;pointer-events:none;background:
+
+/* 16:9 Landscape Stage centered inside any browser/mobile viewport */
+#app{position:relative;width:100%;height:var(--app-vh);min-height:0;overflow:hidden;background:#070d20;isolation:isolate;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,calc(var(--app-vh) * 16 / 9));height:min(var(--app-vh),calc(100vw * 9 / 16));aspect-ratio:16 / 9;overflow:hidden;background:radial-gradient(ellipse at 50% 14%,#3d82df 0,#1d3b7d 40%,#0b142d 84%);box-shadow:0 24px 80px rgba(0,0,0,.65);isolation:isolate}
+#stage:before{content:"";position:absolute;inset:-20%;z-index:-3;pointer-events:none;background:
   radial-gradient(circle at 18% 24%,rgba(85,231,241,.22),transparent 34%),
   radial-gradient(circle at 84% 72%,rgba(255,109,169,.22),transparent 36%),
   radial-gradient(circle at 55% 88%,rgba(255,214,91,.14),transparent 38%);
   animation:auroraShift 18s ease-in-out infinite alternate}
 @keyframes auroraShift{0%{transform:translate3d(-2%,1%,0) scale(1)}100%{transform:translate3d(2.5%,-2%,0) scale(1.06)}}
+
+/* Pseudo-fullscreen fallback for iOS Safari / browsers blocking RequestFullscreen */
+#app.pseudo-fullscreen,#app:fullscreen,#app:-webkit-full-screen,#app:-moz-full-screen,#app:-ms-fullscreen{position:fixed;inset:0;width:100vw;height:100dvh;z-index:99990}
 
 .stars,.stars-far{position:absolute;inset:0;z-index:-2;pointer-events:none}
 .stars{background-image:radial-gradient(#fff 1.2px,transparent 1.8px),radial-gradient(#9beaff 1px,transparent 1.6px);background-size:96px 96px,148px 148px;background-position:0 0,45px 35px;opacity:.38;animation:drift 28s linear infinite}
@@ -35,35 +44,35 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 .screen.active{display:flex;animation:screenIn .38s cubic-bezier(.22,1.18,.36,1) both}
 @keyframes screenIn{from{opacity:0;transform:translateY(12px) scale(.975)}to{opacity:1;transform:none}}
 
-.panel{position:relative;width:min(1240px,100%);height:100%;max-height:100%;min-height:0;border:1px solid rgba(255,255,255,.22);background:linear-gradient(155deg,rgba(36,68,132,.88),rgba(12,24,56,.92));border-radius:26px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.22);padding:clamp(10px,1.5vw,20px);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;flex-direction:column;overflow:hidden}
+.panel{position:relative;width:100%;height:100%;max-height:100%;min-height:0;border:1px solid rgba(255,255,255,.22);background:linear-gradient(155deg,rgba(36,68,132,.88),rgba(12,24,56,.92));border-radius:22px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.22);padding:clamp(8px,1.3vw,18px);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;flex-direction:column;overflow:hidden}
 .panel:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;border-radius:inherit;background:linear-gradient(120deg,rgba(255,255,255,.08) 0%,transparent 35%,transparent 70%,rgba(85,231,241,.06) 100%)}
 .panel > *{position:relative;z-index:2}
 
-.logo{font-family:'Baloo 2',cursive;font-weight:800;line-height:.9;letter-spacing:-1.5px;text-align:center;font-size:clamp(34px,6.2vw,80px);text-shadow:0 5px 0 #153c8b,0 14px 28px rgba(0,0,0,.42);margin:0;animation:logoGlow 3.6s ease-in-out infinite}
+.logo{font-family:'Baloo 2',cursive;font-weight:800;line-height:.9;letter-spacing:-1.5px;text-align:center;font-size:clamp(30px,5.8vw,78px);text-shadow:0 5px 0 #153c8b,0 14px 28px rgba(0,0,0,.42);margin:0;animation:logoGlow 3.6s ease-in-out infinite}
 @keyframes logoGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(255,216,77,0))}50%{filter:drop-shadow(0 0 18px rgba(255,216,77,.35))}}
 .logo .dodge{color:#ffd84d}.logo .the{font-size:.64em;color:#fff}.logo .x{color:#55e7f1;-webkit-text-stroke:2px #153c8b}
-.tagline{text-align:center;color:#cfe5ff;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;font-size:clamp(10px,1.15vw,13px);margin:4px 0 6px}
-.eyebrow{color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase}
+.tagline{text-align:center;color:#cfe5ff;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;font-size:clamp(9px,1.05vw,13px);margin:3px 0 5px}
+.eyebrow{color:var(--cyan);font-size:clamp(9px,.95vw,11px);font-weight:900;letter-spacing:1.6px;text-transform:uppercase}
 h1,h2,h3,p{margin-top:0}
-h2{font:800 clamp(18px,2.3vw,30px) 'Baloo 2',cursive;margin-bottom:2px;line-height:1.05}
-h3{font:800 clamp(15px,1.7vw,20px) 'Baloo 2',cursive;margin-bottom:2px;line-height:1.05}
-.sub{color:var(--muted);font-size:clamp(11px,1.15vw,14px);margin:0;line-height:1.25}
+h2{font:800 clamp(17px,2.2vw,30px) 'Baloo 2',cursive;margin-bottom:2px;line-height:1.05}
+h3{font:800 clamp(14px,1.6vw,20px) 'Baloo 2',cursive;margin-bottom:2px;line-height:1.05}
+.sub{color:var(--muted);font-size:clamp(10.5px,1.1vw,14px);margin:0;line-height:1.22}
 
-.btn{position:relative;overflow:hidden;border-radius:14px;padding:9px 15px;font-weight:1000;letter-spacing:.25px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .14s cubic-bezier(.22,1.3,.36,1),filter .14s,box-shadow .14s;box-shadow:0 4px 0 rgba(0,0,0,.25);min-height:44px;flex-shrink:0;font-size:clamp(12px,1.2vw,14px)}
+.btn{position:relative;overflow:hidden;border-radius:14px;padding:8px 14px;font-weight:1000;letter-spacing:.25px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .14s cubic-bezier(.22,1.3,.36,1),filter .14s,box-shadow .14s;box-shadow:0 4px 0 rgba(0,0,0,.25);min-height:46px;min-width:46px;flex-shrink:0;font-size:clamp(12px,1.2vw,14px)}
 .btn:before{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-22deg);transition:left .55s ease}
 .btn:hover:not(:disabled):before{left:160%}
 .btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08)}
 .btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .btn.primary{background:linear-gradient(180deg,#ffe882,#ffb52e);color:#56330b;box-shadow:0 4px 0 #b86d18,0 10px 24px rgba(255,177,47,.32)}
 .btn.blue{background:linear-gradient(180deg,#64ebfa,#2687e8);color:#082c56;box-shadow:0 4px 0 #1557a4,0 8px 20px rgba(38,135,232,.28)}
-.btn.ghost{background:rgba(255,255,255,.09);border:1px solid var(--line);color:white;box-shadow:none}
+.btn.ghost{background:rgba(255,255,255,.11);border:1px solid var(--line);color:white;box-shadow:none}
 .btn:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.45);transform:none}
 .btn:disabled:before{display:none}
-.icon-toggle{width:44px;min-width:44px;height:44px;min-height:44px;padding:0;font-size:19px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.icon-toggle{width:46px;min-width:46px;height:46px;min-height:46px;padding:0;font-size:19px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 
 /* LOADING */
 .splash-content{width:min(900px,100%);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
-.splash-characters{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,2vw,22px);height:clamp(100px,22vh,210px);width:100%;flex-shrink:1;min-height:0;pointer-events:none}
+.splash-characters{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,2vw,22px);height:clamp(80px,21vh,205px);width:100%;flex-shrink:1;min-height:0;pointer-events:none}
 .splash-characters img{height:100%;max-width:23%;object-fit:contain;filter:drop-shadow(0 12px 14px rgba(0,0,0,.38));animation:bob 2.2s ease-in-out infinite}
 .splash-characters img:nth-child(2){animation-delay:.18s}.splash-characters img:nth-child(3){animation-delay:.36s}.splash-characters img:nth-child(4){animation-delay:.54s}
 @keyframes bob{50%{transform:translateY(-10px) rotate(1.6deg)}}
@@ -73,49 +82,48 @@ h3{font:800 clamp(15px,1.7vw,20px) 'Baloo 2',cursive;margin-bottom:2px;line-heig
 @keyframes shimmerBar{to{background-position:200% 0}}
 
 /* LOBBY */
-#lobby .panel{justify-content:space-between;align-items:center;text-align:center;gap:8px;overflow-y:auto}
-.lobby-top{width:100%;display:flex;justify-content:flex-end;gap:6px;flex-shrink:0}
-.lobby-hero{display:flex;flex-direction:column;align-items:center;min-height:0;flex:1 1 auto;justify-content:center;width:100%;gap:4px}
-.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px auto 0;max-width:680px;width:100%;flex-shrink:0;position:relative;z-index:5}
-.mode-card{position:relative;overflow:hidden;border:2px solid rgba(255,255,255,.24);background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border-radius:20px;padding:clamp(14px,2.2vh,22px) 16px;min-height:92px;text-align:center;transition:.18s cubic-bezier(.22,1.25,.36,1);display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:auto}
-.mode-card:hover,.mode-card.selected{border-color:var(--yellow);background:linear-gradient(180deg,rgba(255,214,91,.24),rgba(255,214,91,.08));transform:translateY(-3px);box-shadow:0 0 0 2px rgba(255,214,91,.2),0 14px 28px rgba(0,0,0,.3)}
-.mode-icon{font-size:clamp(28px,4vh,40px);display:block;line-height:1;margin-bottom:4px;pointer-events:none}
-.mode-card strong{font:800 clamp(18px,2.4vw,26px) 'Baloo 2',cursive;display:block;line-height:1.05;pointer-events:none}
-.mode-card small{color:var(--muted);font-weight:800;font-size:12.5px;pointer-events:none}
+#lobby .panel{justify-content:space-between;align-items:center;text-align:center;gap:6px}
+.lobby-top{width:100%;display:flex;justify-content:flex-end;gap:8px;flex-shrink:0}
+.lobby-hero{display:flex;flex-direction:column;align-items:center;min-height:0;flex:1 1 auto;justify-content:center;width:100%;gap:3px}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px auto 0;max-width:720px;width:100%;flex-shrink:0;position:relative;z-index:5}
+.mode-card{position:relative;overflow:hidden;border:2px solid rgba(255,255,255,.28);background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.07));border-radius:20px;padding:clamp(10px,1.8vh,20px) 16px;min-height:clamp(68px,13vh,104px);text-align:center;transition:.18s cubic-bezier(.22,1.25,.36,1);display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:auto}
+.mode-card:hover,.mode-card.selected{border-color:var(--yellow);background:linear-gradient(180deg,rgba(255,214,91,.26),rgba(255,214,91,.09));transform:translateY(-3px);box-shadow:0 0 0 2px rgba(255,214,91,.22),0 14px 28px rgba(0,0,0,.32)}
+.mode-icon{font-size:clamp(22px,3.8vh,38px);display:block;line-height:1;margin-bottom:3px;pointer-events:none}
+.mode-card strong{font:800 clamp(16px,2.4vw,26px) 'Baloo 2',cursive;display:block;line-height:1.05;pointer-events:none}
+.mode-card small{color:var(--muted);font-weight:800;font-size:clamp(11px,1.2vw,13px);pointer-events:none}
 .lobby-footer{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;flex-shrink:0}
 
 /* SELECTION SCREEN */
-#selection .panel{justify-content:flex-start;gap:8px;overflow:hidden}
+#selection .panel{justify-content:flex-start;gap:7px;overflow:hidden}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
 .topbar-actions{display:flex;gap:6px;align-items:center;flex-shrink:0}
-.family-reference{display:flex;gap:10px;align-items:center;padding:5px 10px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--line);flex-shrink:0}
-.family-reference img{width:68px;height:42px;object-fit:cover;object-position:center 44%;border-radius:8px;border:1.5px solid rgba(255,255,255,.25)}
-.family-reference strong{display:block;font-weight:1000;font-size:12.5px;line-height:1.15}.family-reference small{color:var(--muted);font-size:11px;line-height:1.15}
+.family-reference{display:flex;gap:10px;align-items:center;padding:4px 10px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--line);flex-shrink:0}
+.family-reference img{width:64px;height:38px;object-fit:cover;object-position:center 44%;border-radius:8px;border:1.5px solid rgba(255,255,255,.25)}
+.family-reference strong{display:block;font-weight:1000;font-size:12px;line-height:1.15}.family-reference small{color:var(--muted);font-size:10.5px;line-height:1.15}
 
-.selection-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(225px,25vw,290px);gap:10px;align-items:stretch;flex:1 1 auto;min-height:0;overflow:hidden}
+.selection-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,25vw,290px);gap:10px;align-items:stretch;flex:1 1 auto;min-height:0;overflow:hidden}
 .character-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-height:0;height:100%}
-.character-card{position:relative;min-width:0;min-height:0;height:100%;border:2px solid rgba(255,255,255,.14);border-radius:18px;padding:6px;background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.04));overflow:hidden;transition:.18s cubic-bezier(.22,1.25,.36,1);user-select:none;cursor:pointer;display:flex;flex-direction:column;touch-action:manipulation}
+.character-card{position:relative;min-width:0;min-height:0;height:100%;border:2px solid rgba(255,255,255,.15);border-radius:16px;padding:5px;background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.04));overflow:hidden;transition:.18s cubic-bezier(.22,1.25,.36,1);user-select:none;cursor:pointer;display:flex;flex-direction:column;touch-action:manipulation}
 .character-card[data-color="purple"]{--accent:#d17aff}.character-card[data-color="green"]{--accent:#5be2a0}.character-card[data-color="red"]{--accent:#ff7588}.character-card[data-color="blue"]{--accent:#64cfff}
-.character-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 26px rgba(0,0,0,.28)}
-.character-card.selected{border-color:var(--accent);background:linear-gradient(180deg,color-mix(in srgb,var(--accent),transparent 78%),rgba(255,255,255,.06));box-shadow:0 0 0 2.5px color-mix(in srgb,var(--accent),transparent 55%),0 14px 30px rgba(0,0,0,.32)}
+.character-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.character-card.selected{border-color:var(--accent);background:linear-gradient(180deg,color-mix(in srgb,var(--accent),transparent 76%),rgba(255,255,255,.06));box-shadow:0 0 0 2.5px color-mix(in srgb,var(--accent),transparent 52%),0 12px 26px rgba(0,0,0,.32)}
 .card-images{display:grid;grid-template-columns:.82fr 1fr;gap:3px;align-items:end;flex:1 1 auto;min-height:0;pointer-events:none}
-.photo-wrap,.toon-wrap{height:100%;min-width:0;border-radius:10px;overflow:hidden;position:relative;background:rgba(255,255,255,.09)}
+.photo-wrap,.toon-wrap{height:100%;min-width:0;border-radius:9px;overflow:hidden;position:relative;background:rgba(255,255,255,.09)}
 .photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
 .toon-wrap{display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(ellipse at 50% 65%,color-mix(in srgb,var(--accent),transparent 65%),transparent 72%)}
 .toon-wrap img{height:100%;width:100%;object-fit:contain;object-position:center bottom}
-.image-label{position:absolute;left:2px;right:2px;bottom:2px;text-align:center;font-size:7.5px;font-weight:1000;letter-spacing:.25px;text-shadow:0 1px 3px #000;background:rgba(0,0,0,.52);border-radius:4px;padding:1.5px}
-.character-name{font:800 clamp(13px,1.45vw,18px) 'Baloo 2',cursive;text-align:center;margin:4px 0 0;line-height:1;flex-shrink:0;pointer-events:none}
-.player-pill{font-size:9px;font-weight:1000;text-align:center;color:var(--accent);text-transform:uppercase;letter-spacing:.8px;min-height:12px;margin-top:2px;flex-shrink:0;pointer-events:none}
+.image-label{position:absolute;left:2px;right:2px;bottom:2px;text-align:center;font-size:7px;font-weight:1000;letter-spacing:.25px;text-shadow:0 1px 3px #000;background:rgba(0,0,0,.55);border-radius:4px;padding:1px}
+.character-name{font:800 clamp(12px,1.4vw,18px) 'Baloo 2',cursive;text-align:center;margin:3px 0 0;line-height:1;flex-shrink:0;pointer-events:none}
+.player-pill{font-size:8.5px;font-weight:1000;text-align:center;color:var(--accent);text-transform:uppercase;letter-spacing:.7px;min-height:12px;margin-top:2px;flex-shrink:0;pointer-events:none}
 
-.selection-side{border-radius:18px;background:rgba(5,14,35,.82);border:1px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:6px;min-height:0;overflow-y:auto}
-.camera-box{position:relative;flex:0 0 84px;background:#071022;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.18)}
+.selection-side{border-radius:16px;background:rgba(5,14,35,.84);border:1px solid var(--line);padding:9px;display:flex;flex-direction:column;gap:5px;min-height:0;overflow:hidden}
+.camera-box{position:relative;flex:0 0 64px;background:#071022;border-radius:11px;overflow:hidden;border:1px solid rgba(255,255,255,.18)}
 .camera-box video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none!important}
-.camera-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:#9eb5d8;padding:4px 6px;font-size:10px;line-height:1.15}
-.camera-placeholder b{font-size:15px;margin-bottom:1px}
-.player-slots{display:grid;gap:4px;flex-shrink:0}.slot{padding:5px 8px;border-radius:9px;background:rgba(255,255,255,.08);font-size:11px;display:flex;justify-content:space-between;align-items:center}
-.status{font-size:10px;color:var(--muted);line-height:1.2;margin:0;flex-shrink:0}.status strong{color:var(--cyan)}
-.select-actions{display:grid;grid-template-columns:1fr;gap:6px;margin-top:auto;flex-shrink:0}
-.select-actions .btn{min-height:44px;padding:8px 10px;font-size:13px;width:100%}
+.camera-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:#9eb5d8;padding:3px 6px;font-size:9.5px;line-height:1.1}
+.player-slots{display:grid;gap:3px;flex-shrink:0}.slot{padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.08);font-size:10.5px;display:flex;justify-content:space-between;align-items:center}
+.status{font-size:9.5px;color:var(--muted);line-height:1.15;margin:0;flex-shrink:0}.status strong{color:var(--cyan)}
+.select-actions{display:grid;grid-template-columns:1fr;gap:5px;margin-top:auto;flex-shrink:0}
+.select-actions .btn{min-height:44px;padding:6px 10px;font-size:12.5px;width:100%}
 
 /* GAMEPLAY ARENA */
 #liveBackground{display:none!important}
@@ -125,13 +133,13 @@ h3{font:800 clamp(15px,1.7vw,20px) 'Baloo 2',cursive;margin-bottom:2px;line-heig
 .game-scene.theme-2{background:linear-gradient(180deg,#768eff 0%,#f9bce8 52%,#7ed1b6 53%,#2d7477 100%)}
 .game-scene.theme-3{background:linear-gradient(180deg,#ffbd6b 0%,#ffe5a8 53%,#82ca99 54%,#3c8a66 100%)}
 .game-scene.theme-4{background:linear-gradient(180deg,#5dc8e8 0%,#d5f6ff 54%,#77c4eb 55%,#2b6e98 100%)}
-.scene-sun{position:absolute;width:clamp(54px,7.5vw,106px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffffff 0%,#fff2a8 52%,#ffbe4f 100%);top:7%;right:10%;box-shadow:0 0 65px rgba(255,242,168,.85),0 0 120px rgba(255,200,80,.35);animation:sunPulse 6s ease-in-out infinite}
+.scene-sun{position:absolute;width:clamp(46px,7vw,100px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffffff 0%,#fff2a8 52%,#ffbe4f 100%);top:7%;right:10%;box-shadow:0 0 65px rgba(255,242,168,.85);animation:sunPulse 6s ease-in-out infinite}
 @keyframes sunPulse{0%,100%{transform:scale(.96)}50%{transform:scale(1.07)}}
 .scene-clouds{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.cloud{position:absolute;background:rgba(255,255,255,.78);border-radius:99px;box-shadow:0 6px 18px rgba(255,255,255,.22);animation:cloudDrift var(--dur,28s) linear infinite}
+.cloud{position:absolute;background:rgba(255,255,255,.78);border-radius:99px;animation:cloudDrift var(--dur,28s) linear infinite}
 .cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}
 .cloud:before{width:55%;height:140%;top:-55%;left:14%}.cloud:after{width:45%;height:115%;top:-40%;right:15%}
-@keyframes cloudDrift{from{transform:translateX(-200px)}to{transform:translateX(calc(100vw + 240px))}}
+@keyframes cloudDrift{from{transform:translateX(-200px)}to{transform:translateX(calc(100% + 240px))}}
 .scene-hills{position:absolute;inset:41% -10% 20%;background:
   radial-gradient(ellipse at 14% 100%,#66c48a 0 36%,transparent 37%),
   radial-gradient(ellipse at 56% 100%,#3c9a76 0 42%,transparent 43%),
@@ -145,22 +153,22 @@ h3{font:800 clamp(15px,1.7vw,20px) 'Baloo 2',cursive;margin-bottom:2px;line-heig
 .scene-decor{position:absolute;inset:0;pointer-events:none}
 .preview-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(3,9,23,.52) 100%)}
 
-.hud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;z-index:12;flex-wrap:wrap}
+.hud{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;z-index:12;flex-wrap:wrap}
 .score-group{display:flex;gap:6px;flex-wrap:wrap}
-.score-chip,.timer-chip{background:rgba(7,17,42,.82);border:1px solid rgba(255,255,255,.26);border-radius:15px;padding:6px 13px;backdrop-filter:blur(12px);box-shadow:0 10px 26px rgba(0,0,0,.28);transition:transform .16s ease}
+.score-chip,.timer-chip{background:rgba(7,17,42,.84);border:1px solid rgba(255,255,255,.26);border-radius:14px;padding:5px 12px;backdrop-filter:blur(12px);box-shadow:0 10px 26px rgba(0,0,0,.28);transition:transform .16s ease}
 .score-chip.bump{transform:scale(1.12)}
-.score-chip b{display:block;font:800 22px 'Baloo 2',cursive;line-height:1}
-.score-chip small,.timer-chip small{font-size:9px;letter-spacing:1px;color:#bcd0f1;font-weight:1000;text-transform:uppercase}
-.timer-chip{text-align:center;min-width:96px}.timer-chip b{font:800 22px 'Baloo 2',cursive;display:block;color:var(--yellow);line-height:1.05}
+.score-chip b{display:block;font:800 20px 'Baloo 2',cursive;line-height:1}
+.score-chip small,.timer-chip small{font-size:8.5px;letter-spacing:1px;color:#bcd0f1;font-weight:1000;text-transform:uppercase}
+.timer-chip{text-align:center;min-width:90px}.timer-chip b{font:800 20px 'Baloo 2',cursive;display:block;color:var(--yellow);line-height:1.05}
 .timer-chip.urgent b{color:#ff7588;animation:urgentPulse .5s ease-in-out infinite alternate}
 @keyframes urgentPulse{from{transform:scale(1)}to{transform:scale(1.12)}}
 .hud-actions{display:flex;gap:6px;align-items:center}
-.hud-actions .btn{min-height:42px;padding:6px 12px;font-size:12.5px}
+.hud-actions .btn{min-height:44px;padding:6px 12px;font-size:12px}
 
 #playCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 
 .avatar-layer{position:absolute;inset:0;pointer-events:none;z-index:6}
-.avatar-unit{position:absolute;bottom:9%;width:clamp(102px,15vw,178px);height:clamp(132px,31vh,258px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;filter:drop-shadow(0 12px 12px rgba(0,0,0,.38));transition:left .07s linear}
+.avatar-unit{position:absolute;bottom:13%;width:clamp(88px,14vw,170px);height:clamp(112px,29vh,248px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;filter:drop-shadow(0 12px 12px rgba(0,0,0,.38));transition:left .06s linear}
 .avatar-unit:after{content:"";position:absolute;bottom:-6px;width:68%;height:14px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.45),transparent 72%);filter:blur(2px)}
 .avatar-unit.moving .avatar-img{animation:strideBob .28s ease-in-out infinite}
 @keyframes strideBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(var(--tilt,2deg))}}
@@ -168,15 +176,15 @@ h3{font:800 clamp(15px,1.7vw,20px) 'Baloo 2',cursive;margin-bottom:2px;line-heig
 .avatar-unit.mood-sad{animation:sadShake .45s ease}
 @keyframes happyBounce{0%,100%{transform:translateX(-50%) scale(1)}45%{transform:translateX(-50%) translateY(-20px) scale(1.12)}}
 @keyframes sadShake{0%,100%{transform:translateX(-50%) rotate(0)}25%{transform:translateX(-50%) rotate(-9deg)}75%{transform:translateX(-50%) rotate(9deg)}}
-.avatar-tag{font-size:10.5px;font-weight:1000;padding:2px 9px;border-radius:99px;margin-bottom:2px;background:rgba(7,17,42,.86);border:1.5px solid currentColor;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.avatar-tag{font-size:10px;font-weight:1000;padding:2px 8px;border-radius:99px;margin-bottom:2px;background:rgba(7,17,42,.86);border:1.5px solid currentColor;white-space:nowrap}
 .avatar-body-wrap{position:relative;width:100%;flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center}
 .avatar-img{height:100%;max-width:100%;object-fit:contain;object-position:center bottom}
 .avatar-fallback{width:78%;height:88%;border-radius:28px 28px 18px 18px;display:none;align-items:center;justify-content:center;border:3px solid #fff;font-family:'Baloo 2',cursive;font-weight:800;font-size:26px;color:#0d1c3d}
 .avatar-unit.no-img .avatar-img{display:none}.avatar-unit.no-img .avatar-fallback{display:flex}
-.expression-badge{position:absolute;top:16%;left:50%;transform:translateX(-50%) scale(0);width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.97);box-shadow:0 8px 22px rgba(0,0,0,.36);opacity:0;transition:transform .2s cubic-bezier(.22,1.3,.36,1),opacity .2s ease;pointer-events:none;font-size:26px}
+.expression-badge{position:absolute;top:16%;left:50%;transform:translateX(-50%) scale(0);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.97);box-shadow:0 8px 22px rgba(0,0,0,.36);opacity:0;transition:transform .2s cubic-bezier(.22,1.3,.36,1),opacity .2s ease;pointer-events:none;font-size:24px}
 .avatar-unit.mood-happy .expression-badge,.avatar-unit.mood-sad .expression-badge{opacity:1;transform:translateX(-50%) scale(1)}
 
-.float-delta{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-family:'Baloo 2',cursive;font-weight:800;font-size:30px;text-shadow:0 3px 0 rgba(0,0,0,.5);pointer-events:none;animation:deltaRise .78s ease-out forwards}
+.float-delta{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-family:'Baloo 2',cursive;font-weight:800;font-size:28px;text-shadow:0 3px 0 rgba(0,0,0,.5);pointer-events:none;animation:deltaRise .78s ease-out forwards}
 .float-delta.plus{color:#ffe66d}.float-delta.minus{color:#ff7a90}
 @keyframes deltaRise{0%{opacity:1;transform:translate(-50%,0) scale(.8)}100%{opacity:0;transform:translate(-50%,-58px) scale(1.26)}}
 
@@ -185,9 +193,12 @@ h3{font:800 clamp(15px,1.7vw,20px) 'Baloo 2',cursive;margin-bottom:2px;line-heig
 .countdown-num{font-family:'Baloo 2',cursive;font-weight:800;font-size:clamp(72px,17vw,165px);color:var(--yellow);text-shadow:0 8px 0 #b86d10,0 0 48px rgba(255,217,82,.92);animation:popNum .7s cubic-bezier(.22,1.28,.36,1) both}
 @keyframes popNum{0%{transform:scale(.35);opacity:0}65%{transform:scale(1.14);opacity:1}100%{transform:scale(1);opacity:1}}
 
-.tracking-status{position:absolute;left:50%;bottom:62px;transform:translateX(-50%);z-index:11;background:rgba(8,20,45,.72);color:white;border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:4px 12px;font-size:11px;pointer-events:none;white-space:nowrap}
-.game-bottom{position:absolute;bottom:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:12}
-.demo-note{background:rgba(7,17,42,.82);border:1px solid var(--line);padding:7px 12px;border-radius:12px;font-size:11px;color:#d7e6ff}
+.tracking-status{position:absolute;left:50%;bottom:66px;transform:translateX(-50%);z-index:11;background:rgba(8,20,45,.72);color:white;border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:3px 12px;font-size:10.5px;pointer-events:none;white-space:nowrap}
+.game-bottom{position:absolute;bottom:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:12}
+.touch-pad{display:flex;gap:6px;align-items:center}
+.pad-btn{width:56px;height:48px;border-radius:14px;background:rgba(7,17,42,.82);border:1.5px solid rgba(255,255,255,.32);font-size:18px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
+.pad-btn.active{background:rgba(255,214,91,.35);border-color:var(--yellow);transform:scale(.95)}
+.demo-note{background:rgba(7,17,42,.82);border:1px solid var(--line);padding:6px 11px;border-radius:12px;font-size:10.5px;color:#d7e6ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* RESULTS */
 #results .panel{position:relative;overflow:hidden;justify-content:space-between;align-items:center;text-align:center;gap:6px}
@@ -195,15 +206,15 @@ h3{font:800 clamp(15px,1.7vw,20px) 'Baloo 2',cursive;margin-bottom:2px;line-heig
 #results .panel > :not(.confetti-layer){position:relative;z-index:2}
 .confetti-piece{position:absolute;top:-24px;border-radius:4px;animation:confettiFall var(--dur,3.2s) linear infinite;opacity:.92}
 @keyframes confettiFall{to{transform:translateY(calc(100vh + 60px)) rotate(540deg)}}
-.winner-banner{display:inline-flex;align-items:center;gap:8px;padding:5px 18px;border-radius:99px;background:linear-gradient(90deg,rgba(255,214,91,.34),rgba(85,231,241,.34));border:2px solid var(--yellow);color:var(--yellow);font-weight:900;font-size:clamp(14px,1.8vw,20px);margin:0 auto;box-shadow:0 0 24px rgba(255,214,91,.28);animation:bob 1.6s ease-in-out infinite}
-.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 auto;max-width:740px;width:100%;flex:1 1 auto;min-height:0;align-items:stretch}
-.result-card{position:relative;border:2px solid var(--line);background:rgba(255,255,255,.08);border-radius:20px;padding:10px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+.winner-banner{display:inline-flex;align-items:center;gap:8px;padding:5px 18px;border-radius:99px;background:linear-gradient(90deg,rgba(255,214,91,.34),rgba(85,231,241,.34));border:2px solid var(--yellow);color:var(--yellow);font-weight:900;font-size:clamp(13px,1.8vw,20px);margin:0 auto;animation:bob 1.6s ease-in-out infinite}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 auto;max-width:740px;width:100%;flex:1 1 auto;min-height:0;align-items:stretch}
+.result-card{position:relative;border:2px solid var(--line);background:rgba(255,255,255,.08);border-radius:18px;padding:8px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
 .result-card.winner{border-color:var(--yellow);background:linear-gradient(180deg,rgba(255,214,91,.26),rgba(255,255,255,.08));box-shadow:0 0 34px rgba(255,214,91,.36)}
-.crown{font-size:24px;line-height:1}.result-card img{flex:1 1 auto;min-height:0;max-height:110px;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
-.result-score{font:800 clamp(26px,3.8vw,38px) 'Baloo 2',cursive;color:var(--yellow);line-height:1}
+.crown{font-size:22px;line-height:1}.result-card img{flex:1 1 auto;min-height:0;max-height:100px;max-width:100%;object-fit:contain}
+.result-score{font:800 clamp(24px,3.6vw,36px) 'Baloo 2',cursive;color:var(--yellow);line-height:1}
 .actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;flex-shrink:0}
 
-.modal{position:absolute;inset:0;background:rgba(2,8,22,.78);display:none;align-items:center;justify-content:center;padding:14px;z-index:25;backdrop-filter:blur(8px)}.modal.open{display:flex}.modal-card{width:min(580px,100%);max-height:100%;overflow:hidden;padding:18px 22px;border:1px solid var(--line);border-radius:22px;background:#182d5b;box-shadow:var(--shadow)}.modal-card p{margin:0 0 6px;font-size:13px}
+.modal{position:absolute;inset:0;background:rgba(2,8,22,.78);display:none;align-items:center;justify-content:center;padding:14px;z-index:25;backdrop-filter:blur(8px)}.modal.open{display:flex}.modal-card{width:min(580px,100%);max-height:100%;overflow:auto;padding:18px 22px;border:1px solid var(--line);border-radius:22px;background:#182d5b;box-shadow:var(--shadow)}.modal-card p{margin:0 0 6px;font-size:13px}
 .toast{position:absolute;left:50%;bottom:14px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:35;background:#fff;color:#12254b;padding:8px 16px;border-radius:30px;font-weight:1000;box-shadow:var(--shadow);transition:.25s;white-space:nowrap;font-size:12px}.toast.show{opacity:1;transform:translate(-50%,0)}
 
 #rotateNotice{display:none;position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at 50% 20%,#285ca8,#101a38 72%);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}
@@ -215,158 +226,167 @@ img.asset-error{opacity:.25}
 </style>
 </head>
 <body>
-<div id="rotateNotice" role="alert" aria-live="polite"><div class="rotate-card"><span class="phone-icon">📱</span><h2>Please rotate your phone</h2><p>Catch the Star can only be played in <strong>landscape mode</strong>.<br>Turn your phone sideways to continue playing.</p></div></div>
+<div id="rotateNotice" role="alert" aria-live="polite"><div class="rotate-card"><span class="phone-icon">📱</span><h2>Please rotate your phone</h2><p>Catch the Star is designed for <strong>16:9 landscape mode</strong>.<br>Turn your phone sideways to play.</p></div></div>
 <div id="app">
-  <div class="stars-far"></div>
-  <div class="stars"></div>
+  <div id="stage">
+    <div class="stars-far"></div>
+    <div class="stars"></div>
 
-  <!-- SCREEN 1: LOADING -->
-  <section id="loading" class="screen active">
-    <div class="splash-content">
-      <div class="eyebrow">A family motion game</div>
-      <h1 class="logo"><span class="dodge">CATCH</span> <span class="the">the</span> <span class="x">STAR</span></h1>
-      <p class="tagline">Catch Stars • Dodge Meteors • 30s Showdown!</p>
-      <div class="splash-characters">
-        <img src="assets/characters/cartoon_1.png" alt="">
-        <img src="assets/characters/cartoon_2.png" alt="">
-        <img src="assets/characters/cartoon_3.png" alt="">
-        <img src="assets/characters/cartoon_4.png" alt="">
-      </div>
-      <div class="loading-track"><div class="loading-fill" id="loadingFill"></div></div>
-      <p class="sub">Getting the arena ready…</p>
-      <button type="button" class="btn ghost" id="skipLoading">Skip intro</button>
-    </div>
-  </section>
-
-  <!-- SCREEN 2: LOBBY -->
-  <section id="lobby" class="screen">
-    <div class="panel">
-      <div class="lobby-top">
-        <button type="button" class="btn ghost icon-toggle" id="soundBtn" aria-label="Mute sound effects" title="Sound effects">🔊</button>
-        <button type="button" class="btn ghost icon-toggle" id="musicBtn" aria-label="Mute music" title="Background music">♫</button>
-        <button type="button" class="btn ghost icon-toggle fs-btn" aria-label="Enter full screen" title="Full screen">⛶</button>
-      </div>
-      <div class="lobby-hero">
-        <div class="eyebrow">The family challenge starts here</div>
+    <!-- SCREEN 1: LOADING -->
+    <section id="loading" class="screen active">
+      <div class="splash-content">
+        <div class="eyebrow">A family motion game</div>
         <h1 class="logo"><span class="dodge">CATCH</span> <span class="the">the</span> <span class="x">STAR</span></h1>
-        <p class="tagline">30-Second Game • ⭐ +1 pt • ☄️ -1 pt</p>
-        <div class="splash-characters" style="height:clamp(74px,16vh,140px)">
-          <img src="assets/characters/cartoon_1.png" alt="Afeeya">
-          <img src="assets/characters/cartoon_2.png" alt="Hayyan">
-          <img src="assets/characters/cartoon_3.png" alt="Alina">
-          <img src="assets/characters/cartoon_4.png" alt="Isaac">
+        <p class="tagline">Catch Stars • Dodge Meteors • 30s Showdown!</p>
+        <div class="splash-characters">
+          <img src="assets/characters/cartoon_1.png" alt="">
+          <img src="assets/characters/cartoon_2.png" alt="">
+          <img src="assets/characters/cartoon_3.png" alt="">
+          <img src="assets/characters/cartoon_4.png" alt="">
         </div>
-        <h2>Who's playing today?</h2>
-        <p class="sub">Tap 1 PLAYER or 2 PLAYERS to pick characters and start.</p>
-        <div class="menu-grid">
-          <button type="button" class="mode-card" data-mode="1"><span class="mode-icon">🧒</span><strong>1 PLAYER</strong><small>Solo 30s run</small></button>
-          <button type="button" class="mode-card" data-mode="2"><span class="mode-icon">🧑‍🤝‍🧑</span><strong>2 PLAYERS</strong><small>Most points wins!</small></button>
-        </div>
+        <div class="loading-track"><div class="loading-fill" id="loadingFill"></div></div>
+        <p class="sub">Getting the 16:9 arena ready…</p>
+        <button type="button" class="btn ghost" id="skipLoading">Skip intro</button>
       </div>
-      <div class="lobby-footer">
-        <button type="button" class="btn ghost" id="howBtn">❔ How to play</button>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SCREEN 3: CHARACTER & CAMERA SETUP -->
-  <section id="selection" class="screen">
-    <div class="panel">
-      <div class="topbar">
+    <!-- SCREEN 2: LOBBY -->
+    <section id="lobby" class="screen">
+      <div class="panel">
+        <div class="lobby-top">
+          <button type="button" class="btn ghost icon-toggle" id="soundBtn" aria-label="Mute sound effects" title="Sound effects">🔊</button>
+          <button type="button" class="btn ghost icon-toggle" id="musicBtn" aria-label="Mute music" title="Background music">♫</button>
+          <button type="button" class="btn ghost icon-toggle fs-btn" aria-label="Toggle full screen" title="Full screen">⛶</button>
+        </div>
+        <div class="lobby-hero">
+          <div class="eyebrow">The family challenge starts here</div>
+          <h1 class="logo"><span class="dodge">CATCH</span> <span class="the">the</span> <span class="x">STAR</span></h1>
+          <p class="tagline">30-Second Game • ⭐ +1 pt • ☄️ -1 pt</p>
+          <div class="splash-characters" style="height:clamp(64px,15vh,130px)">
+            <img src="assets/characters/cartoon_1.png" alt="Afeeya">
+            <img src="assets/characters/cartoon_2.png" alt="Hayyan">
+            <img src="assets/characters/cartoon_3.png" alt="Alina">
+            <img src="assets/characters/cartoon_4.png" alt="Isaac">
+          </div>
+          <h2>Who's playing today?</h2>
+          <p class="sub">Tap 1 PLAYER or 2 PLAYERS to pick characters and start.</p>
+          <div class="menu-grid">
+            <button type="button" class="mode-card" data-mode="1"><span class="mode-icon">🧒</span><strong>1 PLAYER</strong><small>Solo 30s run</small></button>
+            <button type="button" class="mode-card" data-mode="2"><span class="mode-icon">🧑‍🤝‍🧑</span><strong>2 PLAYERS</strong><small>Most points wins!</small></button>
+          </div>
+        </div>
+        <div class="lobby-footer">
+          <button type="button" class="btn ghost" id="howBtn">❔ How to play</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: CHARACTER & CAMERA SETUP -->
+    <section id="selection" class="screen">
+      <div class="panel">
+        <div class="topbar">
+          <div>
+            <div class="eyebrow">Make it yours</div>
+            <h2>Choose your character</h2>
+            <p class="sub" id="selectionSub">Tap a character card to select. Camera is optional.</p>
+          </div>
+          <div class="topbar-actions">
+            <button type="button" class="btn ghost icon-toggle fs-btn" aria-label="Toggle full screen" title="Full screen">⛶</button>
+            <button type="button" class="btn ghost" id="backLobby">← Back</button>
+          </div>
+        </div>
+        <div class="family-reference">
+          <img src="assets/family_reference.jpg" alt="Original reference photo of Afeeya, Hayyan, Alina and Isaac">
+          <div><strong>Find yourself in the picture!</strong><small>Compare the original photo with each cartoon version below.</small></div>
+        </div>
+        <div class="selection-layout">
+          <div class="character-grid" id="characterGrid">
+            <article class="character-card" data-id="0" data-color="purple"><div class="card-images"><div class="photo-wrap"><img src="assets/characters/original_1.jpg" alt="Original photo reference: Afeeya"><span class="image-label">ORIGINAL</span></div><div class="toon-wrap"><img src="assets/characters/cartoon_1.png" alt="Afeeya cartoon character"><span class="image-label">CARTOON</span></div></div><div class="character-name">Afeeya</div><div class="player-pill" id="pill0">AVAILABLE</div></article>
+            <article class="character-card" data-id="1" data-color="green"><div class="card-images"><div class="photo-wrap"><img src="assets/characters/original_2.jpg" alt="Original photo reference: Hayyan"><span class="image-label">ORIGINAL</span></div><div class="toon-wrap"><img src="assets/characters/cartoon_2.png" alt="Hayyan cartoon character"><span class="image-label">CARTOON</span></div></div><div class="character-name">Hayyan</div><div class="player-pill" id="pill1">AVAILABLE</div></article>
+            <article class="character-card" data-id="2" data-color="red"><div class="card-images"><div class="photo-wrap"><img src="assets/characters/original_3.jpg" alt="Original photo reference: Alina"><span class="image-label">ORIGINAL</span></div><div class="toon-wrap"><img src="assets/characters/cartoon_3.png" alt="Alina cartoon character"><span class="image-label">CARTOON</span></div></div><div class="character-name">Alina</div><div class="player-pill" id="pill2">AVAILABLE</div></article>
+            <article class="character-card" data-id="3" data-color="blue"><div class="card-images"><div class="photo-wrap"><img src="assets/characters/original_4.jpg" alt="Original photo reference: Isaac"><span class="image-label">ORIGINAL</span></div><div class="toon-wrap"><img src="assets/characters/cartoon_4.png" alt="Isaac cartoon character"><span class="image-label">CARTOON</span></div></div><div class="character-name">Isaac</div><div class="player-pill" id="pill3">AVAILABLE</div></article>
+          </div>
+          <aside class="selection-side">
+            <div class="camera-box">
+              <video id="selectionVideo" autoplay muted playsinline></video>
+              <div class="camera-placeholder" id="cameraPlaceholder"><b>◎</b><strong>Motion sensor</strong><span>Optional</span></div>
+            </div>
+            <div class="player-slots" id="playerSlots"></div>
+            <p class="status" id="cameraStatus">Camera off — touch pads or keys.</p>
+            <div class="select-actions">
+              <button type="button" class="btn ghost" id="autoPickBtn">✨ Auto-pick</button>
+              <button type="button" class="btn blue" id="cameraBtn">📷 Enable camera</button>
+              <button type="button" class="btn primary" id="startPreview">START 30s GAME →</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: RESULTS & WINNER CELEBRATION -->
+    <section id="results" class="screen">
+      <div class="panel">
+        <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
         <div>
-          <div class="eyebrow">Make it yours</div>
-          <h2>Choose your character</h2>
-          <p class="sub" id="selectionSub">Tap a character card to select. Camera is optional.</p>
+          <div class="eyebrow">30-Second Game Complete!</div>
+          <div class="winner-banner" id="winnerBanner">🏆 Champion!</div>
+          <h2 id="resultsHeading">Celebration Time!</h2>
         </div>
-        <div class="topbar-actions">
-          <button type="button" class="btn ghost icon-toggle fs-btn" aria-label="Enter full screen" title="Full screen">⛶</button>
-          <button type="button" class="btn ghost" id="backLobby">← Back</button>
+        <div class="result-grid" id="resultGrid"></div>
+        <div class="actions">
+          <button type="button" class="btn primary" id="playAgain">↻ Pick Character Again</button>
+          <button type="button" class="btn ghost" id="mainMenu">⌂ Back to Loading</button>
+          <button type="button" class="btn ghost icon-toggle fs-btn" aria-label="Toggle full screen" title="Full screen">⛶</button>
         </div>
       </div>
-      <div class="family-reference">
-        <img src="assets/family_reference.jpg" alt="Original reference photo of Afeeya, Hayyan, Alina and Isaac">
-        <div><strong>Find yourself in the picture!</strong><small>Compare the original photo with each cartoon version below.</small></div>
-      </div>
-      <div class="selection-layout">
-        <div class="character-grid" id="characterGrid">
-          <article class="character-card" data-id="0" data-color="purple"><div class="card-images"><div class="photo-wrap"><img src="assets/characters/original_1.jpg" alt="Original photo reference: Afeeya"><span class="image-label">ORIGINAL</span></div><div class="toon-wrap"><img src="assets/characters/cartoon_1.png" alt="Afeeya cartoon character"><span class="image-label">CARTOON</span></div></div><div class="character-name">Afeeya</div><div class="player-pill" id="pill0">AVAILABLE</div></article>
-          <article class="character-card" data-id="1" data-color="green"><div class="card-images"><div class="photo-wrap"><img src="assets/characters/original_2.jpg" alt="Original photo reference: Hayyan"><span class="image-label">ORIGINAL</span></div><div class="toon-wrap"><img src="assets/characters/cartoon_2.png" alt="Hayyan cartoon character"><span class="image-label">CARTOON</span></div></div><div class="character-name">Hayyan</div><div class="player-pill" id="pill1">AVAILABLE</div></article>
-          <article class="character-card" data-id="2" data-color="red"><div class="card-images"><div class="photo-wrap"><img src="assets/characters/original_3.jpg" alt="Original photo reference: Alina"><span class="image-label">ORIGINAL</span></div><div class="toon-wrap"><img src="assets/characters/cartoon_3.png" alt="Alina cartoon character"><span class="image-label">CARTOON</span></div></div><div class="character-name">Alina</div><div class="player-pill" id="pill2">AVAILABLE</div></article>
-          <article class="character-card" data-id="3" data-color="blue"><div class="card-images"><div class="photo-wrap"><img src="assets/characters/original_4.jpg" alt="Original photo reference: Isaac"><span class="image-label">ORIGINAL</span></div><div class="toon-wrap"><img src="assets/characters/cartoon_4.png" alt="Isaac cartoon character"><span class="image-label">CARTOON</span></div></div><div class="character-name">Isaac</div><div class="player-pill" id="pill3">AVAILABLE</div></article>
-        </div>
-        <aside class="selection-side">
-          <div class="camera-box">
-            <video id="selectionVideo" autoplay muted playsinline></video>
-            <div class="camera-placeholder" id="cameraPlaceholder"><b>◎</b><strong>Motion sensor</strong><span>Optional</span></div>
-          </div>
-          <div class="player-slots" id="playerSlots"></div>
-          <p class="status" id="cameraStatus">Camera off — use ←/→, A/D, or J/L.</p>
-          <div class="select-actions">
-            <button type="button" class="btn ghost" id="autoPickBtn">✨ Auto-pick</button>
-            <button type="button" class="btn blue" id="cameraBtn">📷 Enable camera</button>
-            <button type="button" class="btn primary" id="startPreview">START 30s GAME →</button>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SCREEN 4: RESULTS & WINNER CELEBRATION -->
-  <section id="results" class="screen">
-    <div class="panel">
-      <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
-      <div>
-        <div class="eyebrow">30-Second Game Complete!</div>
-        <div class="winner-banner" id="winnerBanner">🏆 Champion!</div>
-        <h2 id="resultsHeading">Celebration Time!</h2>
+    <!-- ANIMATED GAMEPLAY ARENA -->
+    <div id="gamePreview" class="game-preview">
+      <video id="liveBackground" autoplay muted playsinline aria-hidden="true"></video>
+      <div id="gameScene" class="game-scene theme-1">
+        <div class="scene-sun"></div>
+        <div class="scene-clouds" id="sceneClouds"></div>
+        <div class="scene-hills"></div>
+        <div class="scene-ground"></div>
+        <div class="scene-decor" id="sceneDecor"></div>
       </div>
-      <div class="result-grid" id="resultGrid"></div>
-      <div class="actions">
-        <button type="button" class="btn primary" id="playAgain">↻ Pick Character Again</button>
-        <button type="button" class="btn ghost" id="mainMenu">⌂ Back to Loading</button>
-        <button type="button" class="btn ghost icon-toggle fs-btn" aria-label="Enter full screen" title="Full screen">⛶</button>
+      <div class="preview-vignette"></div>
+      <canvas id="playCanvas"></canvas>
+      <div class="hud" id="gameHud"></div>
+      <div class="avatar-layer" id="avatarLayer"></div>
+      <div class="tracking-status" id="trackingStatus">Touch pads or keyboard ready</div>
+      <div class="game-bottom">
+        <div class="touch-pad" aria-label="Player 1 controls">
+          <button type="button" class="pad-btn" id="p1Left" aria-label="Player 1 move left">◀</button>
+          <button type="button" class="pad-btn" id="p1Right" aria-label="Player 1 move right">▶</button>
+        </div>
+        <div class="demo-note">⭐ +1 pt • ☄️ -1 pt • 30s</div>
+        <div class="touch-pad" id="p2Pad" aria-label="Player 2 controls" style="display:none">
+          <button type="button" class="pad-btn" id="p2Left" aria-label="Player 2 move left">◀</button>
+          <button type="button" class="pad-btn" id="p2Right" aria-label="Player 2 move right">▶</button>
+        </div>
+        <button type="button" class="btn primary" id="finishPreview">Finish Early</button>
+      </div>
+      <div class="countdown-overlay" id="countdownOverlay">
+        <div class="countdown-num" id="countdownNum">3</div>
       </div>
     </div>
-  </section>
 
-  <!-- ANIMATED GAMEPLAY ARENA -->
-  <div id="gamePreview" class="game-preview">
-    <video id="liveBackground" autoplay muted playsinline aria-hidden="true"></video>
-    <div id="gameScene" class="game-scene theme-1">
-      <div class="scene-sun"></div>
-      <div class="scene-clouds" id="sceneClouds"></div>
-      <div class="scene-hills"></div>
-      <div class="scene-ground"></div>
-      <div class="scene-decor" id="sceneDecor"></div>
+    <!-- HOW TO PLAY MODAL -->
+    <div class="modal" id="howModal">
+      <div class="modal-card">
+        <div class="eyebrow">How to play</div>
+        <h2>Ready, set, catch!</h2>
+        <p>1. Choose 1 or 2 players.</p>
+        <p>2. Tap a character card (or tap <strong>Auto-pick</strong>).</p>
+        <p>3. Use the on-screen ◀/▶ pads (or ←/→, A/D, J/L) for 30 seconds.</p>
+        <p>4. Touch a <strong>star</strong> for <strong>+1 point</strong>; hit a <strong>meteor</strong> for <strong>-1 point</strong> (min 0).</p>
+        <div class="actions"><button type="button" class="btn primary" id="closeHow">Got it!</button></div>
+      </div>
     </div>
-    <div class="preview-vignette"></div>
-    <canvas id="playCanvas"></canvas>
-    <div class="hud" id="gameHud"></div>
-    <div class="avatar-layer" id="avatarLayer"></div>
-    <div class="tracking-status" id="trackingStatus">Keyboard controls ready (←/→, A/D, J/L)</div>
-    <div class="game-bottom">
-      <div class="demo-note">MOVE LEFT/RIGHT (←/→, A/D, J/L) • ⭐ +1 pt • ☄️ -1 pt • 30s</div>
-      <button type="button" class="btn primary" id="finishPreview">Finish Early</button>
-    </div>
-    <div class="countdown-overlay" id="countdownOverlay">
-      <div class="countdown-num" id="countdownNum">3</div>
-    </div>
+    <div class="toast" id="toast"></div>
   </div>
-
-  <!-- HOW TO PLAY MODAL -->
-  <div class="modal" id="howModal">
-    <div class="modal-card">
-      <div class="eyebrow">How to play</div>
-      <h2>Ready, set, catch!</h2>
-      <p>1. Choose 1 or 2 players.</p>
-      <p>2. Tap a character card (or tap <strong>Auto-pick</strong>).</p>
-      <p>3. Play one <strong>30-second game</strong> with falling <strong>stars</strong> and <strong>meteors</strong>.</p>
-      <p>4. Touch a <strong>star</strong> for <strong>+1 point</strong> (happy smile!).</p>
-      <p>5. Hit a <strong>meteor</strong> for <strong>-1 point</strong> (sad face, min 0). Most points wins!</p>
-      <div class="actions"><button type="button" class="btn primary" id="closeHow">Got it!</button></div>
-    </div>
-  </div>
-  <div class="toast" id="toast"></div>
 </div>
 
 <script>
@@ -393,7 +413,9 @@ img.asset-error{opacity:.25}
     shockwaves: [],
     ambientStars: [],
     nextSpawnMs: 520,
-    keys: new Set()
+    keys: new Set(),
+    pad: { p1: 0, p2: 0 },
+    pseudoFullscreen: false
   };
 
   let audioCtx = null, musicTimer = null;
@@ -402,6 +424,8 @@ img.asset-error{opacity:.25}
   let loadingTimer = 0;
   let toastTimer = 0;
 
+  const appEl = $('#app');
+  const stageEl = $('#stage');
   const playCanvas = $('#playCanvas');
   const pctx = playCanvas.getContext('2d');
 
@@ -426,8 +450,8 @@ img.asset-error{opacity:.25}
   });
 
   function initAmbientStars() {
-    const w = playCanvas.clientWidth || window.innerWidth;
-    const h = (playCanvas.clientHeight || window.innerHeight) * 0.68;
+    const w = playCanvas.clientWidth || stageEl.clientWidth || window.innerWidth;
+    const h = (playCanvas.clientHeight || stageEl.clientHeight || window.innerHeight) * 0.68;
     state.ambientStars = Array.from({ length: 26 }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
@@ -438,25 +462,83 @@ img.asset-error{opacity:.25}
   }
 
   function setAppVh() {
-    document.documentElement.style.setProperty('--app-vh', `${window.innerHeight}px`);
+    const vh = (window.visualViewport?.height || window.innerHeight);
+    document.documentElement.style.setProperty('--app-vh', `${vh}px`);
     resizeCanvas();
     initAmbientStars();
   }
   function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = playCanvas.clientWidth || window.innerWidth;
-    const h = playCanvas.clientHeight || window.innerHeight;
-    playCanvas.width = Math.round(w * dpr);
-    playCanvas.height = Math.round(h * dpr);
+    const w = playCanvas.clientWidth || stageEl.clientWidth || window.innerWidth;
+    const h = playCanvas.clientHeight || stageEl.clientHeight || window.innerHeight;
+    playCanvas.width = Math.max(1, Math.round(w * dpr));
+    playCanvas.height = Math.max(1, Math.round(h * dpr));
     pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   window.addEventListener('resize', setAppVh);
+  window.visualViewport?.addEventListener('resize', setAppVh);
   setAppVh();
+
+  // Cross-browser Fullscreen helper (Standard + WebKit/Moz/MS + iOS pseudo-fullscreen fallback)
+  function getFullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement || null;
+  }
+  function isAnyFullscreen() {
+    return Boolean(getFullscreenElement()) || state.pseudoFullscreen;
+  }
+  function syncFullscreenButtons() {
+    const active = isAnyFullscreen();
+    $$('.fs-btn').forEach(btn => {
+      btn.textContent = active ? '🗗' : '⛶';
+      btn.setAttribute('aria-label', active ? 'Exit full screen' : 'Enter full screen');
+    });
+    setAppVh();
+  }
+  async function toggleFullscreen() {
+    const fsEl = getFullscreenElement();
+    if (fsEl) {
+      const exitFn = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
+      try { await exitFn.call(document); } catch (_) {}
+      state.pseudoFullscreen = false;
+      appEl.classList.remove('pseudo-fullscreen');
+      syncFullscreenButtons();
+      return;
+    }
+    if (state.pseudoFullscreen) {
+      state.pseudoFullscreen = false;
+      appEl.classList.remove('pseudo-fullscreen');
+      syncFullscreenButtons();
+      return;
+    }
+    const target = appEl;
+    const reqFn = target.requestFullscreen || target.webkitRequestFullscreen || target.mozRequestFullScreen || target.msRequestFullscreen;
+    if (reqFn) {
+      try {
+        await reqFn.call(target, { navigationUI: 'hide' });
+        syncFullscreenButtons();
+        return;
+      } catch (_) {
+        try {
+          await reqFn.call(target);
+          syncFullscreenButtons();
+          return;
+        } catch (__) {}
+      }
+    }
+    // Fallback for iOS Safari / embedded webviews without Fullscreen API
+    state.pseudoFullscreen = true;
+    appEl.classList.add('pseudo-fullscreen');
+    syncFullscreenButtons();
+    toast('Expanded view (iOS/browser fallback)');
+  }
+  ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach(ev => {
+    document.addEventListener(ev, syncFullscreenButtons);
+  });
 
   async function requestLandscapeLock() {
     try { if (screen.orientation?.lock) await screen.orientation.lock('landscape'); } catch (_) {}
   }
-  document.addEventListener('click', () => { if (matchMedia('(orientation: landscape)').matches) requestLandscapeLock(); }, { once: true });
+  document.addEventListener('pointerdown', () => { if (matchMedia('(orientation: landscape)').matches) requestLandscapeLock(); }, { once: true });
 
   function toast(msg) {
     const el = $('#toast');
@@ -559,12 +641,7 @@ img.asset-error{opacity:.25}
     if (state.music) startMusic(); else stopMusic();
     toast(state.music ? 'Music on' : 'Music muted');
   });
-  $$('.fs-btn').forEach(btn => btn.addEventListener('click', async () => {
-    try {
-      if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
-      else await document.exitFullscreen();
-    } catch (_) { toast('Fullscreen not supported here'); }
-  }));
+  $$('.fs-btn').forEach(btn => btn.addEventListener('click', toggleFullscreen));
 
   $('#howBtn').addEventListener('click', () => $('#howModal').classList.add('open'));
   $('#closeHow').addEventListener('click', () => $('#howModal').classList.remove('open'));
@@ -585,14 +662,10 @@ img.asset-error{opacity:.25}
     };
   }
 
-  // Reliable 1P / 2P selection (works on click, pointerdown, and Enter/Space)
   function selectMode(mode) {
     state.mode = mode === 2 ? 2 : 1;
     $$('.mode-card').forEach(c => c.classList.toggle('selected', Number(c.dataset.mode) === state.mode));
-    // Pre-fill default character(s) so START 30s GAME is immediately clickable
-    state.players = state.mode === 1
-      ? [makePlayer(0, 0)]
-      : [makePlayer(0, 0), makePlayer(1, 1)];
+    state.players = state.mode === 1 ? [makePlayer(0, 0)] : [makePlayer(0, 0), makePlayer(1, 1)];
     renderSelection();
     showScreen('selection');
   }
@@ -628,9 +701,7 @@ img.asset-error{opacity:.25}
 
     const startBtn = $('#startPreview');
     startBtn.disabled = state.players.length < needed;
-    startBtn.textContent = state.players.length >= needed
-      ? 'START 30s GAME →'
-      : `PICK ${needed - state.players.length} MORE →`;
+    startBtn.textContent = state.players.length >= needed ? 'START 30s GAME →' : `PICK ${needed - state.players.length} MORE →`;
   }
 
   $$('.character-card').forEach(card => {
@@ -638,7 +709,7 @@ img.asset-error{opacity:.25}
       const id = Number(card.dataset.id);
       const existingIdx = state.players.findIndex(p => p.id === id);
       if (existingIdx !== -1) {
-        if (state.mode === 1) return; // keep at least 1 selected in solo
+        if (state.mode === 1) return;
         state.players.splice(existingIdx, 1);
       } else {
         if (state.players.length >= state.mode) state.players.shift();
@@ -649,9 +720,7 @@ img.asset-error{opacity:.25}
   });
 
   $('#autoPickBtn').addEventListener('click', () => {
-    state.players = state.mode === 1
-      ? [makePlayer(0, 0)]
-      : [makePlayer(0, 0), makePlayer(1, 1)];
+    state.players = state.mode === 1 ? [makePlayer(0, 0)] : [makePlayer(0, 0), makePlayer(1, 1)];
     renderSelection();
     toast('Default character(s) selected');
   });
@@ -661,12 +730,12 @@ img.asset-error{opacity:.25}
       state.stream.getTracks().forEach(t => t.stop());
       state.stream = null;
       $('#cameraPlaceholder').style.display = 'flex';
-      $('#cameraStatus').textContent = 'Camera off — use ←/→, A/D, or J/L.';
+      $('#cameraStatus').textContent = 'Camera off — touch pads or keys.';
       $('#cameraBtn').textContent = '📷 Enable camera';
       return;
     }
     if (!navigator.mediaDevices?.getUserMedia) {
-      toast('Camera API unavailable — keyboard controls active');
+      toast('Camera API unavailable — touch/keys active');
       return;
     }
     try {
@@ -674,12 +743,29 @@ img.asset-error{opacity:.25}
       state.stream = stream;
       $('#selectionVideo').srcObject = stream;
       $('#cameraPlaceholder').innerHTML = '<b>✓</b><strong>Camera ready</strong><span>Optional</span>';
-      $('#cameraStatus').innerHTML = '<strong>Camera active</strong> — use ←/→, A/D, or J/L.';
+      $('#cameraStatus').innerHTML = '<strong>Camera active</strong> — touch pads or keys.';
       $('#cameraBtn').textContent = '📷 Disable camera';
     } catch (_) {
-      toast('Camera blocked — you can still play with keyboard');
+      toast('Camera blocked — touch/keys still work');
     }
   });
+
+  // Mobile touch-pad bindings
+  function bindPad(btnId, playerKey, dir) {
+    const btn = $(btnId);
+    const setActive = on => {
+      state.pad[playerKey] = on ? dir : 0;
+      btn.classList.toggle('active', on);
+    };
+    btn.addEventListener('pointerdown', e => { e.preventDefault(); btn.setPointerCapture?.(e.pointerId); setActive(true); });
+    btn.addEventListener('pointerup', () => setActive(false));
+    btn.addEventListener('pointercancel', () => setActive(false));
+    btn.addEventListener('lostpointercapture', () => setActive(false));
+  }
+  bindPad('#p1Left', 'p1', -1);
+  bindPad('#p1Right', 'p1', 1);
+  bindPad('#p2Left', 'p2', -1);
+  bindPad('#p2Right', 'p2', 1);
 
   window.addEventListener('keydown', e => {
     if (['ArrowLeft', 'ArrowRight', 'KeyA', 'KeyD', 'KeyJ', 'KeyL'].includes(e.code)) {
@@ -701,10 +787,12 @@ img.asset-error{opacity:.25}
       <div class="score-group">${chips}</div>
       <div class="timer-chip" id="timerChip"><small>Time Left</small><b id="timerVal">30.0s</b></div>
       <div class="hud-actions">
+        <button type="button" class="btn ghost icon-toggle fs-btn" aria-label="Toggle full screen" title="Full screen">${isAnyFullscreen() ? '🗗' : '⛶'}</button>
         <button type="button" class="btn ghost icon-toggle" id="hudSoundBtn" aria-label="Toggle sound">${state.sound ? '🔊' : '🔇'}</button>
         <button type="button" class="btn ghost" id="hudQuitBtn">Quit</button>
       </div>
     `;
+    hud.querySelector('.fs-btn').addEventListener('click', toggleFullscreen);
     $('#hudSoundBtn').addEventListener('click', () => {
       state.sound = !state.sound;
       $('#hudSoundBtn').textContent = state.sound ? '🔊' : '🔇';
@@ -760,7 +848,7 @@ img.asset-error{opacity:.25}
   }
 
   function spawnEntity() {
-    const w = playCanvas.clientWidth || window.innerWidth;
+    const w = playCanvas.clientWidth || stageEl.clientWidth || window.innerWidth;
     const isStar = Math.random() < 0.68;
     const fast = Math.random() < 0.35;
     state.falling.push({
@@ -906,6 +994,7 @@ img.asset-error{opacity:.25}
     state.nextSpawnMs = 350;
     state.phase = 'countdown';
 
+    $('#p2Pad').style.display = state.mode === 2 ? 'flex' : 'none';
     const scene = $('#gameScene');
     scene.className = `game-scene theme-${(state.players[0].id % 4) + 1}`;
     buildHud();
@@ -913,7 +1002,7 @@ img.asset-error{opacity:.25}
 
     $$('.screen').forEach(s => s.classList.remove('active'));
     $('#gamePreview').classList.add('active');
-    $('#trackingStatus').textContent = state.stream ? 'Camera active + Keyboard (←/→, A/D, J/L)' : 'Keyboard controls ready (←/→, A/D, J/L)';
+    $('#trackingStatus').textContent = state.stream ? 'Camera + Touch pads + Keys' : 'Touch pads or Keys (←/→, A/D, J/L)';
 
     const overlay = $('#countdownOverlay');
     const num = $('#countdownNum');
@@ -953,12 +1042,12 @@ img.asset-error{opacity:.25}
       return;
     }
 
-    const w = playCanvas.clientWidth || window.innerWidth;
-    const h = playCanvas.clientHeight || window.innerHeight;
+    const w = playCanvas.clientWidth || stageEl.clientWidth || window.innerWidth;
+    const h = playCanvas.clientHeight || stageEl.clientHeight || window.innerHeight;
 
     const speed = 0.72;
     state.players.forEach((p, i) => {
-      let dir = 0;
+      let dir = i === 0 ? state.pad.p1 : state.pad.p2;
       if (i === 0) {
         if (state.keys.has('ArrowLeft') || state.keys.has('KeyA')) dir -= 1;
         if (state.keys.has('ArrowRight') || state.keys.has('KeyD')) dir += 1;
@@ -966,6 +1055,7 @@ img.asset-error{opacity:.25}
         if (state.keys.has('KeyJ')) dir -= 1;
         if (state.keys.has('KeyL')) dir += 1;
       }
+      dir = Math.max(-1, Math.min(1, dir));
       if (dir !== 0) p.x = Math.max(0.08, Math.min(0.92, p.x + dir * speed * dt));
       const unit = $(`#avatarP${i}`);
       if (unit) {
@@ -982,7 +1072,7 @@ img.asset-error{opacity:.25}
       state.nextSpawnMs = 360 + Math.random() * 440;
     }
 
-    const catchY = h * 0.76;
+    const catchY = h * 0.74;
     for (let i = state.falling.length - 1; i >= 0; i--) {
       const f = state.falling[i];
       f.trail.push({ x: f.x, y: f.y });
