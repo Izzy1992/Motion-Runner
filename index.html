@@ -253,6 +253,219 @@ img.asset-error{object-fit:contain!important;background:repeating-linear-gradien
 }
 
 
+
+/* FIX: keep the selection actions reachable on landscape screens. */
+@media (orientation:landscape) and (min-width:700px) {
+  #selection .selection-layout { overflow: visible; }
+  #selection .selection-side {
+    display: grid !important;
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+    align-content: stretch;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+    gap: clamp(5px, .7vh, 9px);
+    padding: clamp(7px, .75vw, 12px);
+  }
+  #selection .camera-box {
+    width: 100%;
+    min-height: 64px;
+    height: clamp(64px, 17vh, 150px);
+    max-height: 20vh;
+    aspect-ratio: auto;
+    flex: none;
+  }
+  #selection .selection-side > .eyebrow {
+    margin: 0;
+    line-height: 1.1;
+  }
+  #selection .player-slots {
+    display: grid;
+    gap: 5px;
+    min-height: 0;
+  }
+  #selection .slot {
+    min-height: 34px;
+    padding: 6px 9px;
+    overflow: hidden;
+  }
+  #selection #cameraStatus {
+    min-height: 0;
+    overflow-y: auto;
+    align-self: stretch;
+    font-size: clamp(10px, .78vw, 12px);
+    line-height: 1.25;
+    padding-right: 2px;
+  }
+  #selection .select-actions {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    gap: 7px;
+    margin: 0 !important;
+    padding-top: 7px;
+    position: relative;
+    z-index: 5;
+    background: rgba(5,14,35,.96);
+    align-self: end;
+  }
+  #selection .select-actions .btn {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100%;
+    min-height: clamp(42px, 5.2vh, 54px);
+    height: auto;
+    padding: 8px 10px;
+    font-size: clamp(12px, .95vw, 15px);
+    white-space: normal;
+    pointer-events: auto;
+  }
+  #selection #startPreview:disabled {
+    opacity: .48 !important;
+    cursor: not-allowed;
+  }
+}
+@media (orientation:landscape) and (min-width:700px) and (max-height:560px) {
+  #selection .selection-side {
+    grid-template-rows: 68px auto auto minmax(0,1fr) auto;
+    gap: 4px;
+    padding: 5px;
+  }
+  #selection .camera-box { height: 68px; min-height: 68px; max-height: 68px; }
+  #selection .slot { min-height: 29px; padding: 4px 7px; }
+  #selection .select-actions { gap: 4px; padding-top: 4px; }
+  #selection .select-actions .btn { min-height: 34px; padding: 5px 8px; }
+}
+
+
+/* PHONE LANDSCAPE APP LAYOUT: fit the actual visible viewport and keep actions on-screen. */
+:root { --app-vh: 100dvh; }
+html, body { width:100%; height:100%; height:100dvh; min-height:0; }
+#app { height:var(--app-vh); min-height:0; }
+.screen { min-height:0; }
+.icon-toggle { width:48px; min-width:48px; height:46px; min-height:46px; padding:0; font-size:23px; line-height:1; }
+#soundBtn, #musicBtn { display:inline-flex; align-items:center; justify-content:center; }
+@media (orientation:landscape) and (max-height:650px) {
+  .screen { inset:0; padding:5px 7px; overflow:hidden; }
+  #lobby.screen.active, #selection.screen.active { align-items:stretch; justify-content:stretch; }
+  #lobby .panel {
+    width:100%; max-width:none; height:100%; max-height:100%; min-height:0;
+    padding:8px 14px; border-radius:18px; overflow:hidden;
+    display:flex; flex-direction:column; justify-content:center;
+  }
+  #lobby .eyebrow { font-size:10px; letter-spacing:2px; }
+  #lobby .logo { font-size:clamp(43px,8vh,66px); line-height:.85; }
+  #lobby .tagline { margin:3px 0 5px; font-size:10px; }
+  #lobby .splash-characters { height:clamp(65px,16vh,112px)!important; margin:2px auto 3px; gap:12px; }
+  #lobby h2 { font-size:clamp(20px,4.4vh,29px); margin:0; }
+  #lobby .sub { font-size:11px; }
+  #lobby .menu-grid { width:min(620px,85vw); margin:6px auto 0; gap:9px; }
+  #lobby .mode-card { min-height:clamp(58px,12vh,82px); padding:5px 10px; border-radius:14px; }
+  #lobby .mode-icon { font-size:clamp(20px,4vh,29px); margin:0; }
+  #lobby .mode-card strong { font-size:clamp(15px,3.2vh,21px); }
+  #lobby .mode-card small { font-size:10px; }
+  #lobby .lobby-footer { margin-top:6px; gap:7px; }
+  #lobby .lobby-footer .btn:not(.icon-toggle) { min-height:36px; padding:5px 12px; font-size:11px; }
+  #lobby .icon-toggle { width:38px; min-width:38px; height:36px; min-height:36px; font-size:20px; }
+  #selection .panel {
+    width:100%; max-width:none; height:100%; max-height:100%; min-height:0;
+    padding:7px 9px; border-radius:16px; overflow:hidden;
+    display:flex; flex-direction:column; justify-content:flex-start; gap:5px;
+  }
+  #selection .topbar { flex:0 0 auto; min-height:32px; margin:0; gap:8px; }
+  #selection .topbar .eyebrow { font-size:9px; }
+  #selection .topbar h2 { font-size:clamp(19px,4.1vh,27px); line-height:1; margin:0; }
+  #selection .topbar .sub { font-size:9px; line-height:1.1; }
+  #selection #backLobby { min-height:34px; padding:4px 12px; font-size:11px; border-radius:11px; }
+  #selection .selection-header-actions { display:flex; align-items:center; gap:5px; flex:0 0 auto; }
+  #selection .selection-header-actions .icon-toggle { width:34px; min-width:34px; height:34px; min-height:34px; font-size:19px; }
+  #selection .family-reference {
+    flex:0 0 auto; min-height:42px; max-height:42px; margin:0; padding:3px 7px;
+    border-radius:10px; gap:8px;
+  }
+  #selection .family-reference img { width:53px; height:34px; border-radius:7px; }
+  #selection .family-reference strong { font-size:11px; line-height:1; }
+  #selection .family-reference small { font-size:9px; line-height:1.1; }
+  #selection .selection-layout {
+    flex:1 1 0; height:0; min-height:0; overflow:hidden;
+    grid-template-columns:minmax(0,1fr) clamp(205px,23vw,270px); gap:7px;
+  }
+  #selection .character-grid {
+    min-height:0; height:100%; grid-template-columns:repeat(4,minmax(0,1fr));
+    grid-template-rows:minmax(0,1fr); gap:5px;
+  }
+  #selection .character-card { height:100%; min-height:0; padding:5px; border-radius:12px; }
+  #selection .card-images { height:auto; min-height:0; flex:1 1 0; grid-template-columns:.85fr 1fr; gap:3px; }
+  #selection .photo-wrap,#selection .toon-wrap { min-height:0; border-radius:7px; }
+  #selection .image-label { font-size:7px; padding:2px; left:2px; right:2px; bottom:2px; }
+  #selection .character-name { font-size:clamp(12px,2.5vh,17px); margin:3px 0 0; line-height:1; }
+  #selection .player-pill { font-size:8px; min-height:11px; letter-spacing:.5px; }
+  #selection .hold-meter { margin-top:3px; height:4px; }
+  #selection .selection-side {
+    display:grid!important; height:100%; min-height:0; overflow:hidden;
+    grid-template-rows: minmax(52px,17%) auto auto minmax(0,1fr) auto;
+    gap:4px; padding:6px; border-radius:12px;
+  }
+  #selection .camera-box {
+    height:100%; min-height:52px; max-height:none; aspect-ratio:auto; width:100%;
+    border-radius:8px;
+  }
+  #selection .camera-box video { display:none!important; }
+  #selection .camera-placeholder { font-size:9px; line-height:1.1; padding:3px; }
+  #selection .camera-placeholder b { font-size:20px; margin:0; }
+  #selection .camera-placeholder strong { font-size:10px; }
+  #selection .camera-placeholder span { font-size:8px; }
+  #selection .selection-side > .eyebrow { font-size:9px; line-height:1; margin:0; }
+  #selection .player-slots { display:grid; gap:3px; min-height:0; }
+  #selection .slot { min-height:24px; padding:4px 6px; font-size:9px; border-radius:7px; }
+  #selection .slot b { font-size:9px; }
+  #selection .slot em { font-size:9px; }
+  #selection #cameraStatus { min-height:0; overflow:hidden; font-size:8px; line-height:1.15; margin:0; }
+  #selection .select-actions {
+    display:grid!important; grid-template-columns:1fr; gap:4px; margin:0; padding:4px 0 0;
+    position:relative; z-index:20; background:rgba(5,14,35,.98);
+  }
+  #selection .select-actions .btn {
+    display:flex!important; visibility:visible!important; opacity:1!important;
+    width:100%; min-height:clamp(34px,7vh,44px); height:auto; padding:5px 6px;
+    font-size:clamp(10px,2vh,13px); line-height:1.05; white-space:normal;
+    pointer-events:auto; border-radius:9px;
+  }
+  #selection #startPreview { order:2; }
+  #selection #cameraBtn { order:1; }
+}
+@media (orientation:landscape) and (max-height:430px) {
+  #selection .family-reference { display:none; }
+  #selection .topbar { min-height:30px; }
+  #selection .selection-side { grid-template-rows: minmax(42px,16%) auto auto minmax(0,1fr) auto; }
+  #selection .select-actions .btn { min-height:31px; }
+  #lobby .splash-characters { height:13vh!important; }
+}
+@media (orientation:portrait) {
+  #rotateNotice { display:flex; }
+}
+/* Game view: generated scenery, never the camera feed. */
+#liveBackground { display:none!important; }
+.game-scene { position:absolute; inset:0; overflow:hidden; background:linear-gradient(180deg,#6ec8ff 0%,#c5f1ff 54%,#6cce87 55%,#318a63 100%); }
+.game-scene.theme-2 { background:linear-gradient(180deg,#8b9fff 0%,#f6c6e7 52%,#8bd4b5 53%,#438c83 100%); }
+.game-scene.theme-3 { background:linear-gradient(180deg,#ffcf8a 0%,#ffe9b5 53%,#8ed2a0 54%,#4d9c72 100%); }
+.game-scene.theme-4 { background:linear-gradient(180deg,#8ad8e8 0%,#e1faff 54%,#83c9ed 55%,#3d83b7 100%); }
+.scene-sun { position:absolute; width:clamp(42px,8vw,100px); aspect-ratio:1; border-radius:50%; background:#fff0a5; top:9%; right:12%; box-shadow:0 0 45px #fff5bd; }
+.scene-hills { position:absolute; inset:42% -10% 20%; background:radial-gradient(ellipse at 15% 100%,#65b981 0 35%,transparent 36%),radial-gradient(ellipse at 60% 100%,#439e76 0 40%,transparent 41%),radial-gradient(ellipse at 100% 100%,#6ec58a 0 33%,transparent 34%); }
+.scene-ground { position:absolute; left:0;right:0;bottom:0;height:29%;background:linear-gradient(180deg,#54b86e,#27784f);border-top:5px solid rgba(255,255,255,.35); }
+.theme-2 .scene-ground { background:linear-gradient(180deg,#8acb9e,#397e7c); }
+.theme-3 .scene-ground { background:linear-gradient(180deg,#c4d77a,#6c984e); }
+.theme-4 .scene-ground { background:linear-gradient(180deg,#8bcce8,#397fa8); }
+.scene-decor { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 16% 30%,rgba(255,255,255,.55),transparent 11%),radial-gradient(ellipse at 78% 25%,rgba(255,255,255,.45),transparent 9%); }
+.avatar-layer { position:absolute; inset:0; pointer-events:none; z-index:5; }
+.avatar { position:absolute; bottom:10%; height:clamp(110px,30vh,250px); width:auto; max-width:24vw; object-fit:contain; transform:translateX(-50%); filter:drop-shadow(0 9px 6px rgba(0,0,0,.3)); transition:left .14s ease-out,transform .14s ease-out; }
+.avatar.crouch { transform:translateX(-50%) scaleY(.78); transform-origin:bottom center; }
+.tracking-status { position:absolute; left:50%; bottom:12px; transform:translateX(-50%); z-index:8; background:rgba(8,20,45,.62); color:white; border:1px solid rgba(255,255,255,.25); border-radius:20px; padding:6px 12px; font-size:11px; pointer-events:none; }
+@media (orientation:landscape) and (max-height:560px) {
+ .avatar { height:clamp(90px,34vh,170px); bottom:9%; }
+ .tracking-status { bottom:5px; font-size:9px; padding:4px 8px; }
+}
+
 </style>
 </head>
 <body>
@@ -288,14 +501,15 @@ img.asset-error{object-fit:contain!important;background:repeating-linear-gradien
    </div>
    <div class="lobby-footer">
     <button class="btn ghost" id="howBtn">❔ How to play</button>
-    <button class="btn ghost" id="soundBtn">🔊 Sound: On</button>
-    <button class="btn ghost" id="musicBtn">♫ Music: On</button>
+    <button class="btn ghost icon-toggle" id="soundBtn" aria-label="Mute sound effects" title="Sound effects">🔊</button>
+    <button class="btn ghost icon-toggle" id="musicBtn" aria-label="Mute music" title="Background music">♫</button>
+    <button class="btn ghost icon-toggle" id="fullscreenBtn" aria-label="Enter full screen" title="Full screen">⛶</button>
    </div>
   </div>
  </section>
  <section id="selection" class="screen">
   <div class="panel">
-   <div class="topbar"><div><div class="eyebrow">Make it yours</div><h2>Choose your character</h2><p class="sub" id="selectionSub">Prototype: press and hold a character card for 2 seconds. Camera hand selection is Milestone 2.</p></div><button class="btn ghost" id="backLobby">← Back</button></div>
+   <div class="topbar"><div><div class="eyebrow">Make it yours</div><h2>Choose your character</h2><p class="sub" id="selectionSub">Press and hold a character card for 2 seconds. Camera is used only for body movement.</p></div><div class="selection-header-actions"><button class="btn ghost icon-toggle" id="fullscreenSelectionBtn" aria-label="Enter full screen" title="Full screen">⛶</button><button class="btn ghost" id="backLobby">← Back</button></div></div>
    <div class="family-reference">
     <img src="assets/family_reference.jpg" alt="Original reference photo of the four children">
     <div><strong>Find yourself in the picture!</strong><small>Compare the original photo with each cartoon version below.</small></div>
@@ -323,10 +537,14 @@ img.asset-error{object-fit:contain!important;background:repeating-linear-gradien
   </div>
  </section>
  <div id="gamePreview" class="game-preview">
-  <video id="liveBackground" autoplay muted playsinline></video><div class="preview-vignette"></div>
+  <video id="liveBackground" autoplay muted playsinline aria-hidden="true"></video>
+  <div id="gameScene" class="game-scene theme-1"><div class="scene-sun"></div><div class="scene-hills"></div><div class="scene-ground"></div><div class="scene-decor" id="sceneDecor"></div></div>
+  <div class="preview-vignette"></div>
   <div class="hud" id="gameHud"></div>
   <div class="obstacle-layer"><div class="x-obstacle">X</div><div class="x-obstacle">X</div><div class="x-obstacle">X</div><div class="x-obstacle">X</div><div class="x-obstacle">X</div></div>
-  <div class="game-bottom"><div class="demo-note">VISUAL PREVIEW · Obstacles are illustrative only</div><button class="btn primary" id="finishPreview">End preview</button></div>
+  <div class="avatar-layer" id="avatarLayer"></div>
+  <div class="tracking-status" id="trackingStatus">Connecting motion sensor…</div>
+  <div class="game-bottom"><div class="demo-note">MOVE YOUR BODY TO MOVE YOUR CHARACTER</div><button class="btn primary" id="finishPreview">End preview</button></div>
  </div>
  <div class="modal" id="howModal"><div class="modal-card"><div class="eyebrow">How to play</div><h2>Ready, set, dodge!</h2><p>1. Choose one or two players.</p><p>2. Find your photo and matching cartoon character.</p><p>3. When the game begins, watch for the red X boxes.</p><p>4. Move your whole body away from the X boxes before time runs out.</p><p>5. Finish each round to earn +10 points. Each hit costs 1 point.</p><div class="actions"><button class="btn primary" id="closeHow">Got it!</button></div></div></div>
  <div class="toast" id="toast"></div>
@@ -339,7 +557,7 @@ img.asset-error{object-fit:contain!important;background:repeating-linear-gradien
  // Request landscape orientation lock where supported; the portrait blocker remains the fallback.
  async function requestLandscapeLock(){try{if(screen.orientation?.lock)await screen.orientation.lock('landscape');}catch(_){/* iOS Safari may not support programmatic orientation lock. */}}
  document.addEventListener('click',()=>{if(matchMedia('(orientation: landscape)').matches)requestLandscapeLock()},{once:true});
- const state={mode:1,players:[],currentPlayer:1,stream:null,sound:true,music:true};
+ const state={mode:1,players:[],currentPlayer:1,stream:null,sound:true,music:true,poseReady:false};
  let audioCtx=null, musicTimer=null, musicNodes=[];
  function audioReady(){
   const AC=window.AudioContext||window.webkitAudioContext;
@@ -386,17 +604,24 @@ img.asset-error{object-fit:contain!important;background:repeating-linear-gradien
  }
  function syncAudioButtons(){
   const s=$('#soundBtn'),m=$('#musicBtn');
-  if(s)s.textContent=state.sound?'🔊 Sound: On':'🔇 Sound: Off';
-  if(m)m.textContent=state.music?'♫ Music: On':'♫ Music: Off';
+  if(s){s.textContent=state.sound?'🔊':'🔇';s.setAttribute('aria-label',state.sound?'Mute sound effects':'Enable sound effects');}
+  if(m){m.textContent=state.music?'♫':'♪';m.setAttribute('aria-label',state.music?'Mute background music':'Enable background music');}
+ }
+ async function toggleFullscreen(){
+  try{
+   if(document.fullscreenElement){await document.exitFullscreen();}
+   else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();}
+   else {toast('On iPhone Safari, use Share → Add to Home Screen for an app-like full-screen view.');}
+  }catch(_){toast('For full-screen on iPhone, use Share → Add to Home Screen.');}
  }
  const names=['Purple','Green','Red','Stripes'];
  const colors=['#d17aff','#5be2a0','#ff7588','#64cfff'];
  function show(id){$$('.screen').forEach(s=>s.classList.remove('active'));$('#gamePreview').classList.remove('active');if(id==='gamePreview')$('#gamePreview').classList.add('active');else $('#'+id).classList.add('active');}
  function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2300)}
- function stopCamera(){if(state.stream){state.stream.getTracks().forEach(t=>t.stop());state.stream=null}$('#selectionVideo').srcObject=null;$('#liveBackground').srcObject=null;$('#cameraPlaceholder').style.display='flex';$('#cameraBtn').textContent='📷 Enable camera'}
- async function enableCamera(){try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Camera access is not available in this browser. Open the game over HTTPS.');state.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}},audio:false});$('#selectionVideo').srcObject=state.stream;$('#liveBackground').srcObject=state.stream;$('#cameraPlaceholder').style.display='none';$('#cameraBtn').textContent='✓ Camera enabled';$('#cameraStatus').innerHTML='<strong>Camera connected.</strong> Check that all players fit inside the camera view. Hand tracking is planned for Milestone 2.';toast('Camera connected successfully');}catch(e){$('#cameraStatus').textContent=e.message||'Unable to start camera. Check browser permissions.';toast('Camera could not be started');}}
+ function stopCamera(){stopPoseTracking();if(state.stream){state.stream.getTracks().forEach(t=>t.stop());state.stream=null}$('#selectionVideo').srcObject=null;$('#liveBackground').srcObject=null;$('#cameraPlaceholder').style.display='flex';$('#cameraPlaceholder').innerHTML='<b>◎</b><strong>Motion sensor</strong><span>Camera tracks movement only.<br>Your live video is not shown in the game.</span>';$('#cameraBtn').textContent='📷 Enable camera'}
+ async function enableCamera(){try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Camera access is not available in this browser. Open the game over HTTPS.');state.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}},audio:false});$('#selectionVideo').srcObject=state.stream;try{await $('#selectionVideo').play();}catch(_){}$('#cameraPlaceholder').style.display='flex';$('#cameraPlaceholder').innerHTML='<b>✓</b><strong>Motion sensor ready</strong><span>Camera is active for movement tracking only. No live video is displayed.</span>';$('#cameraBtn').textContent='✓ Camera enabled';$('#cameraStatus').innerHTML='<strong>Camera connected.</strong> Your selected cartoon character will represent you in the arena.';toast('Camera connected successfully');}catch(e){$('#cameraStatus').textContent=e.message||'Unable to start camera. Check browser permissions.';toast('Camera could not be started');}}
  function renderSlots(){let count=state.mode;$('#playerSlots').innerHTML=Array.from({length:count},(_,i)=>{let p=state.players[i];return `<div class="slot"><b style="color:${i===0?'#ffbd68':'#63e8f1'}">PLAYER ${i+1}</b><em>${p?names[p.id]+' ✓':'Choose a character'}</em></div>`}).join('');$('#startPreview').disabled=state.players.length!==count;}
- function startSelection(mode){state.mode=mode;state.players=[];state.currentPlayer=1;$$('.mode-card').forEach(b=>b.classList.toggle('selected',Number(b.dataset.mode)===mode));$$('.character-card').forEach(c=>{c.classList.remove('selected','locked');c.querySelector('.player-pill').textContent='AVAILABLE';c.querySelector('.hold-meter span').style.width='0'});$('#selectionSub').textContent=mode===1?'Prototype: press and hold a character card for 2 seconds. Camera hand selection is Milestone 2.':'Player 1 chooses first, then Player 2. Press and hold a card for 2 seconds (temporary prototype input).';renderSlots();show('selection');}
+ function startSelection(mode){state.mode=mode;state.players=[];state.currentPlayer=1;$$('.mode-card').forEach(b=>b.classList.toggle('selected',Number(b.dataset.mode)===mode));$$('.character-card').forEach(c=>{c.classList.remove('selected','locked');c.querySelector('.player-pill').textContent='AVAILABLE';c.querySelector('.hold-meter span').style.width='0'});$('#selectionSub').textContent=mode===1?'Press and hold a character card for 2 seconds. Camera is used only for body movement.':'Player 1 chooses first, then Player 2. Press and hold a card for 2 seconds.';renderSlots();show('selection');}
  function resetCards(){ $$('.character-card').forEach(c=>{c.classList.remove('selected','locked');c.querySelector('.player-pill').textContent='AVAILABLE';c.querySelector('.hold-meter span').style.width='0'})}
  function choose(id){if(state.players.some(p=>p.id===id)){toast('That character is already chosen. Pick another one!');return}state.players.push({id,score:0,hits:0});uiSound('select');const card=$(`.character-card[data-id="${id}"]`);card.classList.add('selected');card.querySelector('.player-pill').textContent='PLAYER '+state.players.length+' ✓';if(state.players.length<state.mode){state.currentPlayer=2;$('#selectionSub').textContent='Great! Player 2, choose your character.';toast(names[id]+' selected for Player 1');}else{toast('All players are ready!');}renderSlots();}
  let holdTimer=null, holdStart=0, holdCard=null, raf=null;
@@ -406,14 +631,69 @@ img.asset-error{object-fit:contain!important;background:repeating-linear-gradien
   const begin=e=>{if(card.classList.contains('selected')||state.players.some(p=>p.id===Number(card.dataset.id)))return;if(state.players.length>=state.mode)return;e.preventDefault();clearHold();holdCard=card;holdStart=performance.now();animateHold();holdTimer=setTimeout(()=>{let id=Number(card.dataset.id);clearHold();choose(id)},2000)};
   card.addEventListener('pointerdown',begin);['pointerup','pointerleave','pointercancel'].forEach(ev=>card.addEventListener(ev,clearHold));
  });
- function startGamePreview(){if(state.stream){$('#liveBackground').srcObject=state.stream;}else{$('#liveBackground').removeAttribute('src');$('#liveBackground').style.background='radial-gradient(ellipse at 50% 45%,#456ca8,#101a38 70%)'}$('#gameHud').innerHTML=state.players.map((p,i)=>`<div class="score-chip"><small>PLAYER ${i+1} · ${names[p.id].toUpperCase()}</small><b style="color:${colors[p.id]}">0</b></div>`).join('')+`<div class="round-chip"><small>ROUND</small><b>01</b></div>`;show('gamePreview');}
- function showResults(){stopCamera();$('#resultGrid').innerHTML=state.players.map((p,i)=>`<div class="result-card"><div class="eyebrow">PLAYER ${i+1}</div><img src="assets/characters/cartoon_${p.id+1}.png" alt="${names[p.id]} character"><h3>${names[p.id]}</h3><div class="result-score">0</div><small class="sub">Preview score</small></div>`).join('');show('results')}
+ let poseLandmarker=null,poseFrame=0,lastPoseTime=-1;
+ async function initPoseTracking(){
+  if(!state.stream){$('#trackingStatus').textContent='Camera off — enable it to control your character';return;}
+  try{
+   $('#trackingStatus').textContent='Loading body tracking…';
+   const vision=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm');
+   const fileset=await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+   poseLandmarker=await vision.PoseLandmarker.createFromOptions(fileset,{
+    baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',delegate:'GPU'},
+    runningMode:'VIDEO',numPoses:Math.max(1,state.players.length),minPoseDetectionConfidence:.5,minPosePresenceConfidence:.5,minTrackingConfidence:.5
+   });
+   state.poseReady=true;$('#trackingStatus').textContent='Body tracking active — move to guide your character';
+   runPoseLoop();
+  }catch(err){
+   console.warn('Pose tracking unavailable',err);
+   $('#trackingStatus').textContent='Body tracking could not load — characters shown in demo mode';
+  }
+ }
+ function runPoseLoop(){
+  if(!poseLandmarker||!state.stream)return;
+  const video=$('#selectionVideo');
+  if(video.readyState>=2){
+   const now=performance.now();
+   if(now!==lastPoseTime){
+    lastPoseTime=now;
+    try{
+     const result=poseLandmarker.detectForVideo(video,now);
+     const poses=result.landmarks||[];
+     poses.slice(0,state.players.length).forEach((lm,i)=>{
+      const nose=lm[0],leftShoulder=lm[11],rightShoulder=lm[12],leftHip=lm[23],rightHip=lm[24];
+      if(!nose||!leftShoulder||!rightShoulder)return;
+      const cx=(leftShoulder.x+rightShoulder.x)/2;
+      const cy=(nose.y+((leftHip?.y||.65)+(rightHip?.y||.65))/2)/2;
+      const avatar=$(`#avatar${i+1}`);
+      if(avatar){avatar.style.left=`${Math.max(8,Math.min(92,(1-cx)*100))}%`;avatar.classList.toggle('crouch',cy>.55);}
+     });
+     if(poses.length===0)$('#trackingStatus').textContent='Step into camera view to activate your character';
+     else $('#trackingStatus').textContent='Body tracking active — move to guide your character';
+    }catch(e){console.warn('Pose frame error',e);}
+   }
+  }
+  poseFrame=requestAnimationFrame(runPoseLoop);
+ }
+ function stopPoseTracking(){if(poseFrame)cancelAnimationFrame(poseFrame);poseFrame=0;state.poseReady=false;if(poseLandmarker){poseLandmarker.close();poseLandmarker=null;}}
+ async function startGamePreview(){
+  if(!state.stream){await enableCamera();if(!state.stream)return;}
+  const scene=$('#gameScene'),theme=1+Math.floor(Math.random()*4);
+  scene.className='game-scene theme-'+theme;
+  const decors=['☁️　🌳　🌼','🌸　☁️　🌷','🌴　☀️　🌿','🐚　☁️　🌊'];
+  $('#sceneDecor').textContent=decors[theme-1];
+  $('#avatarLayer').innerHTML=state.players.map((p,i)=>`<img class="avatar" id="avatar${i+1}" src="assets/characters/cartoon_${p.id+1}.png" alt="${names[p.id]} player character" style="left:${state.players.length===1?50:(i===0?35:65)}%;z-index:${6+i}">`).join('');
+  $('#gameHud').innerHTML=state.players.map((p,i)=>`<div class="score-chip"><small>PLAYER ${i+1} · ${names[p.id].toUpperCase()}</small><b style="color:${colors[p.id]}">0</b></div>`).join('')+`<div class="round-chip"><small>ROUND</small><b>01</b></div>`;
+  show('gamePreview');$('#trackingStatus').textContent='Starting body tracking…';initPoseTracking();
+ }
+ function showResults(){stopPoseTracking();stopCamera();$('#resultGrid').innerHTML=state.players.map((p,i)=>`<div class="result-card"><div class="eyebrow">PLAYER ${i+1}</div><img src="assets/characters/cartoon_${p.id+1}.png" alt="${names[p.id]} character"><h3>${names[p.id]}</h3><div class="result-score">0</div><small class="sub">Preview score</small></div>`).join('');show('results')}
  $('#skipLoading').addEventListener('click',()=>show('lobby'));setTimeout(()=>{if($('#loading').classList.contains('active'))show('lobby')},2400);
  $$('.mode-card').forEach(b=>b.addEventListener('click',()=>startSelection(Number(b.dataset.mode))));
  $('#backLobby').addEventListener('click',()=>{stopCamera();show('lobby')});
  $('#cameraBtn').addEventListener('click',()=>state.stream?stopCamera():enableCamera());
  $('#startPreview').addEventListener('click',startGamePreview);
  $('#finishPreview').addEventListener('click',showResults);
+ $('#fullscreenBtn').addEventListener('click',toggleFullscreen);
+ $('#fullscreenSelectionBtn').addEventListener('click',toggleFullscreen);
  $('#playAgain').addEventListener('click',()=>{resetCards();state.players=[];renderSlots();show('selection')});
  $('#mainMenu').addEventListener('click',()=>{state.players=[];stopCamera();show('lobby')});
  $('#howBtn').addEventListener('click',()=>$('#howModal').classList.add('open'));$('#closeHow').addEventListener('click',()=>$('#howModal').classList.remove('open'));
@@ -422,14 +702,19 @@ img.asset-error{object-fit:contain!important;background:repeating-linear-gradien
  // A gentle sound accompanies ordinary buttons and mode-card presses. Selection has its own confirmation chime.
  document.addEventListener('click',e=>{
   const target=e.target.closest('button');
-  if(!target||target.id==='soundBtn'||target.id==='musicBtn'||target.id==='closeHow')return;
+  if(!target||target.id==='soundBtn'||target.id==='musicBtn'||target.id==='fullscreenBtn'||target.id==='closeHow')return;
   if(target.closest('.character-card'))return;
   if(target.id==='backLobby'||target.id==='mainMenu')uiSound('back');else uiSound('tap');
   if(state.music&&!musicTimer)playTheme();
  },true);
  // Start ambient music only after the first user gesture (browser autoplay policy).
  document.addEventListener('pointerdown',()=>{if(state.music&&!musicTimer)playTheme();},{once:true});
- window.addEventListener('pagehide',stopCamera);
+ function syncViewportHeight(){
+  const h=window.visualViewport?.height||window.innerHeight;
+  document.documentElement.style.setProperty('--app-vh',`${h}px`);
+ }
+ syncViewportHeight();window.addEventListener('resize',syncViewportHeight);window.visualViewport?.addEventListener('resize',syncViewportHeight);
+ window.addEventListener('pagehide',()=>{stopPoseTracking();stopCamera();});
  renderSlots();syncAudioButtons();
 })();
 </script>
