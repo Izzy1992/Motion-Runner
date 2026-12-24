@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="screen-orientation" content="landscape">
 <meta name="theme-color" content="#101b3a">
-<title>Dodge the X! — Star & Meteor Edition</title>
+<title>Catch the Star — Star & Meteor Edition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -21,61 +21,82 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 #app:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(135deg,rgba(74,178,255,.15),transparent 40%),radial-gradient(circle at 85% 75%,rgba(255,90,161,.14),transparent 25%)}
 .stars{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#9beaff 1px,transparent 1.5px);background-size:95px 95px,143px 143px;background-position:0 0,45px 35px;opacity:.32;animation:drift 26s linear infinite}
 @keyframes drift{to{background-position:190px 95px,-98px 178px}}
-.screen{position:absolute;inset:0;display:none;padding:clamp(14px,2.4vw,34px);overflow:auto;align-items:center;justify-content:center;min-height:0}
-.screen.active{display:flex;animation:screenIn .38s cubic-bezier(.22,1.15,.36,1) both}
-@keyframes screenIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
-.panel{width:min(1180px,100%);max-height:100%;border:1px solid var(--line);background:linear-gradient(145deg,rgba(30,56,109,.92),rgba(13,25,57,.92));border-radius:28px;box-shadow:var(--shadow);padding:clamp(18px,2.5vw,34px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.logo{font-family:'Baloo 2',cursive;font-weight:800;line-height:.88;letter-spacing:-2px;text-align:center;font-size:clamp(54px,9vw,112px);text-shadow:0 5px 0 #153c8b,0 10px 25px rgba(0,0,0,.35);margin:0}
-.logo .dodge{color:#ffd84d}.logo .the{font-size:.62em;color:#fff}.logo .x{color:#ff5369;-webkit-text-stroke:2px white}
-.tagline{text-align:center;color:#cfe5ff;font-weight:900;letter-spacing:2px;text-transform:uppercase;font-size:clamp(11px,1.4vw,16px);margin:10px 0 24px}
-.eyebrow{color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
-h1,h2,h3,p{margin-top:0}h2{font:800 clamp(26px,3.5vw,42px) 'Baloo 2',cursive;margin-bottom:5px}h3{font:800 22px 'Baloo 2',cursive;margin-bottom:4px}.sub{color:var(--muted);font-size:clamp(13px,1.4vw,16px);margin:0}
-.btn{border-radius:17px;padding:13px 22px;font-weight:1000;letter-spacing:.3px;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:transform .16s,filter .16s,box-shadow .16s;box-shadow:0 5px 0 rgba(0,0,0,.22);min-height:48px}
-.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08)}.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
-.btn.primary{background:linear-gradient(180deg,#ffe477,#ffb52e);color:#56330b;box-shadow:0 5px 0 #b86d18,0 10px 24px rgba(255,177,47,.25)}
-.btn.blue{background:linear-gradient(180deg,#56dff0,#2687e8);color:#082c56;box-shadow:0 5px 0 #1557a4}
+
+.screen{position:absolute;inset:0;display:none;padding:clamp(6px,1.2vw,16px);overflow:hidden;align-items:center;justify-content:center;min-height:0}
+.screen.active{display:flex;animation:screenIn .32s cubic-bezier(.22,1.15,.36,1) both}
+@keyframes screenIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+
+.panel{width:min(1240px,100%);height:100%;max-height:100%;min-height:0;border:1px solid var(--line);background:linear-gradient(145deg,rgba(30,56,109,.92),rgba(13,25,57,.92));border-radius:24px;box-shadow:var(--shadow);padding:clamp(10px,1.5vw,20px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;overflow:hidden}
+
+.logo{font-family:'Baloo 2',cursive;font-weight:800;line-height:.9;letter-spacing:-1.5px;text-align:center;font-size:clamp(36px,6.8vw,86px);text-shadow:0 4px 0 #153c8b,0 10px 22px rgba(0,0,0,.35);margin:0}
+.logo .dodge{color:#ffd84d}.logo .the{font-size:.64em;color:#fff}.logo .x{color:#55e7f1;-webkit-text-stroke:2px #153c8b}
+.tagline{text-align:center;color:#cfe5ff;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;font-size:clamp(10px,1.15vw,13px);margin:4px 0 8px}
+.eyebrow{color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}
+h2{font:800 clamp(19px,2.5vw,32px) 'Baloo 2',cursive;margin-bottom:2px;line-height:1.05}
+h3{font:800 clamp(15px,1.7vw,20px) 'Baloo 2',cursive;margin-bottom:2px;line-height:1.05}
+.sub{color:var(--muted);font-size:clamp(11px,1.15vw,14px);margin:0;line-height:1.25}
+
+.btn{border-radius:14px;padding:9px 15px;font-weight:1000;letter-spacing:.25px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .14s,filter .14s,box-shadow .14s;box-shadow:0 4px 0 rgba(0,0,0,.22);min-height:42px;flex-shrink:0;font-size:clamp(12px,1.2vw,14px)}
+.btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08)}.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.btn.primary{background:linear-gradient(180deg,#ffe477,#ffb52e);color:#56330b;box-shadow:0 4px 0 #b86d18,0 8px 20px rgba(255,177,47,.25)}
+.btn.blue{background:linear-gradient(180deg,#56dff0,#2687e8);color:#082c56;box-shadow:0 4px 0 #1557a4}
 .btn.ghost{background:rgba(255,255,255,.09);border:1px solid var(--line);color:white;box-shadow:none}
-.btn:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.5);transform:none}
-.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.icon-toggle{width:48px;min-width:48px;height:46px;min-height:46px;padding:0;font-size:23px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
-.splash-content{width:min(900px,100%);text-align:center;position:relative}
-.splash-characters{display:flex;justify-content:center;align-items:flex-end;gap:clamp(0px,2vw,24px);height:clamp(170px,28vh,280px);margin:8px auto 8px}
-.splash-characters img{height:100%;max-width:24%;object-fit:contain;filter:drop-shadow(0 10px 8px rgba(0,0,0,.25));animation:bob 2.1s ease-in-out infinite}
+.btn:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.45);transform:none}
+.icon-toggle{width:42px;min-width:42px;height:42px;min-height:42px;padding:0;font-size:19px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+
+/* LOADING */
+.splash-content{width:min(900px,100%);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.splash-characters{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,2vw,22px);height:clamp(110px,26vh,230px);width:100%;flex-shrink:1;min-height:0}
+.splash-characters img{height:100%;max-width:23%;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(0,0,0,.25));animation:bob 2.1s ease-in-out infinite}
 .splash-characters img:nth-child(2){animation-delay:.18s}.splash-characters img:nth-child(3){animation-delay:.36s}.splash-characters img:nth-child(4){animation-delay:.54s}
-@keyframes bob{50%{transform:translateY(-10px) rotate(1.5deg)}}
-.loading-track{height:12px;width:min(360px,75vw);border-radius:30px;background:rgba(255,255,255,.18);margin:20px auto 10px;overflow:hidden;border:1px solid rgba(255,255,255,.25)}
+@keyframes bob{50%{transform:translateY(-8px) rotate(1.5deg)}}
+.loading-track{height:10px;width:min(340px,72vw);border-radius:30px;background:rgba(255,255,255,.18);margin:6px 0 2px;overflow:hidden;border:1px solid rgba(255,255,255,.25)}
 .loading-fill{height:100%;width:0;background:linear-gradient(90deg,#53e7f1,#ffe16b,#ff6da9);border-radius:30px;animation:load 2.2s ease forwards}@keyframes load{to{width:100%}}
-.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px auto 0;max-width:680px}
-.mode-card{border:1px solid var(--line);background:rgba(255,255,255,.075);border-radius:22px;padding:22px 16px;min-height:160px;text-align:center;transition:.18s}
-.mode-card:hover,.mode-card.selected{border-color:var(--yellow);background:rgba(255,214,91,.14);transform:translateY(-3px);box-shadow:0 0 0 2px rgba(255,214,91,.12)}
-.mode-icon{font-size:43px;display:block;margin-bottom:8px}.mode-card strong{font:800 25px 'Baloo 2',cursive;display:block}.mode-card small{color:var(--muted);font-weight:800}
-.lobby-footer{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.selection-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:stretch}
-.family-reference{display:flex;gap:14px;align-items:center;padding:10px 14px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid var(--line);margin-bottom:14px}
-.family-reference img{width:105px;height:82px;object-fit:cover;object-position:center 44%;border-radius:12px;border:2px solid rgba(255,255,255,.25)}
-.family-reference strong{display:block;font-weight:1000}.family-reference small{color:var(--muted)}
-.character-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.character-card{position:relative;min-width:0;border:2px solid rgba(255,255,255,.13);border-radius:20px;padding:10px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.045));overflow:hidden;transition:.18s;user-select:none;cursor:pointer}
+
+/* LOBBY */
+#lobby .panel{justify-content:space-between;align-items:center;text-align:center;gap:6px}
+.lobby-top{width:100%;display:flex;justify-content:flex-end;gap:6px;flex-shrink:0}
+.lobby-hero{display:flex;flex-direction:column;align-items:center;min-height:0;flex:1 1 auto;justify-content:center}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px auto 0;max-width:640px;width:100%;flex-shrink:0}
+.mode-card{border:1px solid var(--line);background:rgba(255,255,255,.075);border-radius:18px;padding:clamp(10px,1.6vh,18px) 14px;text-align:center;transition:.16s;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mode-card:hover,.mode-card.selected{border-color:var(--yellow);background:rgba(255,214,91,.14);transform:translateY(-2px);box-shadow:0 0 0 2px rgba(255,214,91,.12)}
+.mode-icon{font-size:clamp(26px,4vh,38px);display:block;line-height:1;margin-bottom:3px}.mode-card strong{font:800 clamp(18px,2.4vw,24px) 'Baloo 2',cursive;display:block;line-height:1.05}.mode-card small{color:var(--muted);font-weight:800;font-size:12px}
+.lobby-footer{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;flex-shrink:0}
+
+/* SELECTION SCREEN (STRICT SINGLE SCREEN) */
+#selection .panel{justify-content:flex-start;gap:8px;overflow:hidden}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+.topbar-actions{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.family-reference{display:flex;gap:10px;align-items:center;padding:5px 10px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--line);flex-shrink:0}
+.family-reference img{width:68px;height:42px;object-fit:cover;object-position:center 44%;border-radius:8px;border:1.5px solid rgba(255,255,255,.25)}
+.family-reference strong{display:block;font-weight:1000;font-size:12.5px;line-height:1.15}.family-reference small{color:var(--muted);font-size:11px;line-height:1.15}
+
+.selection-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,24vw,275px);gap:10px;align-items:stretch;flex:1 1 auto;min-height:0;overflow:hidden}
+.character-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-height:0;height:100%}
+.character-card{position:relative;min-width:0;min-height:0;height:100%;border:2px solid rgba(255,255,255,.13);border-radius:16px;padding:6px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.045));overflow:hidden;transition:.15s;user-select:none;cursor:pointer;display:flex;flex-direction:column}
 .character-card[data-color="purple"]{--accent:#d17aff}.character-card[data-color="green"]{--accent:#5be2a0}.character-card[data-color="red"]{--accent:#ff7588}.character-card[data-color="blue"]{--accent:#64cfff}
-.character-card:hover{transform:translateY(-3px);border-color:var(--accent)}.character-card.selected{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent),transparent 72%),0 12px 30px rgba(0,0,0,.2)}
-.card-images{display:grid;grid-template-columns:.82fr 1fr;gap:5px;align-items:end;height:clamp(145px,24vh,235px)}
-.photo-wrap,.toon-wrap{height:100%;min-width:0;border-radius:12px;overflow:hidden;position:relative;background:rgba(255,255,255,.09)}
+.character-card:hover{transform:translateY(-2px);border-color:var(--accent)}.character-card.selected{border-color:var(--accent);box-shadow:0 0 0 2.5px color-mix(in srgb,var(--accent),transparent 65%),0 10px 24px rgba(0,0,0,.22)}
+.card-images{display:grid;grid-template-columns:.82fr 1fr;gap:3px;align-items:end;flex:1 1 auto;min-height:0}
+.photo-wrap,.toon-wrap{height:100%;min-width:0;border-radius:9px;overflow:hidden;position:relative;background:rgba(255,255,255,.09)}
 .photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
 .toon-wrap{display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(ellipse at 50% 65%,rgba(255,255,255,.18),transparent 70%)}
 .toon-wrap img{height:100%;width:100%;object-fit:contain;object-position:center bottom}
-.image-label{position:absolute;left:4px;right:4px;bottom:4px;text-align:center;font-size:9px;font-weight:1000;letter-spacing:.3px;text-shadow:0 1px 3px #000;background:rgba(0,0,0,.42);border-radius:6px;padding:3px}
-.character-name{font:800 clamp(15px,1.7vw,21px) 'Baloo 2',cursive;text-align:center;margin:8px 0 0}
-.player-pill{font-size:10px;font-weight:1000;text-align:center;color:var(--accent);text-transform:uppercase;letter-spacing:1px;min-height:15px;margin-top:4px}
-.selection-side{border-radius:20px;background:rgba(5,14,35,.48);border:1px solid var(--line);padding:13px;display:flex;flex-direction:column;gap:10px}
-.camera-box{position:relative;aspect-ratio:4/3;background:#071022;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.18)}
-.camera-box video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none!important}
-.camera-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:#9eb5d8;padding:10px;font-size:12px}
-.camera-placeholder b{font-size:28px;margin-bottom:5px}
-.status{font-size:12px;color:var(--muted);line-height:1.4}.status strong{color:var(--cyan)}
-.player-slots{display:grid;gap:7px}.slot{padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.07);font-size:12px;display:flex;justify-content:space-between;align-items:center}
+.image-label{position:absolute;left:2px;right:2px;bottom:2px;text-align:center;font-size:7.5px;font-weight:1000;letter-spacing:.25px;text-shadow:0 1px 3px #000;background:rgba(0,0,0,.48);border-radius:4px;padding:1.5px}
+.character-name{font:800 clamp(13px,1.45vw,18px) 'Baloo 2',cursive;text-align:center;margin:4px 0 0;line-height:1;flex-shrink:0}
+.player-pill{font-size:9px;font-weight:1000;text-align:center;color:var(--accent);text-transform:uppercase;letter-spacing:.8px;min-height:12px;margin-top:2px;flex-shrink:0}
 
-/* ===== GAMEPLAY ARENA ===== */
+.selection-side{border-radius:16px;background:rgba(5,14,35,.72);border:1px solid var(--line);padding:9px;display:flex;flex-direction:column;gap:6px;min-height:0;overflow:hidden}
+.camera-box{position:relative;flex:1 1 auto;min-height:54px;max-height:120px;background:#071022;border-radius:11px;overflow:hidden;border:1px solid rgba(255,255,255,.18)}
+.camera-box video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none!important}
+.camera-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:#9eb5d8;padding:4px 6px;font-size:10px;line-height:1.15}
+.camera-placeholder b{font-size:16px;margin-bottom:1px}
+.player-slots{display:grid;gap:4px;flex-shrink:0}.slot{padding:5px 8px;border-radius:9px;background:rgba(255,255,255,.08);font-size:11px;display:flex;justify-content:space-between;align-items:center}
+.status{font-size:10px;color:var(--muted);line-height:1.2;margin:0;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.status strong{color:var(--cyan)}
+.select-actions{display:grid;grid-template-columns:1fr;gap:6px;margin-top:auto;flex-shrink:0}
+.select-actions .btn{min-height:40px;padding:7px 10px;font-size:12.5px;width:100%}
+
+/* GAMEPLAY ARENA */
 #liveBackground{display:none!important}
 .game-preview{position:absolute;inset:0;background:#101a38;display:none;overflow:hidden}
 .game-preview.active{display:block}
@@ -83,7 +104,7 @@ h1,h2,h3,p{margin-top:0}h2{font:800 clamp(26px,3.5vw,42px) 'Baloo 2',cursive;mar
 .game-scene.theme-2{background:linear-gradient(180deg,#859bff 0%,#f8c4e8 52%,#8bd4b5 53%,#3d8680 100%)}
 .game-scene.theme-3{background:linear-gradient(180deg,#ffca7a 0%,#ffe9b5 53%,#8ed2a0 54%,#48996e 100%)}
 .game-scene.theme-4{background:linear-gradient(180deg,#7fd4ea 0%,#dcf8ff 54%,#83c9ed 55%,#377fa6 100%)}
-.scene-sun{position:absolute;width:clamp(50px,8vw,110px);aspect-ratio:1;border-radius:50%;background:#fff2a8;top:7%;right:10%;box-shadow:0 0 55px #fff5bd;animation:sunSpin 16s linear infinite}
+.scene-sun{position:absolute;width:clamp(46px,7vw,96px);aspect-ratio:1;border-radius:50%;background:#fff2a8;top:7%;right:10%;box-shadow:0 0 55px #fff5bd;animation:sunSpin 16s linear infinite}
 @keyframes sunSpin{from{transform:rotate(0) scale(.96)}50%{transform:rotate(180deg) scale(1.06)}to{transform:rotate(360deg) scale(.96)}}
 .scene-clouds{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .cloud{position:absolute;background:rgba(255,255,255,.72);border-radius:99px;filter:blur(.4px);animation:cloudDrift var(--dur,28s) linear infinite}
@@ -98,78 +119,71 @@ h1,h2,h3,p{margin-top:0}h2{font:800 clamp(26px,3.5vw,42px) 'Baloo 2',cursive;mar
 .scene-decor{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 16% 30%,rgba(255,255,255,.55),transparent 11%),radial-gradient(ellipse at 78% 25%,rgba(255,255,255,.45),transparent 9%)}
 .preview-vignette{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,9,23,.42),transparent 26%,transparent 76%,rgba(3,9,23,.45));pointer-events:none}
 
-.hud{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;z-index:12;flex-wrap:wrap}
-.score-group{display:flex;gap:8px;flex-wrap:wrap}
-.score-chip,.timer-chip{background:rgba(7,17,42,.82);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:8px 14px;backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.22)}
-.score-chip b{display:block;font:800 26px 'Baloo 2',cursive;line-height:1}
-.score-chip small,.timer-chip small{font-size:10px;letter-spacing:1px;color:#bcd0f1;font-weight:1000;text-transform:uppercase}
-.timer-chip{text-align:center;min-width:106px}.timer-chip b{font:800 26px 'Baloo 2',cursive;display:block;color:var(--yellow);line-height:1.05}
-.hud-actions{display:flex;gap:8px;align-items:center}
-.hud-actions .btn{min-height:44px;padding:8px 14px;font-size:14px}
+.hud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;z-index:12;flex-wrap:wrap}
+.score-group{display:flex;gap:6px;flex-wrap:wrap}
+.score-chip,.timer-chip{background:rgba(7,17,42,.82);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:6px 12px;backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.score-chip b{display:block;font:800 22px 'Baloo 2',cursive;line-height:1}
+.score-chip small,.timer-chip small{font-size:9px;letter-spacing:1px;color:#bcd0f1;font-weight:1000;text-transform:uppercase}
+.timer-chip{text-align:center;min-width:92px}.timer-chip b{font:800 22px 'Baloo 2',cursive;display:block;color:var(--yellow);line-height:1.05}
+.hud-actions{display:flex;gap:6px;align-items:center}
+.hud-actions .btn{min-height:40px;padding:6px 11px;font-size:12.5px}
 
 #playCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 
 .avatar-layer{position:absolute;inset:0;pointer-events:none;z-index:6}
-.avatar-unit{
-  position:absolute;bottom:9%;width:clamp(108px,16vw,185px);height:clamp(138px,32vh,265px);
-  transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
-  filter:drop-shadow(0 10px 8px rgba(0,0,0,.32));transition:left .08s linear;
-}
+.avatar-unit{position:absolute;bottom:9%;width:clamp(100px,15vw,175px);height:clamp(130px,31vh,255px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;filter:drop-shadow(0 10px 8px rgba(0,0,0,.32));transition:left .08s linear}
 .avatar-unit.mood-happy{animation:happyBounce .48s cubic-bezier(.22,1.35,.36,1)}
 .avatar-unit.mood-sad{animation:sadShake .45s ease}
 @keyframes happyBounce{0%,100%{transform:translateX(-50%) scale(1)}45%{transform:translateX(-50%) translateY(-18px) scale(1.1)}}
 @keyframes sadShake{0%,100%{transform:translateX(-50%) rotate(0)}25%{transform:translateX(-50%) rotate(-8deg)}75%{transform:translateX(-50%) rotate(8deg)}}
-.avatar-tag{font-size:11px;font-weight:1000;padding:2px 9px;border-radius:99px;margin-bottom:3px;background:rgba(7,17,42,.82);border:1.5px solid currentColor;white-space:nowrap}
+.avatar-tag{font-size:10.5px;font-weight:1000;padding:2px 8px;border-radius:99px;margin-bottom:2px;background:rgba(7,17,42,.82);border:1.5px solid currentColor;white-space:nowrap}
 .avatar-body-wrap{position:relative;width:100%;flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center}
 .avatar-img{height:100%;max-width:100%;object-fit:contain;object-position:center bottom}
-.avatar-fallback{width:78%;height:88%;border-radius:28px 28px 18px 18px;display:none;align-items:center;justify-content:center;border:3px solid #fff;font-family:'Baloo 2',cursive;font-weight:800;font-size:28px;color:#0d1c3d}
+.avatar-fallback{width:78%;height:88%;border-radius:28px 28px 18px 18px;display:none;align-items:center;justify-content:center;border:3px solid #fff;font-family:'Baloo 2',cursive;font-weight:800;font-size:26px;color:#0d1c3d}
 .avatar-unit.no-img .avatar-img{display:none}.avatar-unit.no-img .avatar-fallback{display:flex}
-.expression-badge{position:absolute;top:16%;left:50%;transform:translateX(-50%) scale(0);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.96);box-shadow:0 6px 18px rgba(0,0,0,.32);opacity:0;transition:transform .2s cubic-bezier(.22,1.3,.36,1),opacity .2s ease;pointer-events:none}
+.expression-badge{position:absolute;top:16%;left:50%;transform:translateX(-50%) scale(0);width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.96);box-shadow:0 6px 18px rgba(0,0,0,.32);opacity:0;transition:transform .2s cubic-bezier(.22,1.3,.36,1),opacity .2s ease;pointer-events:none}
 .avatar-unit.mood-happy .expression-badge,.avatar-unit.mood-sad .expression-badge{opacity:1;transform:translateX(-50%) scale(1)}
 
-.float-delta{position:absolute;left:50%;top:-12px;transform:translateX(-50%);font-family:'Baloo 2',cursive;font-weight:800;font-size:30px;text-shadow:0 3px 0 rgba(0,0,0,.45);pointer-events:none;animation:deltaRise .75s ease-out forwards}
+.float-delta{position:absolute;left:50%;top:-12px;transform:translateX(-50%);font-family:'Baloo 2',cursive;font-weight:800;font-size:28px;text-shadow:0 3px 0 rgba(0,0,0,.45);pointer-events:none;animation:deltaRise .75s ease-out forwards}
 .float-delta.plus{color:#ffe66d}.float-delta.minus{color:#ff7a90}
 @keyframes deltaRise{0%{opacity:1;transform:translate(-50%,0) scale(.8)}100%{opacity:0;transform:translate(-50%,-54px) scale(1.22)}}
 
 .countdown-overlay{position:absolute;inset:0;z-index:18;display:none;align-items:center;justify-content:center;background:rgba(7,17,42,.38);backdrop-filter:blur(3px);pointer-events:none}
 .countdown-overlay.active{display:flex}
-.countdown-num{font-family:'Baloo 2',cursive;font-weight:800;font-size:clamp(76px,18vw,175px);color:var(--yellow);text-shadow:0 8px 0 #b86d10,0 0 42px rgba(255,217,82,.85);animation:popNum .7s cubic-bezier(.22,1.28,.36,1) both}
+.countdown-num{font-family:'Baloo 2',cursive;font-weight:800;font-size:clamp(72px,17vw,165px);color:var(--yellow);text-shadow:0 8px 0 #b86d10,0 0 42px rgba(255,217,82,.85);animation:popNum .7s cubic-bezier(.22,1.28,.36,1) both}
 @keyframes popNum{0%{transform:scale(.35);opacity:0}65%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
 
-.tracking-status{position:absolute;left:50%;bottom:66px;transform:translateX(-50%);z-index:11;background:rgba(8,20,45,.68);color:white;border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:6px 14px;font-size:12px;pointer-events:none;white-space:nowrap}
-.game-bottom{position:absolute;bottom:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:12}
-.demo-note{background:rgba(7,17,42,.82);border:1px solid var(--line);padding:9px 14px;border-radius:13px;font-size:12px;color:#d7e6ff}
+.tracking-status{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);z-index:11;background:rgba(8,20,45,.68);color:white;border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:4px 12px;font-size:11px;pointer-events:none;white-space:nowrap}
+.game-bottom{position:absolute;bottom:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:12}
+.demo-note{background:rgba(7,17,42,.82);border:1px solid var(--line);padding:7px 12px;border-radius:12px;font-size:11px;color:#d7e6ff}
 
-/* ===== RESULTS & CELEBRATION ===== */
-#results .panel{position:relative;overflow:hidden}
+/* RESULTS */
+#results .panel{position:relative;overflow:hidden;justify-content:space-between;align-items:center;text-align:center;gap:6px}
 .confetti-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 #results .panel > :not(.confetti-layer){position:relative;z-index:1}
 .confetti-piece{position:absolute;top:-24px;border-radius:4px;animation:confettiFall var(--dur,3.2s) linear infinite;opacity:.92}
 @keyframes confettiFall{to{transform:translateY(calc(100vh + 60px)) rotate(540deg)}}
-.winner-banner{display:inline-flex;align-items:center;gap:10px;padding:8px 24px;border-radius:99px;background:linear-gradient(90deg,rgba(255,214,91,.3),rgba(85,231,241,.3));border:2px solid var(--yellow);color:var(--yellow);font-weight:900;font-size:clamp(18px,2.2vw,25px);margin-bottom:12px;animation:bob 1.5s ease-in-out infinite}
-.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:18px auto;max-width:760px}
-.result-card{position:relative;border:2px solid var(--line);background:rgba(255,255,255,.08);border-radius:22px;padding:18px;text-align:center}
-.result-card.winner{border-color:var(--yellow);background:linear-gradient(180deg,rgba(255,214,91,.24),rgba(255,255,255,.08));box-shadow:0 0 36px rgba(255,214,91,.38);animation:winGlow 1.6s ease-in-out infinite alternate}
-@keyframes winGlow{from{transform:translateY(-2px) scale(1)}to{transform:translateY(-8px) scale(1.03)}}
-.crown{font-size:34px;display:block;margin-bottom:4px}
-.result-card img{height:145px;max-width:100%;object-fit:contain}
-.result-score{font:800 44px 'Baloo 2',cursive;color:var(--yellow);line-height:1.05}
+.winner-banner{display:inline-flex;align-items:center;gap:8px;padding:5px 16px;border-radius:99px;background:linear-gradient(90deg,rgba(255,214,91,.3),rgba(85,231,241,.3));border:2px solid var(--yellow);color:var(--yellow);font-weight:900;font-size:clamp(14px,1.8vw,20px);margin:0 auto;animation:bob 1.5s ease-in-out infinite}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 auto;max-width:740px;width:100%;flex:1 1 auto;min-height:0;align-items:stretch}
+.result-card{position:relative;border:2px solid var(--line);background:rgba(255,255,255,.08);border-radius:18px;padding:10px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+.result-card.winner{border-color:var(--yellow);background:linear-gradient(180deg,rgba(255,214,91,.24),rgba(255,255,255,.08));box-shadow:0 0 30px rgba(255,214,91,.34)}
+.crown{font-size:22px;line-height:1}.result-card img{flex:1 1 auto;min-height:0;max-height:110px;max-width:100%;object-fit:contain}
+.result-score{font:800 clamp(26px,3.8vw,38px) 'Baloo 2',cursive;color:var(--yellow);line-height:1}
+.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;flex-shrink:0}
 
-.modal{position:absolute;inset:0;background:rgba(2,8,22,.76);display:none;align-items:center;justify-content:center;padding:20px;z-index:25;backdrop-filter:blur(7px)}.modal.open{display:flex}.modal-card{width:min(600px,100%);padding:25px;border:1px solid var(--line);border-radius:24px;background:#182d5b;box-shadow:var(--shadow)}
-.toast{position:absolute;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:35;background:#fff;color:#12254b;padding:11px 18px;border-radius:30px;font-weight:1000;box-shadow:var(--shadow);transition:.25s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:absolute;inset:0;background:rgba(2,8,22,.76);display:none;align-items:center;justify-content:center;padding:14px;z-index:25;backdrop-filter:blur(7px)}.modal.open{display:flex}.modal-card{width:min(580px,100%);max-height:100%;overflow:hidden;padding:18px 22px;border:1px solid var(--line);border-radius:22px;background:#182d5b;box-shadow:var(--shadow)}.modal-card p{margin:0 0 6px;font-size:13px}
+.toast{position:absolute;left:50%;bottom:14px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:35;background:#fff;color:#12254b;padding:8px 16px;border-radius:30px;font-weight:1000;box-shadow:var(--shadow);transition:.25s;white-space:nowrap;font-size:12px}.toast.show{opacity:1;transform:translate(-50%,0)}
 
-#rotateNotice{display:none;position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at 50% 20%,#285ca8,#101a38 72%);color:#fff;align-items:center;justify-content:center;text-align:center;padding:28px}
-#rotateNotice .rotate-card{width:min(420px,100%);padding:30px 24px;border:1px solid rgba(255,255,255,.2);border-radius:28px;background:rgba(8,20,49,.76)}
-#rotateNotice .phone-icon{font-size:76px;display:block;animation:rotatePhone 2s ease-in-out infinite}
+#rotateNotice{display:none;position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at 50% 20%,#285ca8,#101a38 72%);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}
+#rotateNotice .rotate-card{width:min(420px,100%);padding:24px 20px;border:1px solid rgba(255,255,255,.2);border-radius:24px;background:rgba(8,20,49,.76)}
+#rotateNotice .phone-icon{font-size:64px;display:block;animation:rotatePhone 2s ease-in-out infinite}
 @keyframes rotatePhone{0%,35%{transform:rotate(0)}65%,100%{transform:rotate(90deg)}}
 @media (orientation:portrait){#rotateNotice{display:flex}#app{visibility:hidden}}
 img.asset-error{opacity:.25}
-@media(max-width:900px){.selection-layout{grid-template-columns:1fr}.character-grid{gap:8px}.card-images{height:clamp(130px,23vh,190px)}}
-@media(max-width:620px){.character-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card-images{height:175px}.game-bottom{flex-direction:column;align-items:stretch}}
 </style>
 </head>
 <body>
-<div id="rotateNotice" role="alert" aria-live="polite"><div class="rotate-card"><span class="phone-icon">📱</span><h2>Please rotate your phone</h2><p>Dodge the X! can only be played in <strong>landscape mode</strong>.<br>Turn your phone sideways to continue playing.</p></div></div>
+<div id="rotateNotice" role="alert" aria-live="polite"><div class="rotate-card"><span class="phone-icon">📱</span><h2>Please rotate your phone</h2><p>Catch the Star can only be played in <strong>landscape mode</strong>.<br>Turn your phone sideways to continue playing.</p></div></div>
 <div id="app">
   <div class="stars"></div>
 
@@ -177,7 +191,7 @@ img.asset-error{opacity:.25}
   <section id="loading" class="screen active">
     <div class="splash-content">
       <div class="eyebrow">A family motion game</div>
-      <h1 class="logo"><span class="dodge">DODGE</span> <span class="the">the</span> <span class="x">X!</span></h1>
+      <h1 class="logo"><span class="dodge">CATCH</span> <span class="the">the</span> <span class="x">STAR</span></h1>
       <p class="tagline">Catch Stars • Dodge Meteors • 30s Showdown!</p>
       <div class="splash-characters">
         <img src="assets/characters/cartoon_1.png" alt="">
@@ -193,27 +207,31 @@ img.asset-error{opacity:.25}
 
   <!-- SCREEN 2: LOBBY -->
   <section id="lobby" class="screen">
-    <div class="panel" style="text-align:center">
-      <div class="eyebrow">The family challenge starts here</div>
-      <h1 class="logo"><span class="dodge">DODGE</span> <span class="the">the</span> <span class="x">X!</span></h1>
-      <p class="tagline">30-Second Game • ⭐ +1 pt • ☄️ -1 pt</p>
-      <div class="splash-characters" style="height:clamp(130px,23vh,220px)">
-        <img src="assets/characters/cartoon_1.png" alt="Purple character">
-        <img src="assets/characters/cartoon_2.png" alt="Green character">
-        <img src="assets/characters/cartoon_3.png" alt="Red character">
-        <img src="assets/characters/cartoon_4.png" alt="Striped character">
+    <div class="panel">
+      <div class="lobby-top">
+        <button class="btn ghost icon-toggle" id="soundBtn" aria-label="Mute sound effects" title="Sound effects">🔊</button>
+        <button class="btn ghost icon-toggle" id="musicBtn" aria-label="Mute music" title="Background music">♫</button>
+        <button class="btn ghost icon-toggle fs-btn" aria-label="Enter full screen" title="Full screen">⛶</button>
       </div>
-      <h2>Who's playing today?</h2>
-      <p class="sub">Choose 1 or 2 players. Most points in 30 seconds wins!</p>
-      <div class="menu-grid">
-        <button class="mode-card" data-mode="1"><span class="mode-icon">🧒</span><strong>1 PLAYER</strong><small>Solo 30s run</small></button>
-        <button class="mode-card" data-mode="2"><span class="mode-icon">🧑‍🤝‍🧑</span><strong>2 PLAYERS</strong><small>Most points wins!</small></button>
+      <div class="lobby-hero">
+        <div class="eyebrow">The family challenge starts here</div>
+        <h1 class="logo"><span class="dodge">CATCH</span> <span class="the">the</span> <span class="x">STAR</span></h1>
+        <p class="tagline">30-Second Game • ⭐ +1 pt • ☄️ -1 pt</p>
+        <div class="splash-characters" style="height:clamp(88px,19vh,165px)">
+          <img src="assets/characters/cartoon_1.png" alt="Afeeya">
+          <img src="assets/characters/cartoon_2.png" alt="Hayyan">
+          <img src="assets/characters/cartoon_3.png" alt="Alina">
+          <img src="assets/characters/cartoon_4.png" alt="Isaac">
+        </div>
+        <h2>Who's playing today?</h2>
+        <p class="sub">Choose 1 or 2 players. Most points in 30 seconds wins!</p>
+        <div class="menu-grid">
+          <button class="mode-card" data-mode="1"><span class="mode-icon">🧒</span><strong>1 PLAYER</strong><small>Solo 30s run</small></button>
+          <button class="mode-card" data-mode="2"><span class="mode-icon">🧑‍🤝‍🧑</span><strong>2 PLAYERS</strong><small>Most points wins!</small></button>
+        </div>
       </div>
       <div class="lobby-footer">
         <button class="btn ghost" id="howBtn">❔ How to play</button>
-        <button class="btn ghost icon-toggle" id="soundBtn" aria-label="Mute sound effects" title="Sound effects">🔊</button>
-        <button class="btn ghost icon-toggle" id="musicBtn" aria-label="Mute music" title="Background music">♫</button>
-        <button class="btn ghost icon-toggle" id="fullscreenBtn" aria-label="Enter full screen" title="Full screen">⛶</button>
       </div>
     </div>
   </section>
@@ -227,33 +245,30 @@ img.asset-error{opacity:.25}
           <h2>Choose your character</h2>
           <p class="sub" id="selectionSub">Tap a character card to select. Camera is used only as a motion sensor.</p>
         </div>
-        <div style="display:flex;gap:8px;align-items:center">
-          <button class="btn ghost icon-toggle" id="fullscreenSelectionBtn" aria-label="Enter full screen" title="Full screen">⛶</button>
+        <div class="topbar-actions">
+          <button class="btn ghost icon-toggle fs-btn" aria-label="Enter full screen" title="Full screen">⛶</button>
           <button class="btn ghost" id="backLobby">← Back</button>
         </div>
       </div>
       <div class="family-reference">
-        <img src="assets/family_reference.jpg" alt="Original reference photo of the four children">
+        <img src="assets/family_reference.jpg" alt="Original reference photo of Afeeya, Hayyan, Alina and Isaac">
         <div><strong>Find yourself in the picture!</strong><small>Compare the original photo with each cartoon version below.</small></div>
       </div>
       <div class="selection-layout">
         <div class="character-grid" id="characterGrid">
-          <article class="character-card" data-id="0" data-color="purple"><div class="card-images"><div class="photo-wrap"><img src="assets/characters/original_1.jpg" alt="Original photo reference: purple character"><span class="image-label">ORIGINAL</span></div><div class="toon-wrap"><img src="assets/characters/cartoon_1.png" alt="Purple cartoon character"><span class="image-label">CARTOON</span></div></div><div class="character-name">Purple</div><div class="player-pill" id="pill0">AVAILABLE</div></article>
-          <article class="character-card" data-id="1" data-color="green"><div class="card-images"><div class="photo-wrap"><img src="assets/characters/original_2.jpg" alt="Original photo reference: green character"><span class="image-label">ORIGINAL</span></div><div class="toon-wrap"><img src="assets/characters/cartoon_2.png" alt="Green cartoon character"><span class="image-label">CARTOON</span></div></div><div class="character-name">Green</div><div class="player-pill" id="pill1">AVAILABLE</div></article>
-          <article class="character-card" data-id="2" data-color="red"><div class="card-images"><div class="photo-wrap"><img src="assets/characters/original_3.jpg" alt="Original photo reference: red character"><span class="image-label">ORIGINAL</span></div><div class="toon-wrap"><img src="assets/characters/cartoon_3.png" alt="Red cartoon character"><span class="image-label">CARTOON</span></div></div><div class="character-name">Red</div><div class="player-pill" id="pill2">AVAILABLE</div></article>
-          <article class="character-card" data-id="3" data-color="blue"><div class="card-images"><div class="photo-wrap"><img src="assets/characters/original_4.jpg" alt="Original photo reference: striped character"><span class="image-label">ORIGINAL</span></div><div class="toon-wrap"><img src="assets/characters/cartoon_4.png" alt="Striped cartoon character"><span class="image-label">CARTOON</span></div></div><div class="character-name">Stripes</div><div class="player-pill" id="pill3">AVAILABLE</div></article>
+          <article class="character-card" data-id="0" data-color="purple"><div class="card-images"><div class="photo-wrap"><img src="assets/characters/original_1.jpg" alt="Original photo reference: Afeeya"><span class="image-label">ORIGINAL</span></div><div class="toon-wrap"><img src="assets/characters/cartoon_1.png" alt="Afeeya cartoon character"><span class="image-label">CARTOON</span></div></div><div class="character-name">Afeeya</div><div class="player-pill" id="pill0">AVAILABLE</div></article>
+          <article class="character-card" data-id="1" data-color="green"><div class="card-images"><div class="photo-wrap"><img src="assets/characters/original_2.jpg" alt="Original photo reference: Hayyan"><span class="image-label">ORIGINAL</span></div><div class="toon-wrap"><img src="assets/characters/cartoon_2.png" alt="Hayyan cartoon character"><span class="image-label">CARTOON</span></div></div><div class="character-name">Hayyan</div><div class="player-pill" id="pill1">AVAILABLE</div></article>
+          <article class="character-card" data-id="2" data-color="red"><div class="card-images"><div class="photo-wrap"><img src="assets/characters/original_3.jpg" alt="Original photo reference: Alina"><span class="image-label">ORIGINAL</span></div><div class="toon-wrap"><img src="assets/characters/cartoon_3.png" alt="Alina cartoon character"><span class="image-label">CARTOON</span></div></div><div class="character-name">Alina</div><div class="player-pill" id="pill2">AVAILABLE</div></article>
+          <article class="character-card" data-id="3" data-color="blue"><div class="card-images"><div class="photo-wrap"><img src="assets/characters/original_4.jpg" alt="Original photo reference: Isaac"><span class="image-label">ORIGINAL</span></div><div class="toon-wrap"><img src="assets/characters/cartoon_4.png" alt="Isaac cartoon character"><span class="image-label">CARTOON</span></div></div><div class="character-name">Isaac</div><div class="player-pill" id="pill3">AVAILABLE</div></article>
         </div>
         <aside class="selection-side">
           <div class="camera-box">
             <video id="selectionVideo" autoplay muted playsinline></video>
-            <div class="camera-placeholder" id="cameraPlaceholder"><b>◎</b><strong>Motion sensor</strong><span>Camera tracks left/right movement only.<br>Live video is not shown in the arena.</span></div>
+            <div class="camera-placeholder" id="cameraPlaceholder"><b>◎</b><strong>Motion sensor</strong><span>Left/right tracking only.</span></div>
           </div>
-          <div>
-            <div class="eyebrow">Player status</div>
-            <div class="player-slots" id="playerSlots"></div>
-            <p class="status" id="cameraStatus">Camera is off. Enable it for motion tracking, or use keyboard arrows/A-D in the arena.</p>
-          </div>
-          <div class="select-actions" style="display:grid;gap:8px;margin-top:auto">
+          <div class="player-slots" id="playerSlots"></div>
+          <p class="status" id="cameraStatus">Camera off — use ←/→ or A/D in game.</p>
+          <div class="select-actions">
             <button class="btn blue" id="cameraBtn">📷 Enable camera</button>
             <button class="btn primary" id="startPreview" disabled>START 30s GAME →</button>
           </div>
@@ -264,16 +279,18 @@ img.asset-error{opacity:.25}
 
   <!-- SCREEN 4: RESULTS & WINNER CELEBRATION -->
   <section id="results" class="screen">
-    <div class="panel" style="text-align:center">
+    <div class="panel">
       <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
-      <div class="eyebrow">30-Second Game Complete!</div>
-      <div class="winner-banner" id="winnerBanner">🏆 Champion!</div>
-      <h2 id="resultsHeading">Celebration Time!</h2>
-      <p class="sub" id="resultsSub">Great moving and dodging!</p>
+      <div>
+        <div class="eyebrow">30-Second Game Complete!</div>
+        <div class="winner-banner" id="winnerBanner">🏆 Champion!</div>
+        <h2 id="resultsHeading">Celebration Time!</h2>
+      </div>
       <div class="result-grid" id="resultGrid"></div>
       <div class="actions">
         <button class="btn primary" id="playAgain">↻ Pick Character Again</button>
         <button class="btn ghost" id="mainMenu">⌂ Back to Loading</button>
+        <button class="btn ghost icon-toggle fs-btn" aria-label="Enter full screen" title="Full screen">⛶</button>
       </div>
     </div>
   </section>
@@ -294,7 +311,7 @@ img.asset-error{opacity:.25}
     <div class="avatar-layer" id="avatarLayer"></div>
     <div class="tracking-status" id="trackingStatus">Connecting motion sensor…</div>
     <div class="game-bottom">
-      <div class="demo-note">MOVE LEFT/RIGHT (or ←/→, A/D, J/L) • ⭐ +1 pt • ☄️ -1 pt • 30s SINGLE GAME</div>
+      <div class="demo-note">MOVE LEFT/RIGHT (←/→, A/D, J/L) • ⭐ +1 pt • ☄️ -1 pt • 30s</div>
       <button class="btn primary" id="finishPreview">Finish Early</button>
     </div>
     <div class="countdown-overlay" id="countdownOverlay">
@@ -306,12 +323,12 @@ img.asset-error{opacity:.25}
   <div class="modal" id="howModal">
     <div class="modal-card">
       <div class="eyebrow">How to play</div>
-      <h2>Ready, set, dodge!</h2>
+      <h2>Ready, set, catch!</h2>
       <p>1. Choose 1 or 2 players.</p>
-      <p>2. Tap a character card to select.</p>
+      <p>2. Tap a character card (Afeeya, Hayyan, Alina, or Isaac).</p>
       <p>3. Play one <strong>30-second game</strong> with slow &amp; fast falling <strong>stars</strong> and <strong>meteors</strong>.</p>
       <p>4. Touch a <strong>star</strong> for <strong>+1 point</strong> (happy smile!).</p>
-      <p>5. Hit a <strong>meteor</strong> for <strong>-1 point</strong> (sad face, score never below 0). Most points wins!</p>
+      <p>5. Hit a <strong>meteor</strong> for <strong>-1 point</strong> (sad face, min 0). Most points wins!</p>
       <div class="actions"><button class="btn primary" id="closeHow">Got it!</button></div>
     </div>
   </div>
@@ -326,7 +343,7 @@ img.asset-error{opacity:.25}
 
   const GAME_DURATION_MS = 30000;
   const HIT_COOLDOWN_MS = 650;
-  const names = ['Purple', 'Green', 'Red', 'Stripes'];
+  const names = ['Afeeya', 'Hayyan', 'Alina', 'Isaac'];
   const colors = ['#d17aff', '#5be2a0', '#ff7588', '#64cfff'];
 
   const state = {
@@ -365,7 +382,6 @@ img.asset-error{opacity:.25}
   }
   document.addEventListener('click', () => { if (matchMedia('(orientation: landscape)').matches) requestLandscapeLock(); }, { once: true });
 
-  // Audio
   function audioReady() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
@@ -428,12 +444,29 @@ img.asset-error{opacity:.25}
     if (s) s.textContent = state.sound ? '🔊' : '🔇';
     if (m) m.textContent = state.music ? '♫' : '♪';
   }
+  function syncFullscreenButtons() {
+    const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    $$('.fs-btn').forEach(btn => {
+      btn.textContent = isFs ? '🗗' : '⛶';
+      btn.setAttribute('aria-label', isFs ? 'Exit full screen' : 'Enter full screen');
+      btn.title = isFs ? 'Exit full screen' : 'Full screen';
+    });
+  }
   async function toggleFullscreen() {
     try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
-      else toast('Use Safari Share → Add to Home Screen for full-screen.');
-    } catch (_) { toast('Full-screen is not available on this device.'); }
+      const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+      if (fsEl) {
+        if (document.exitFullscreen) await document.exitFullscreen();
+        else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
+      } else {
+        const root = document.documentElement;
+        if (root.requestFullscreen) await root.requestFullscreen();
+        else if (root.webkitRequestFullscreen) await root.webkitRequestFullscreen();
+        else toast('Use Safari Share → Add to Home Screen for full-screen.');
+      }
+    } catch (_) {
+      toast('Full-screen is not available on this browser.');
+    }
   }
 
   function show(id) {
@@ -464,7 +497,7 @@ img.asset-error{opacity:.25}
     if (state.stream) { state.stream.getTracks().forEach(t => t.stop()); state.stream = null; }
     $('#selectionVideo').srcObject = null;
     $('#cameraPlaceholder').style.display = 'flex';
-    $('#cameraPlaceholder').innerHTML = '<b>◎</b><strong>Motion sensor</strong><span>Camera tracks left/right movement only.<br>Live video is not shown in the arena.</span>';
+    $('#cameraPlaceholder').innerHTML = '<b>◎</b><strong>Motion sensor</strong><span>Left/right tracking only.</span>';
     $('#cameraBtn').textContent = '📷 Enable camera';
   }
   async function enableCamera() {
@@ -473,12 +506,12 @@ img.asset-error{opacity:.25}
       state.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
       $('#selectionVideo').srcObject = state.stream;
       try { await $('#selectionVideo').play(); } catch (_) {}
-      $('#cameraPlaceholder').innerHTML = '<b>✓</b><strong>Motion sensor ready</strong><span>Active for left/right tracking only.</span>';
+      $('#cameraPlaceholder').innerHTML = '<b>✓</b><strong>Sensor ready</strong><span>Left/right tracking active.</span>';
       $('#cameraBtn').textContent = '✓ Camera enabled';
-      $('#cameraStatus').innerHTML = '<strong>Camera connected.</strong> Your selected character will move with you.';
+      $('#cameraStatus').innerHTML = '<strong>Camera connected.</strong>';
       toast('Camera connected');
     } catch (e) {
-      $('#cameraStatus').textContent = e.message || 'Camera unavailable. You can still test with keyboard keys.';
+      $('#cameraStatus').textContent = 'Camera off — use ←/→ or A/D in game.';
       toast('Camera could not be started');
     }
   }
@@ -487,7 +520,7 @@ img.asset-error{opacity:.25}
     const count = state.mode;
     $('#playerSlots').innerHTML = Array.from({ length: count }, (_, i) => {
       const p = state.players[i];
-      return `<div class="slot"><b style="color:${i === 0 ? '#ffbd68' : '#63e8f1'}">PLAYER ${i + 1}</b><em>${p ? names[p.id] + ' ✓' : 'Choose a character'}</em></div>`;
+      return `<div class="slot"><b style="color:${i === 0 ? '#ffbd68' : '#63e8f1'}">P${i + 1}</b><em>${p ? names[p.id] + ' ✓' : 'Pick character'}</em></div>`;
     }).join('');
     $('#startPreview').disabled = state.players.length !== count;
   }
@@ -496,8 +529,8 @@ img.asset-error{opacity:.25}
     $$('.mode-card').forEach(b => b.classList.toggle('selected', Number(b.dataset.mode) === mode));
     resetCards();
     $('#selectionSub').textContent = mode === 1
-      ? 'Tap a character card to choose.'
-      : 'Player 1 taps first, then Player 2 taps another character.';
+      ? 'Tap a character card to select.'
+      : 'Tap Player 1, then tap Player 2.';
     renderSlots(); show('selection');
   }
   function resetCards() {
@@ -617,8 +650,8 @@ img.asset-error{opacity:.25}
     const badge = el.querySelector('.expression-badge');
     if (badge) {
       badge.innerHTML = mood === 'happy'
-        ? '<svg viewBox="0 0 40 40" width="38" height="38"><circle cx="13" cy="16" r="3" fill="#1e293b"/><circle cx="27" cy="16" r="3" fill="#1e293b"/><path d="M11 23 Q20 33 29 23" stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'
-        : '<svg viewBox="0 0 40 40" width="38" height="38"><circle cx="13" cy="16" r="3" fill="#1e293b"/><circle cx="27" cy="16" r="3" fill="#1e293b"/><path d="M11 29 Q20 20 29 29" stroke="#dc2626" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+        ? '<svg viewBox="0 0 40 40" width="36" height="36"><circle cx="13" cy="16" r="3" fill="#1e293b"/><circle cx="27" cy="16" r="3" fill="#1e293b"/><path d="M11 23 Q20 33 29 23" stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'
+        : '<svg viewBox="0 0 40 40" width="36" height="36"><circle cx="13" cy="16" r="3" fill="#1e293b"/><circle cx="27" cy="16" r="3" fill="#1e293b"/><path d="M11 29 Q20 20 29 29" stroke="#dc2626" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
     }
   }
 
@@ -633,9 +666,12 @@ img.asset-error{opacity:.25}
       <div class="score-group">${chips}</div>
       <div class="timer-chip"><small>30s GAME</small><b id="hudTimer">${remSec}s</b></div>
       <div class="hud-actions">
+        <button class="btn ghost icon-toggle fs-btn" aria-label="Enter full screen" title="Full screen">⛶</button>
         <button class="btn ghost icon-toggle" id="gameSoundBtn" aria-label="Mute sound effects">${state.sound ? '🔊' : '🔇'}</button>
         <button class="btn primary" id="finishPreview">Finish Early</button>
       </div>`;
+    syncFullscreenButtons();
+    $$('#gameHud .fs-btn').forEach(btn => btn.addEventListener('click', toggleFullscreen));
     $('#gameSoundBtn').addEventListener('click', toggleSound);
     $('#finishPreview').addEventListener('click', showResults);
   }
@@ -649,15 +685,14 @@ img.asset-error{opacity:.25}
     ].map(c => `<div class="cloud" style="top:${c.top};width:${c.w}px;height:${c.h}px;--dur:${c.dur};animation-delay:${c.delay}"></div>`).join('');
   }
 
-  // Randomly pick slow, normal, or fast drop speed for each item
   function spawnFallingItem(w) {
     const isStar = Math.random() < 0.56;
     const radius = isStar ? 28 : 32;
     const roll = Math.random();
     let vy;
-    if (roll < 0.32) vy = 66 + Math.random() * 28;        // slow floaty drop
-    else if (roll < 0.72) vy = 105 + Math.random() * 42;  // medium kid-friendly drop
-    else vy = 162 + Math.random() * 68;                   // brisk fast drop
+    if (roll < 0.32) vy = 66 + Math.random() * 28;
+    else if (roll < 0.72) vy = 105 + Math.random() * 42;
+    else vy = 162 + Math.random() * 68;
 
     state.falling.push({
       kind: isStar ? 'star' : 'meteor',
@@ -926,8 +961,7 @@ img.asset-error{opacity:.25}
   $('#backLobby').addEventListener('click', () => { stopCamera(); show('lobby'); });
   $('#cameraBtn').addEventListener('click', () => state.stream ? stopCamera() : enableCamera());
   $('#startPreview').addEventListener('click', startGamePreview);
-  $('#fullscreenBtn').addEventListener('click', toggleFullscreen);
-  $('#fullscreenSelectionBtn').addEventListener('click', toggleFullscreen);
+  $$('.fs-btn').forEach(btn => btn.addEventListener('click', toggleFullscreen));
   $('#playAgain').addEventListener('click', goToLoading);
   $('#mainMenu').addEventListener('click', goToLoading);
   $('#howBtn').addEventListener('click', () => $('#howModal').classList.add('open'));
@@ -935,9 +969,12 @@ img.asset-error{opacity:.25}
   $('#soundBtn').addEventListener('click', toggleSound);
   $('#musicBtn').addEventListener('click', () => { state.music = !state.music; syncAudioButtons(); if (state.music) playTheme(); else stopTheme(); toast(state.music ? 'Background music enabled' : 'Background music muted'); });
 
+  document.addEventListener('fullscreenchange', () => { syncFullscreenButtons(); syncViewportHeight(); });
+  document.addEventListener('webkitfullscreenchange', () => { syncFullscreenButtons(); syncViewportHeight(); });
+
   document.addEventListener('click', e => {
     const target = e.target.closest('button');
-    if (!target || target.id === 'soundBtn' || target.id === 'musicBtn' || target.id === 'fullscreenBtn' || target.id === 'closeHow') return;
+    if (!target || target.id === 'soundBtn' || target.id === 'musicBtn' || target.classList.contains('fs-btn') || target.id === 'closeHow') return;
     if (target.closest('.character-card')) return;
     if (target.id === 'backLobby' || target.id === 'mainMenu') uiSound('back'); else uiSound('tap');
     if (state.music && !musicTimer) playTheme();
@@ -955,7 +992,7 @@ img.asset-error{opacity:.25}
   window.addEventListener('resize', syncViewportHeight);
   window.visualViewport?.addEventListener('resize', syncViewportHeight);
   window.addEventListener('pagehide', () => { stopCamera(); stopTheme(); });
-  renderSlots(); syncAudioButtons();
+  renderSlots(); syncAudioButtons(); syncFullscreenButtons();
 })();
 </script>
 </body>
