@@ -21,7 +21,6 @@ html,body{margin:0;width:100%;height:100%;height:100dvh;min-height:0;overflow:hi
 button{font:inherit;cursor:pointer;border:0;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 
-/* 16:9 Landscape Stage centered inside any browser/mobile viewport */
 #app{position:relative;width:100%;height:var(--app-vh);min-height:0;overflow:hidden;background:#070d20;isolation:isolate;display:flex;align-items:center;justify-content:center}
 #stage{position:relative;width:min(100vw,calc(var(--app-vh) * 16 / 9));height:min(var(--app-vh),calc(100vw * 9 / 16));aspect-ratio:16 / 9;overflow:hidden;background:radial-gradient(ellipse at 50% 14%,#3d82df 0,#1d3b7d 40%,#0b142d 84%);box-shadow:0 24px 80px rgba(0,0,0,.65);isolation:isolate}
 #stage:before{content:"";position:absolute;inset:-20%;z-index:-3;pointer-events:none;background:
@@ -31,7 +30,6 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
   animation:auroraShift 18s ease-in-out infinite alternate}
 @keyframes auroraShift{0%{transform:translate3d(-2%,1%,0) scale(1)}100%{transform:translate3d(2.5%,-2%,0) scale(1.06)}}
 
-/* Pseudo-fullscreen fallback for iOS Safari / browsers blocking RequestFullscreen */
 #app.pseudo-fullscreen,#app:fullscreen,#app:-webkit-full-screen,#app:-moz-full-screen,#app:-ms-fullscreen{position:fixed;inset:0;width:100vw;height:100dvh;z-index:99990}
 
 .stars,.stars-far{position:absolute;inset:0;z-index:-2;pointer-events:none}
@@ -65,6 +63,7 @@ h3{font:800 clamp(14px,1.6vw,20px) 'Baloo 2',cursive;margin-bottom:2px;line-heig
 .btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .btn.primary{background:linear-gradient(180deg,#ffe882,#ffb52e);color:#56330b;box-shadow:0 4px 0 #b86d18,0 10px 24px rgba(255,177,47,.32)}
 .btn.blue{background:linear-gradient(180deg,#64ebfa,#2687e8);color:#082c56;box-shadow:0 4px 0 #1557a4,0 8px 20px rgba(38,135,232,.28)}
+.btn.blue.active{background:linear-gradient(180deg,#53e0a0,#229e68);color:#062d1c;box-shadow:0 4px 0 #166e48,0 0 18px rgba(83,224,160,.45)}
 .btn.ghost{background:rgba(255,255,255,.11);border:1px solid var(--line);color:white;box-shadow:none}
 .btn:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.45);transform:none}
 .btn:disabled:before{display:none}
@@ -95,13 +94,13 @@ h3{font:800 clamp(14px,1.6vw,20px) 'Baloo 2',cursive;margin-bottom:2px;line-heig
 
 /* SELECTION SCREEN */
 #selection .panel{justify-content:flex-start;gap:7px;overflow:hidden}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
-.topbar-actions{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0;position:relative;z-index:10}
+.topbar-actions{display:flex;gap:8px;align-items:center;flex-shrink:0;flex-wrap:wrap}
 .family-reference{display:flex;gap:10px;align-items:center;padding:4px 10px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--line);flex-shrink:0}
 .family-reference img{width:64px;height:38px;object-fit:cover;object-position:center 44%;border-radius:8px;border:1.5px solid rgba(255,255,255,.25)}
 .family-reference strong{display:block;font-weight:1000;font-size:12px;line-height:1.15}.family-reference small{color:var(--muted);font-size:10.5px;line-height:1.15}
 
-.selection-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,25vw,290px);gap:10px;align-items:stretch;flex:1 1 auto;min-height:0;overflow:hidden}
+.selection-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(190px,22vw,255px);gap:10px;align-items:stretch;flex:1 1 auto;min-height:0;overflow:hidden}
 .character-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-height:0;height:100%}
 .character-card{position:relative;min-width:0;min-height:0;height:100%;border:2px solid rgba(255,255,255,.15);border-radius:16px;padding:5px;background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.04));overflow:hidden;transition:.18s cubic-bezier(.22,1.25,.36,1);user-select:none;cursor:pointer;display:flex;flex-direction:column;touch-action:manipulation}
 .character-card[data-color="purple"]{--accent:#d17aff}.character-card[data-color="green"]{--accent:#5be2a0}.character-card[data-color="red"]{--accent:#ff7588}.character-card[data-color="blue"]{--accent:#64cfff}
@@ -116,17 +115,16 @@ h3{font:800 clamp(14px,1.6vw,20px) 'Baloo 2',cursive;margin-bottom:2px;line-heig
 .character-name{font:800 clamp(12px,1.4vw,18px) 'Baloo 2',cursive;text-align:center;margin:3px 0 0;line-height:1;flex-shrink:0;pointer-events:none}
 .player-pill{font-size:8.5px;font-weight:1000;text-align:center;color:var(--accent);text-transform:uppercase;letter-spacing:.7px;min-height:12px;margin-top:2px;flex-shrink:0;pointer-events:none}
 
-.selection-side{border-radius:16px;background:rgba(5,14,35,.84);border:1px solid var(--line);padding:9px;display:flex;flex-direction:column;gap:5px;min-height:0;overflow:hidden}
-.camera-box{position:relative;flex:0 0 64px;background:#071022;border-radius:11px;overflow:hidden;border:1px solid rgba(255,255,255,.18)}
-.camera-box video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none!important}
-.camera-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:#9eb5d8;padding:3px 6px;font-size:9.5px;line-height:1.1}
-.player-slots{display:grid;gap:3px;flex-shrink:0}.slot{padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.08);font-size:10.5px;display:flex;justify-content:space-between;align-items:center}
-.status{font-size:9.5px;color:var(--muted);line-height:1.15;margin:0;flex-shrink:0}.status strong{color:var(--cyan)}
-.select-actions{display:grid;grid-template-columns:1fr;gap:5px;margin-top:auto;flex-shrink:0}
-.select-actions .btn{min-height:44px;padding:6px 10px;font-size:12.5px;width:100%}
+.selection-side{border-radius:16px;background:rgba(5,14,35,.84);border:1px solid var(--line);padding:9px;display:flex;flex-direction:column;gap:6px;min-height:0;overflow:hidden}
+.camera-box{position:relative;flex:1 1 auto;min-height:64px;background:#071022;border-radius:11px;overflow:hidden;border:1px solid rgba(255,255,255,.18)}
+.camera-box video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block;position:relative;z-index:2;opacity:0;transition:opacity .25s ease}
+.camera-box.live video{opacity:1}
+.camera-placeholder{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:#9eb5d8;padding:4px 6px;font-size:10px;line-height:1.15}
+.player-slots{display:grid;gap:4px;flex-shrink:0}.slot{padding:5px 8px;border-radius:8px;background:rgba(255,255,255,.08);font-size:11px;display:flex;justify-content:space-between;align-items:center}
+.status{font-size:10px;color:var(--muted);line-height:1.2;margin:0;flex-shrink:0}.status strong{color:var(--cyan)}
 
 /* GAMEPLAY ARENA */
-#liveBackground{display:none!important}
+#liveBackground{display:none}
 .game-preview{position:absolute;inset:0;background:#101a38;display:none;overflow:hidden;z-index:5}
 .game-preview.active{display:block}
 .game-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#3fa6ff 0%,#a9e8ff 54%,#58c582 55%,#1f7354 100%)}
@@ -151,6 +149,7 @@ h3{font:800 clamp(14px,1.6vw,20px) 'Baloo 2',cursive;margin-bottom:2px;line-heig
 .theme-3 .scene-ground{background:linear-gradient(180deg,#c4d77a,#628e48)}
 .theme-4 .scene-ground{background:linear-gradient(180deg,#8bcce8,#31739d)}
 .scene-decor{position:absolute;inset:0;pointer-events:none}
+.decor-dot{position:absolute;bottom:0;border-radius:50%;background:rgba(255,255,255,.28)}
 .preview-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(3,9,23,.52) 100%)}
 
 .hud{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;z-index:12;flex-wrap:wrap}
@@ -291,6 +290,8 @@ img.asset-error{opacity:.25}
             <p class="sub" id="selectionSub">Tap a character card to select. Camera is optional.</p>
           </div>
           <div class="topbar-actions">
+            <button type="button" class="btn primary" id="startPreview">START 30s GAME →</button>
+            <button type="button" class="btn blue icon-toggle" id="cameraBtn" aria-label="Toggle camera" title="Camera">📷</button>
             <button type="button" class="btn ghost icon-toggle fs-btn" aria-label="Toggle full screen" title="Full screen">⛶</button>
             <button type="button" class="btn ghost" id="backLobby">← Back</button>
           </div>
@@ -307,17 +308,12 @@ img.asset-error{opacity:.25}
             <article class="character-card" data-id="3" data-color="blue"><div class="card-images"><div class="photo-wrap"><img src="assets/characters/original_4.jpg" alt="Original photo reference: Isaac"><span class="image-label">ORIGINAL</span></div><div class="toon-wrap"><img src="assets/characters/cartoon_4.png" alt="Isaac cartoon character"><span class="image-label">CARTOON</span></div></div><div class="character-name">Isaac</div><div class="player-pill" id="pill3">AVAILABLE</div></article>
           </div>
           <aside class="selection-side">
-            <div class="camera-box">
+            <div class="camera-box" id="cameraBox">
               <video id="selectionVideo" autoplay muted playsinline></video>
               <div class="camera-placeholder" id="cameraPlaceholder"><b>◎</b><strong>Motion sensor</strong><span>Optional</span></div>
             </div>
             <div class="player-slots" id="playerSlots"></div>
             <p class="status" id="cameraStatus">Camera off — touch pads or keys.</p>
-            <div class="select-actions">
-              <button type="button" class="btn ghost" id="autoPickBtn">✨ Auto-pick</button>
-              <button type="button" class="btn blue" id="cameraBtn">📷 Enable camera</button>
-              <button type="button" class="btn primary" id="startPreview">START 30s GAME →</button>
-            </div>
           </aside>
         </div>
       </div>
@@ -379,7 +375,7 @@ img.asset-error{opacity:.25}
         <div class="eyebrow">How to play</div>
         <h2>Ready, set, catch!</h2>
         <p>1. Choose 1 or 2 players.</p>
-        <p>2. Tap a character card (or tap <strong>Auto-pick</strong>).</p>
+        <p>2. Tap a character card to switch.</p>
         <p>3. Use the on-screen ◀/▶ pads (or ←/→, A/D, J/L) for 30 seconds.</p>
         <p>4. Touch a <strong>star</strong> for <strong>+1 point</strong>; hit a <strong>meteor</strong> for <strong>-1 point</strong> (min 0).</p>
         <div class="actions"><button type="button" class="btn primary" id="closeHow">Got it!</button></div>
@@ -441,6 +437,15 @@ img.asset-error{opacity:.25}
     cloudsEl.appendChild(d);
   });
 
+  const decorEl = $('#sceneDecor');
+  for (let i = 0; i < 10; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'decor-dot';
+    const size = 6 + (i % 3) * 5;
+    dot.style.cssText = `left:${6 + i * 9.2}%;bottom:${4 + (i % 4) * 5}%;width:${size}px;height:${size}px;`;
+    decorEl.appendChild(dot);
+  }
+
   $$('img').forEach(img => {
     img.addEventListener('error', () => {
       img.classList.add('asset-error');
@@ -479,7 +484,6 @@ img.asset-error{opacity:.25}
   window.visualViewport?.addEventListener('resize', setAppVh);
   setAppVh();
 
-  // Cross-browser Fullscreen helper (Standard + WebKit/Moz/MS + iOS pseudo-fullscreen fallback)
   function getFullscreenElement() {
     return document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement || null;
   }
@@ -525,11 +529,10 @@ img.asset-error{opacity:.25}
         } catch (__) {}
       }
     }
-    // Fallback for iOS Safari / embedded webviews without Fullscreen API
     state.pseudoFullscreen = true;
     appEl.classList.add('pseudo-fullscreen');
     syncFullscreenButtons();
-    toast('Expanded view (iOS/browser fallback)');
+    toast('Expanded view');
   }
   ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach(ev => {
     document.addEventListener(ev, syncFullscreenButtons);
@@ -679,7 +682,7 @@ img.asset-error{opacity:.25}
 
   function renderSelection() {
     const needed = state.mode;
-    $('#selectionSub').textContent = `${needed}P mode: tap card(s) to change, or hit START 30s GAME.`;
+    $('#selectionSub').textContent = `${needed}P mode: tap card(s) to change, then tap START 30s GAME.`;
 
     $$('.character-card').forEach(card => {
       const id = Number(card.dataset.id);
@@ -719,19 +722,16 @@ img.asset-error{opacity:.25}
     });
   });
 
-  $('#autoPickBtn').addEventListener('click', () => {
-    state.players = state.mode === 1 ? [makePlayer(0, 0)] : [makePlayer(0, 0), makePlayer(1, 1)];
-    renderSelection();
-    toast('Default character(s) selected');
-  });
-
   $('#cameraBtn').addEventListener('click', async () => {
+    const camBox = $('#cameraBox');
     if (state.stream) {
       state.stream.getTracks().forEach(t => t.stop());
       state.stream = null;
-      $('#cameraPlaceholder').style.display = 'flex';
+      $('#selectionVideo').srcObject = null;
+      camBox.classList.remove('live');
+      $('#cameraPlaceholder').innerHTML = '<b>◎</b><strong>Motion sensor</strong><span>Optional</span>';
       $('#cameraStatus').textContent = 'Camera off — touch pads or keys.';
-      $('#cameraBtn').textContent = '📷 Enable camera';
+      $('#cameraBtn').classList.remove('active');
       return;
     }
     if (!navigator.mediaDevices?.getUserMedia) {
@@ -742,15 +742,14 @@ img.asset-error{opacity:.25}
       const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
       state.stream = stream;
       $('#selectionVideo').srcObject = stream;
-      $('#cameraPlaceholder').innerHTML = '<b>✓</b><strong>Camera ready</strong><span>Optional</span>';
+      camBox.classList.add('live');
       $('#cameraStatus').innerHTML = '<strong>Camera active</strong> — touch pads or keys.';
-      $('#cameraBtn').textContent = '📷 Disable camera';
+      $('#cameraBtn').classList.add('active');
     } catch (_) {
       toast('Camera blocked — touch/keys still work');
     }
   });
 
-  // Mobile touch-pad bindings
   function bindPad(btnId, playerKey, dir) {
     const btn = $(btnId);
     const setActive = on => {
